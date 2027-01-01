@@ -61,7 +61,7 @@ const PRIORITY_META: Record<
 const ALL_PRIORITIES: TodoPriority[] = ['tinggi', 'sedang', 'rendah'];
 
 const INPUT_CLASS =
-  'sg-input w-full rounded-[10px] px-3.5 py-2 text-[13px] placeholder:text-[#587078] backdrop-blur-md transition-colors focus:outline-none dark:placeholder:text-[#98AEB6]';
+  'sg-input w-full rounded-[10px] px-3.5 py-2 text-[15px] placeholder:text-[#587078] backdrop-blur-md transition-colors focus:outline-none dark:placeholder:text-[#98AEB6]';
 
 function formatUpperDateBadge(iso: string) {
   return formatDayMonth(iso).toUpperCase();
@@ -246,7 +246,7 @@ export function TodoView({
               <h2 className="text-[19px] font-bold tracking-[-0.02em] text-[#1B2B31] dark:text-[#EAF2F4]">
                 Daftar Tugas
               </h2>
-              <p className="mt-0.5 text-[12.5px] font-medium tabular-nums text-[#587078] dark:text-[#98AEB6]">
+              <p className="mt-0.5 text-[14px] font-medium tabular-nums text-[#587078] dark:text-[#98AEB6]">
                 {counts.all - counts.completed} aktif · {counts.completed} selesai
               </p>
             </div>
@@ -257,7 +257,7 @@ export function TodoView({
                   type="button"
                   onClick={onOpenScheduleImport}
                   title="Impor tugas dari foto jadwal atau teks WA"
-                  className="sg-btn-import inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap px-3.5 text-[12.5px] font-semibold"
+                  className="sg-btn-import inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap px-3.5 text-[14px] font-semibold"
                 >
                   <UploadCloud className="h-3.5 w-3.5" strokeWidth={1.9} />
                   <span>Impor</span>
@@ -267,7 +267,7 @@ export function TodoView({
               <button
                 type="button"
                 onClick={onOpenAi}
-                className="sg-btn-ai inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap px-3.5 text-[12.5px] font-semibold"
+                className="sg-btn-ai inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap px-3.5 text-[14px] font-semibold"
               >
                 <Wand2 className="h-3.5 w-3.5" strokeWidth={1.75} />
                 <span>Pecah AI</span>
@@ -276,7 +276,7 @@ export function TodoView({
               <button
                 type="button"
                 onClick={openCreate}
-                className="sg-glass-teal inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[12.5px] font-semibold text-white"
+                className="sg-glass-teal inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[14px] font-semibold text-white"
               >
                 <Plus className="h-3.5 w-3.5" strokeWidth={2.2} />
                 <span>Tambah</span>
@@ -300,7 +300,7 @@ export function TodoView({
                   key={t.id}
                   type="button"
                   onClick={() => setTab(t.id)}
-                  className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 text-[12px] font-semibold transition-all ${
+                  className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 text-[14px] font-semibold transition-all ${
                     tab === t.id
                       ? 'bg-white text-[#1B2B31] shadow-xs dark:bg-[#1E2E35] dark:text-[#EAF2F4]'
                       : 'text-[#587078] hover:text-[#1B2B31] dark:text-[#98AEB6] dark:hover:text-[#EAF2F4]'
@@ -319,7 +319,7 @@ export function TodoView({
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Cari tugas..."
-                className="w-full bg-transparent text-[12.5px] text-[#1B2B31] placeholder:text-[#587078] focus:outline-none dark:text-[#EAF2F4] dark:placeholder:text-[#7D959E]"
+                className="w-full bg-transparent text-[14px] text-[#1B2B31] placeholder:text-[#587078] focus:outline-none dark:text-[#EAF2F4] dark:placeholder:text-[#7D959E]"
               />
             </div>
           </div>
@@ -327,7 +327,7 @@ export function TodoView({
           {/* Task Stack (Clean Rows + Expandable Subtodo Card matching reference screenshot) */}
           {filteredTodos.length === 0 ? (
             <div className="mt-5 rounded-[16px] border border-dashed border-slate-300/80 bg-slate-50/70 px-6 py-12 text-center dark:border-white/15 dark:bg-white/[0.03]">
-              <p className="text-[13.5px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
+              <p className="text-[15px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
                 Belum ada tugas yang sesuai filter
               </p>
               <button
@@ -337,7 +337,7 @@ export function TodoView({
                   setPriorityFilter('all');
                   setSearch('');
                 }}
-                className="sg-btn-soft mt-3 px-4 py-1.5 text-[12px] font-semibold"
+                className="sg-btn-soft mt-3 px-4 py-1.5 text-[14px] font-semibold"
               >
                 Tampilkan Semua
               </button>
@@ -369,8 +369,8 @@ export function TodoView({
                           aria-label={`Tandai ${item.completed ? 'belum selesai' : 'selesai'}`}
                           className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-[6px] border transition-colors ${
                             item.completed
-                              ? 'border-[#0F7682] bg-[#0F7682] text-white dark:border-[#25A4B2] dark:bg-[#25A4B2]'
-                              : 'border-slate-300 bg-white text-transparent hover:border-[#0F7682] dark:border-white/25 dark:bg-white/[0.05] dark:hover:border-[#67D4DF]'
+                              ? 'border-[#0B5E68] bg-[#0B5E68] text-white dark:border-[#25A4B2] dark:bg-[#25A4B2]'
+                              : 'border-slate-300 bg-white text-transparent hover:border-[#0B5E68] dark:border-white/25 dark:bg-white/[0.05] dark:hover:border-[#67D4DF]'
                           }`}
                         >
                           <Check className="h-3 w-3" strokeWidth={2.5} />
@@ -391,7 +391,7 @@ export function TodoView({
                             {item.title}
                           </span>
                           {subtasks.length > 0 && (
-                            <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-[10.5px] font-semibold tabular-nums text-[#587078] dark:bg-white/[0.08] dark:text-[#98AEB6]">
+                            <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-[12px] font-semibold tabular-nums text-[#587078] dark:bg-white/[0.08] dark:text-[#98AEB6]">
                               {doneSubCount}/{subtasks.length}
                             </span>
                           )}
@@ -409,7 +409,7 @@ export function TodoView({
                       <button
                         type="button"
                         onClick={() => onOpenCalendarDate(item.dueDate)}
-                        className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-bold tracking-wide tabular-nums transition-opacity hover:opacity-80 ${
+                        className={`shrink-0 rounded-full px-2.5 py-0.5 text-[13px] font-bold tracking-wide tabular-nums transition-opacity hover:opacity-80 ${
                           isOverdue
                             ? 'bg-rose-50 text-rose-700 dark:bg-rose-500/20 dark:text-rose-200'
                             : item.completed
@@ -441,13 +441,13 @@ export function TodoView({
                                     className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-[5px] border transition-colors ${
                                       sub.done
                                         ? 'border-[#1B2B31] bg-[#1B2B31] text-white dark:border-[#25A4B2] dark:bg-[#25A4B2]'
-                                        : 'border-slate-300 bg-white text-transparent hover:border-[#0F7682] dark:border-white/25 dark:bg-white/[0.05]'
+                                        : 'border-slate-300 bg-white text-transparent hover:border-[#0B5E68] dark:border-white/25 dark:bg-white/[0.05]'
                                     }`}
                                   >
                                     <Check className="h-3 w-3" strokeWidth={2.5} />
                                   </span>
                                   <span
-                                    className={`truncate text-[13px] ${
+                                    className={`truncate text-[15px] ${
                                       sub.done
                                         ? 'font-medium text-[#587078] line-through dark:text-[#98AEB6]'
                                         : 'font-medium text-[#2B3D4E] dark:text-[#D5E4E9]'
@@ -484,11 +484,11 @@ export function TodoView({
                               value={subtaskDraft}
                               onChange={(e) => setSubtaskDraft(e.target.value)}
                               placeholder="Tulis subtugas..."
-                              className="sg-input h-8 flex-1 rounded-full px-3 text-[12.5px]"
+                              className="sg-input h-8 flex-1 rounded-full px-3 text-[14px]"
                             />
                             <button
                               type="submit"
-                              className="sg-glass-teal h-8 rounded-full px-3 text-[11.5px] font-semibold text-white"
+                              className="sg-glass-teal h-8 rounded-full px-3 text-[13px] font-semibold text-white"
                             >
                               Tambah
                             </button>
@@ -508,11 +508,11 @@ export function TodoView({
 
                         {/* Notes + Meta */}
                         {(item.notes || item.linkedModule) && (
-                          <div className="mb-2.5 space-y-1 text-[12px] text-[#587078] dark:text-[#98AEB6]">
+                          <div className="mb-2.5 space-y-1 text-[14px] text-[#587078] dark:text-[#98AEB6]">
                             {item.notes && <p className="leading-relaxed">{item.notes}</p>}
                             <div className="flex flex-wrap items-center gap-2 pt-0.5">
                               <span
-                                className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${pr.pillClass}`}
+                                className={`rounded-full px-2 py-0.5 text-[13px] font-semibold ${pr.pillClass}`}
                               >
                                 Prioritas {pr.label}
                               </span>
@@ -536,7 +536,7 @@ export function TodoView({
                               );
                               setSubtaskDraft('');
                             }}
-                            className="sg-btn-secondary inline-flex h-7 items-center gap-1.5 px-3 text-[11.5px] font-semibold"
+                            className="sg-btn-secondary inline-flex h-7 items-center gap-1.5 px-3 text-[13px] font-semibold"
                           >
                             <Plus className="h-3 w-3" strokeWidth={2} />
                             <span>Subtugas</span>
@@ -546,7 +546,7 @@ export function TodoView({
                             <button
                               type="button"
                               onClick={() => onOpenCalendarDate(item.dueDate)}
-                              className="sg-btn-soft inline-flex h-7 items-center gap-1.5 px-3 text-[11.5px] font-semibold tabular-nums"
+                              className="sg-btn-soft inline-flex h-7 items-center gap-1.5 px-3 text-[13px] font-semibold tabular-nums"
                             >
                               <Calendar className="h-3 w-3" strokeWidth={1.75} />
                               <span>{formatRelativeDue(item.dueDate)}</span>
@@ -556,7 +556,7 @@ export function TodoView({
                               type="button"
                               onClick={() => openEdit(item)}
                               aria-label="Edit tugas"
-                              className="sg-btn-secondary flex h-7 w-7 items-center justify-center text-[#587078] hover:text-[#0F7682] dark:text-[#98AEB6] dark:hover:text-[#67D4DF]"
+                              className="sg-btn-secondary flex h-7 w-7 items-center justify-center text-[#587078] hover:text-[#0B5E68] dark:text-[#98AEB6] dark:hover:text-[#67D4DF]"
                             >
                               <Pencil className="h-3 w-3" strokeWidth={1.75} />
                             </button>
@@ -592,7 +592,7 @@ export function TodoView({
               <button
                 type="button"
                 onClick={() => setPriorityFilter('all')}
-                className="rounded-full px-2 py-0.5 text-[12px] font-semibold text-[#0F7682] transition-colors hover:bg-[#0F7682]/10 dark:text-[#67D4DF]"
+                className="rounded-full px-2 py-0.5 text-[14px] font-semibold text-[#0B5E68] transition-colors hover:bg-[#0B5E68]/10 dark:text-[#67D4DF]"
               >
                 Reset
               </button>
@@ -603,14 +603,14 @@ export function TodoView({
             <button
               type="button"
               onClick={() => setPriorityFilter('all')}
-              className={`flex w-full items-center justify-between rounded-[11px] px-2.5 py-2 text-left text-[13px] transition-colors ${
+              className={`flex w-full items-center justify-between rounded-[11px] px-2.5 py-2 text-left text-[15px] transition-colors ${
                 priorityFilter === 'all'
-                  ? 'bg-[#0F7682]/10 font-bold text-[#0B5E68] dark:bg-[#25A4B2]/20 dark:text-[#7CE0EA]'
+                  ? 'bg-[#0B5E68]/10 font-bold text-[#0B5E68] dark:bg-[#25A4B2]/20 dark:text-[#7CE0EA]'
                   : 'font-medium text-[#1B2B31] hover:bg-slate-100/80 dark:text-[#EAF2F4] dark:hover:bg-white/[0.05]'
               }`}
             >
               <span>Semua Prioritas</span>
-              <span className="tabular-nums text-[12px] opacity-75">{todos.length}</span>
+              <span className="tabular-nums text-[14px] opacity-75">{todos.length}</span>
             </button>
 
             {ALL_PRIORITIES.map((p) => {
@@ -621,7 +621,7 @@ export function TodoView({
                   key={p}
                   type="button"
                   onClick={() => setPriorityFilter(active ? 'all' : p)}
-                  className={`flex w-full items-center justify-between rounded-[11px] px-2.5 py-2 text-left text-[13px] transition-colors ${
+                  className={`flex w-full items-center justify-between rounded-[11px] px-2.5 py-2 text-left text-[15px] transition-colors ${
                     active
                       ? 'bg-slate-100 font-bold text-[#1B2B31] dark:bg-white/[0.09] dark:text-[#EAF2F4]'
                       : 'font-medium text-[#1B2B31] hover:bg-slate-100/80 dark:text-[#EAF2F4] dark:hover:bg-white/[0.05]'
@@ -634,7 +634,7 @@ export function TodoView({
                     />
                     <span>Prioritas {meta.label}</span>
                   </span>
-                  <span className="tabular-nums text-[12px] text-[#587078] dark:text-[#98AEB6]">
+                  <span className="tabular-nums text-[14px] text-[#587078] dark:text-[#98AEB6]">
                     {priorityCounts[p]}
                   </span>
                 </button>
@@ -644,14 +644,14 @@ export function TodoView({
 
           <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-slate-900/[0.06] pt-4 dark:border-white/[0.08]">
             <div className="rounded-[14px] bg-slate-100/85 p-3 dark:bg-white/[0.05]">
-              <p className="text-[11px] font-semibold text-[#587078] dark:text-[#98AEB6]">Aktif</p>
+              <p className="text-[13px] font-semibold text-[#587078] dark:text-[#98AEB6]">Aktif</p>
               <p className="mt-1 text-[20px] font-bold leading-none tabular-nums text-[#1B2B31] dark:text-[#EAF2F4]">
                 {counts.all - counts.completed}
               </p>
             </div>
-            <div className="rounded-[14px] bg-[#0F7682]/10 p-3 dark:bg-[#25A4B2]/18">
-              <p className="text-[11px] font-semibold text-[#0B5E68] dark:text-[#7CE0EA]">Selesai</p>
-              <p className="mt-1 text-[20px] font-bold leading-none tabular-nums text-[#0F7682] dark:text-[#67D4DF]">
+            <div className="rounded-[14px] bg-[#0B5E68]/10 p-3 dark:bg-[#25A4B2]/18">
+              <p className="text-[13px] font-semibold text-[#0B5E68] dark:text-[#7CE0EA]">Selesai</p>
+              <p className="mt-1 text-[20px] font-bold leading-none tabular-nums text-[#0B5E68] dark:text-[#67D4DF]">
                 {counts.completed}
               </p>
             </div>
@@ -659,13 +659,13 @@ export function TodoView({
 
           {counts.overdue > 0 && (
             <div className="mt-3 flex items-center justify-between rounded-[14px] bg-rose-50/90 px-3.5 py-2.5 dark:bg-rose-500/15">
-              <span className="text-[12px] font-semibold tabular-nums text-rose-700 dark:text-rose-300">
+              <span className="text-[14px] font-semibold tabular-nums text-rose-700 dark:text-rose-300">
                 {counts.overdue} tugas lewat tenggat
               </span>
               <button
                 type="button"
                 onClick={() => setTab('overdue')}
-                className="rounded-full px-2 py-0.5 text-[12px] font-bold text-rose-600 hover:underline dark:text-rose-400"
+                className="rounded-full px-2 py-0.5 text-[14px] font-bold text-rose-600 hover:underline dark:text-rose-400"
               >
                 Tampilkan
               </button>
@@ -681,14 +681,14 @@ export function TodoView({
             <button
               type="button"
               onClick={() => onOpenCalendarDate(TODAY_ISO)}
-              className="rounded-full px-2 py-0.5 text-[12px] font-semibold text-[#0F7682] transition-colors hover:bg-[#0F7682]/10 dark:text-[#67D4DF]"
+              className="rounded-full px-2 py-0.5 text-[14px] font-semibold text-[#0B5E68] transition-colors hover:bg-[#0B5E68]/10 dark:text-[#67D4DF]"
             >
               Kalender
             </button>
           </div>
 
           {upcomingDeadlines.length === 0 ? (
-            <p className="py-6 text-center text-[12.5px] text-[#587078] dark:text-[#98AEB6]">
+            <p className="py-6 text-center text-[14px] text-[#587078] dark:text-[#98AEB6]">
               Semua tugas telah selesai.
             </p>
           ) : (
@@ -703,18 +703,18 @@ export function TodoView({
                       setExpandedId(item.id);
                       openEdit(item);
                     }}
-                    className="group flex w-full items-center justify-between gap-3 rounded-[14px] border border-slate-200/75 bg-white/75 px-3 py-2.5 text-left transition-all hover:border-[#0F7682]/35 hover:bg-white dark:border-white/[0.08] dark:bg-white/[0.03] dark:hover:border-[#25A4B2]/40"
+                    className="group flex w-full items-center justify-between gap-3 rounded-[14px] border border-slate-200/75 bg-white/75 px-3 py-2.5 text-left transition-all hover:border-[#0B5E68]/35 hover:bg-white dark:border-white/[0.08] dark:bg-white/[0.03] dark:hover:border-[#25A4B2]/40"
                   >
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-[13px] font-bold text-[#1B2B31] group-hover:text-[#0F7682] dark:text-[#EAF2F4] dark:group-hover:text-[#67D4DF]">
+                      <p className="truncate text-[15px] font-bold text-[#1B2B31] group-hover:text-[#0B5E68] dark:text-[#EAF2F4] dark:group-hover:text-[#67D4DF]">
                         {item.title}
                       </p>
-                      <p className="mt-0.5 text-[11.5px] text-[#587078] dark:text-[#98AEB6]">
+                      <p className="mt-0.5 text-[13px] text-[#587078] dark:text-[#98AEB6]">
                         {item.linkedModule} · {formatShortDate(item.dueDate)}
                       </p>
                     </div>
                     <span
-                      className={`shrink-0 rounded-[7px] px-2 py-0.5 text-[10.5px] font-bold tabular-nums ${
+                      className={`shrink-0 rounded-[7px] px-2 py-0.5 text-[12px] font-bold tabular-nums ${
                         isOverdue
                           ? 'bg-rose-50 text-rose-700 dark:bg-rose-500/20 dark:text-rose-200'
                           : 'bg-sky-50 text-[#0B5E68] dark:bg-[#25A4B2]/18 dark:text-[#7CE0EA]'
@@ -748,13 +748,13 @@ export function TodoView({
               <button
                 type="button"
                 onClick={() => setFormOpen(false)}
-                className="flex h-8 w-8 items-center justify-center rounded-full text-[#587078] transition-all hover:bg-slate-100 hover:text-[#0F7682] dark:text-[#98AEB6] dark:hover:bg-white/10 dark:hover:text-[#67D4DF]"
+                className="flex h-8 w-8 items-center justify-center rounded-full text-[#587078] transition-all hover:bg-slate-100 hover:text-[#0B5E68] dark:text-[#98AEB6] dark:hover:bg-white/10 dark:hover:text-[#67D4DF]"
               >
                 <X className="h-4 w-4" strokeWidth={1.65} />
               </button>
             </div>
 
-            <div className="space-y-4 text-[13px]">
+            <div className="space-y-4 text-[15px]">
               <div>
                 <label className="mb-1.5 block font-semibold text-[#334A52] dark:text-[#C8DCE2]">
                   Nama tugas
@@ -879,13 +879,13 @@ export function TodoView({
               <button
                 type="button"
                 onClick={() => setFormOpen(false)}
-                className="sg-btn-secondary h-9 px-4 text-[13px] font-semibold"
+                className="sg-btn-secondary h-9 px-4 text-[15px] font-semibold"
               >
                 Batal
               </button>
               <button
                 type="submit"
-                className="sg-glass-teal h-9 rounded-full px-5 text-[13px] font-semibold text-white"
+                className="sg-glass-teal h-9 rounded-full px-5 text-[15px] font-semibold text-white"
               >
                 Simpan
               </button>

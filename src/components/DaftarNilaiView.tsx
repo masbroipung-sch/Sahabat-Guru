@@ -758,14 +758,14 @@ export function DaftarNilaiView({
           <h2 className="text-[17px] font-bold tracking-[-0.015em] text-[#1B2B31] dark:text-[#EAF2F4] sm:text-[18px]">
             {sectionTitle}
           </h2>
-          <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-[#587078] dark:text-[#98AEB6]">
+          <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[14px] text-[#587078] dark:text-[#98AEB6]">
             <span
               className={`inline-flex items-center gap-1 font-medium ${
                 cloudState === 'error'
                   ? 'text-rose-600 dark:text-rose-400'
                   : cloudState === 'local'
                     ? 'text-[#6B838B] dark:text-[#849CA5]'
-                    : 'text-[#0F7682] dark:text-[#67D4DF]'
+                    : 'text-[#0B5E68] dark:text-[#67D4DF]'
               }`}
             >
               <Cloud className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -786,7 +786,7 @@ export function DaftarNilaiView({
             <button
               type="button"
               onClick={() => void flushCloudSave(sheet).then(() => showTempNotice('Nilai lokal berhasil diunggah ke Cloud Firebase.'))}
-              className="mt-1.5 inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#0F7682] hover:underline dark:text-[#67D4DF]"
+              className="mt-1.5 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0B5E68] hover:underline dark:text-[#67D4DF]"
             >
               <Upload className="h-3.5 w-3.5" strokeWidth={1.9} />
               <span>Unggah nilai lokal yang sudah ada ke Cloud</span>
@@ -799,7 +799,7 @@ export function DaftarNilaiView({
             <button
               type="button"
               onClick={() => setImportModalOpen(true)}
-              className="sg-btn-import inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap px-3.5 text-[12.5px] font-semibold"
+              className="sg-btn-import inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap px-3.5 text-[14px] font-semibold"
             >
               <Upload className="h-3.5 w-3.5" strokeWidth={1.8} />
               <span>Impor Nilai</span>
@@ -808,7 +808,7 @@ export function DaftarNilaiView({
             <button
               type="button"
               onClick={handleSyncFromAssessments}
-              className="sg-btn-soft inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap px-3.5 text-[12.5px] font-semibold"
+              className="sg-btn-soft inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap px-3.5 text-[14px] font-semibold"
             >
               <RefreshCw className="h-3.5 w-3.5" strokeWidth={1.7} />
               <span>Tarik Asesmen</span>
@@ -817,7 +817,7 @@ export function DaftarNilaiView({
             <button
               type="button"
               onClick={handleAddShColumn}
-              className="sg-btn-soft inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap px-3.5 text-[12.5px] font-semibold"
+              className="sg-btn-soft inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap px-3.5 text-[14px] font-semibold"
             >
               <Plus className="h-3.5 w-3.5" strokeWidth={1.9} />
               <span>Tambah Sumatif Harian</span>
@@ -826,7 +826,7 @@ export function DaftarNilaiView({
             <button
               type="button"
               onClick={handleExport}
-              className="sg-glass-teal inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[12.5px] font-semibold text-white"
+              className="sg-glass-teal inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[14px] font-semibold text-white"
             >
               <FileDown className="h-3.5 w-3.5" strokeWidth={1.75} />
               <span>Pratinjau &amp; Ekspor</span>
@@ -843,7 +843,7 @@ export function DaftarNilaiView({
               value={selectedClass}
               onChange={(e) => setSelectedClass(e.target.value)}
               aria-label="Pilih kelas"
-              className="sg-input h-9 rounded-[10px] px-3 text-[12.5px] font-semibold"
+              className="sg-input h-9 rounded-[10px] px-3 text-[14px] font-semibold"
             >
               {classes.map((c) => (
                 <option key={c.id} value={c.name}>
@@ -857,7 +857,7 @@ export function DaftarNilaiView({
                 value={selectedSubject}
                 onChange={(e) => setSelectedSubject(e.target.value)}
                 aria-label="Pilih mata pelajaran"
-                className="sg-input h-9 rounded-[10px] px-3 text-[12.5px] font-semibold"
+                className="sg-input h-9 rounded-[10px] px-3 text-[14px] font-semibold"
               >
                 {subjects.map((s) => (
                   <option key={s.id} value={s.name}>
@@ -871,7 +871,7 @@ export function DaftarNilaiView({
               value={selectedSemester}
               onChange={(e) => setSelectedSemester(e.target.value)}
               aria-label="Pilih semester"
-              className="sg-input h-9 rounded-[10px] px-3 text-[12.5px] font-semibold"
+              className="sg-input h-9 rounded-[10px] px-3 text-[14px] font-semibold"
             >
               <option value="Ganjil">Semester Ganjil</option>
               <option value="Genap">Semester Genap</option>
@@ -882,7 +882,7 @@ export function DaftarNilaiView({
             <button
               type="button"
               onClick={() => setShowConfig((prev) => !prev)}
-              className={`inline-flex h-9 items-center gap-1.5 px-3.5 text-[12.5px] font-semibold transition-all ${
+              className={`inline-flex h-9 items-center gap-1.5 px-3.5 text-[14px] font-semibold transition-all ${
                 showConfig ? 'sg-btn-soft' : 'sg-btn-secondary'
               }`}
             >
@@ -894,22 +894,22 @@ export function DaftarNilaiView({
 
         {/* Always-visible compact regulatory formula strip (hidden on homeroom tabs) */}
         {activeTab !== 'catatan-rapor' && activeTab !== 'kokurikuler' && (
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-[#0F7682]/[0.09] pt-2.5 text-[12px] text-[#456069] dark:border-white/[0.08] dark:text-[#A4B9C1]">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-[#0B5E68]/[0.09] pt-2.5 text-[14px] text-[#456069] dark:border-white/[0.08] dark:text-[#A4B9C1]">
             <span className="inline-flex items-center gap-1.5">
-              <Info className="h-3.5 w-3.5 shrink-0 text-[#0F7682] dark:text-[#52C6D2]" strokeWidth={1.7} />
+              <Info className="h-3.5 w-3.5 shrink-0 text-[#0B5E68] dark:text-[#52C6D2]" strokeWidth={1.7} />
               <strong className="font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">Formula Rapor:</strong>{' '}
               {sheet.includeSas
                 ? `${effectiveShWeight}% Rata-rata Sumatif Harian + ${effectiveSasWeight}% Sumatif Akhir Semester`
                 : '100% Rata-rata Sumatif Harian (tanpa SAS)'}
             </span>
-            <span className="hidden h-3.5 w-px bg-[#0F7682]/20 dark:bg-white/15 sm:inline-block" />
+            <span className="hidden h-3.5 w-px bg-[#0B5E68]/20 dark:bg-white/15 sm:inline-block" />
             <span>
               <strong className="font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
                 KKTP {selectedSubject}:
               </strong>{' '}
               {sheet.kktp}
             </span>
-            <span className="hidden h-3.5 w-px bg-[#0F7682]/20 dark:bg-white/15 sm:inline-block" />
+            <span className="hidden h-3.5 w-px bg-[#0B5E68]/20 dark:bg-white/15 sm:inline-block" />
             <span className="text-indigo-700 dark:text-indigo-300">
               Asesmen formatif tidak dihitung ke nilai rapor.
             </span>
@@ -918,13 +918,13 @@ export function DaftarNilaiView({
 
         {/* Expandable Weight & KKTP Settings Panel */}
         {showConfig && activeTab !== 'catatan-rapor' && activeTab !== 'kokurikuler' && (
-          <div className="grid gap-4 rounded-[12px] border border-[#0F7682]/14 bg-white/55 p-4 dark:border-white/10 dark:bg-white/[0.04] md:grid-cols-3">
+          <div className="grid gap-4 rounded-[12px] border border-[#0B5E68]/14 bg-white/55 p-4 dark:border-white/10 dark:bg-white/[0.04] md:grid-cols-3">
             <label className="flex cursor-pointer items-center justify-between gap-3 rounded-[10px] border border-white/80 bg-white/70 px-3.5 py-2.5 dark:border-white/10 dark:bg-white/[0.04]">
               <div>
-                <p className="text-[12.5px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
+                <p className="text-[14px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
                   Sertakan Nilai SAS
                 </p>
-                <p className="text-[11px] text-[#587078] dark:text-[#98AEB6]">
+                <p className="text-[13px] text-[#587078] dark:text-[#98AEB6]">
                   Sumatif Akhir Semester
                 </p>
               </div>
@@ -937,16 +937,16 @@ export function DaftarNilaiView({
                     includeSas: e.target.checked,
                   }))
                 }
-                className="h-4 w-4 accent-[#0F7682]"
+                className="h-4 w-4 accent-[#0B5E68]"
               />
             </label>
 
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-[12px]">
+              <div className="flex items-center justify-between text-[14px]">
                 <span className="font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
                   Bobot Sumatif Harian
                 </span>
-                <span className="font-mono font-bold text-[#0F7682] dark:text-[#67D4DF]">
+                <span className="font-mono font-bold text-[#0B5E68] dark:text-[#67D4DF]">
                   {effectiveShWeight}% {sheet.includeSas ? `· SAS ${effectiveSasWeight}%` : ''}
                 </span>
               </div>
@@ -963,9 +963,9 @@ export function DaftarNilaiView({
                     shWeight: Number(e.target.value),
                   }))
                 }
-                className="w-full accent-[#0F7682] disabled:opacity-45"
+                className="w-full accent-[#0B5E68] disabled:opacity-45"
               />
-              <p className="text-[11px] text-[#587078] dark:text-[#98AEB6]">
+              <p className="text-[13px] text-[#587078] dark:text-[#98AEB6]">
                 Rekomendasi umum: 60% Sumatif Harian dan 40% SAS (fleksibel sesuai kebijakan sekolah).
               </p>
             </div>
@@ -973,7 +973,7 @@ export function DaftarNilaiView({
             <div className="space-y-1.5">
               <label
                 htmlFor="kktp-input"
-                className="block text-[12px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]"
+                className="block text-[14px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]"
               >
                 Batas KKTP {selectedSubject} (0–100)
               </label>
@@ -988,9 +988,9 @@ export function DaftarNilaiView({
                   setSubjectKktp(selectedSubject, val);
                   updateSheet((prev) => ({ ...prev, kktp: val }));
                 }}
-                className="sg-input h-9 w-28 rounded-[9px] px-3 font-mono text-[13px] font-semibold"
+                className="sg-input h-9 w-28 rounded-[9px] px-3 font-mono text-[15px] font-semibold"
               />
-              <p className="text-[11px] text-[#587078] dark:text-[#98AEB6]">
+              <p className="text-[13px] text-[#587078] dark:text-[#98AEB6]">
                 Khusus mata pelajaran {selectedSubject}; dipakai untuk TP tercapai &amp; ujian online.
               </p>
             </div>
@@ -998,7 +998,7 @@ export function DaftarNilaiView({
         )}
 
         {notice && (
-          <div className="rounded-[10px] border border-[#0F7682]/20 bg-[#0F7682]/10 px-3.5 py-2 text-[12px] font-medium text-[#0B5962] dark:border-[#25A4B2]/30 dark:bg-[#25A4B2]/16 dark:text-[#8DE2EB]">
+          <div className="rounded-[10px] border border-[#0B5E68]/20 bg-[#0B5E68]/10 px-3.5 py-2 text-[14px] font-medium text-[#0B5962] dark:border-[#25A4B2]/30 dark:bg-[#25A4B2]/16 dark:text-[#8DE2EB]">
             {notice}
           </div>
         )}
@@ -1079,11 +1079,11 @@ export function DaftarNilaiView({
       <>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <div className="sg-glass-card flex items-center gap-3 rounded-[14px] px-4 py-3.5">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0F7682]/12 text-[#0F7682] dark:bg-[#25A4B2]/18 dark:text-[#67D4DF]">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0B5E68]/12 text-[#0B5E68] dark:bg-[#25A4B2]/18 dark:text-[#67D4DF]">
             <Users className="h-[18px] w-[18px]" strokeWidth={1.7} />
           </div>
           <div className="min-w-0">
-            <p className="truncate text-[11.5px] font-medium text-[#587078] dark:text-[#98AEB6]">
+            <p className="truncate text-[13px] font-medium text-[#587078] dark:text-[#98AEB6]">
               Jumlah Murid
             </p>
             <p className="font-mono text-[19px] font-bold leading-tight text-[#1B2B31] dark:text-[#EAF2F4]">
@@ -1097,7 +1097,7 @@ export function DaftarNilaiView({
             <Award className="h-[18px] w-[18px]" strokeWidth={1.7} />
           </div>
           <div className="min-w-0">
-            <p className="truncate text-[11.5px] font-medium text-[#587078] dark:text-[#98AEB6]">
+            <p className="truncate text-[13px] font-medium text-[#587078] dark:text-[#98AEB6]">
               Rata-rata Rapor
             </p>
             <p className="font-mono text-[19px] font-bold leading-tight text-[#1B2B31] dark:text-[#EAF2F4]">
@@ -1111,12 +1111,12 @@ export function DaftarNilaiView({
             <CheckCircle2 className="h-[18px] w-[18px]" strokeWidth={1.7} />
           </div>
           <div className="min-w-0">
-            <p className="truncate text-[11.5px] font-medium text-[#587078] dark:text-[#98AEB6]">
+            <p className="truncate text-[13px] font-medium text-[#587078] dark:text-[#98AEB6]">
               Tuntas KKTP
             </p>
             <p className="font-mono text-[19px] font-bold leading-tight text-emerald-700 dark:text-emerald-300">
               {summary.passedCount}{' '}
-              <span className="text-[12px] font-semibold opacity-80">({summary.passedPct}%)</span>
+              <span className="text-[14px] font-semibold opacity-80">({summary.passedPct}%)</span>
             </p>
           </div>
         </div>
@@ -1126,7 +1126,7 @@ export function DaftarNilaiView({
             <AlertCircle className="h-[18px] w-[18px]" strokeWidth={1.7} />
           </div>
           <div className="min-w-0">
-            <p className="truncate text-[11.5px] font-medium text-[#587078] dark:text-[#98AEB6]">
+            <p className="truncate text-[13px] font-medium text-[#587078] dark:text-[#98AEB6]">
               Perlu Pendampingan
             </p>
             <p className="font-mono text-[19px] font-bold leading-tight text-rose-700 dark:text-rose-300">
@@ -1139,42 +1139,42 @@ export function DaftarNilaiView({
       {/* Main Dynamic Grade Table */}
       <section className="sg-glass overflow-hidden rounded-[18px]">
         <div className="overflow-x-auto">
-          <table className="sg-table-grid w-full min-w-[820px] text-[12.5px]">
+          <table className="sg-table-grid w-full min-w-[820px] text-[14px]">
             <thead>
               <tr>
-                <th rowSpan={2} className="sg-th-teal w-12 px-2.5 py-2.5 text-[11.5px]">
+                <th rowSpan={2} className="sg-th-teal w-12 px-2.5 py-2.5 text-[13px]">
                   No
                 </th>
-                <th rowSpan={2} className="sg-th-teal min-w-[190px] px-3.5 py-2.5 text-[11.5px]">
+                <th rowSpan={2} className="sg-th-teal min-w-[190px] px-3.5 py-2.5 text-[13px]">
                   Nama Murid
                 </th>
                 <th
                   colSpan={sheet.shColumns.length}
-                  className="sg-th-cyan px-3 py-2 text-[11.5px]"
+                  className="sg-th-cyan px-3 py-2 text-[13px]"
                 >
                   Sumatif Harian (Lingkup Materi)
                 </th>
-                <th rowSpan={2} className="sg-th-sky w-24 px-2.5 py-2.5 text-[11.5px]">
+                <th rowSpan={2} className="sg-th-sky w-24 px-2.5 py-2.5 text-[13px]">
                   Rata-rata
                   <br />
                   SH
                 </th>
                 {sheet.includeSas && (
-                  <th rowSpan={2} className="sg-th-indigo w-24 px-2.5 py-2.5 text-[11.5px]">
+                  <th rowSpan={2} className="sg-th-indigo w-24 px-2.5 py-2.5 text-[13px]">
                     SAS
                     <br />
                     ({effectiveSasWeight}%)
                   </th>
                 )}
-                <th rowSpan={2} className="sg-th-emerald w-24 px-2.5 py-2.5 text-[11.5px]">
+                <th rowSpan={2} className="sg-th-emerald w-24 px-2.5 py-2.5 text-[13px]">
                   Nilai
                   <br />
                   Rapor
                 </th>
-                <th rowSpan={2} className="sg-th-emerald min-w-[160px] px-3 py-2.5 text-[11.5px]">
+                <th rowSpan={2} className="sg-th-emerald min-w-[160px] px-3 py-2.5 text-[13px]">
                   TP Tercapai
                 </th>
-                <th rowSpan={2} className="sg-th-rose min-w-[160px] px-3 py-2.5 text-[11.5px]">
+                <th rowSpan={2} className="sg-th-rose min-w-[160px] px-3 py-2.5 text-[13px]">
                   TP Belum Tercapai
                 </th>
               </tr>
@@ -1195,7 +1195,7 @@ export function DaftarNilaiView({
                             value={col.label}
                             onChange={(e) => handleUpdateColumn(col.id, { label: e.target.value })}
                             placeholder="SH"
-                            className="sg-input h-6 w-full rounded px-1.5 text-center text-[11px] font-bold"
+                            className="sg-input h-6 w-full rounded px-1.5 text-center text-[13px] font-bold"
                           />
                           <input
                             type="text"
@@ -1207,7 +1207,7 @@ export function DaftarNilaiView({
                               if (e.key === 'Enter') setEditingColId(null);
                             }}
                             autoFocus
-                            className="sg-input h-6 w-full rounded px-1.5 text-center text-[10.5px] font-normal"
+                            className="sg-input h-6 w-full rounded px-1.5 text-center text-[12px] font-normal"
                           />
                         </div>
                       ) : (
@@ -1217,7 +1217,7 @@ export function DaftarNilaiView({
                               type="button"
                               onClick={() => setEditingColId(col.id)}
                               title="Klik untuk ubah nama kolom atau label TP"
-                              className="text-[11.5px] font-bold hover:underline"
+                              className="text-[13px] font-bold hover:underline"
                             >
                               {col.label}
                             </button>
@@ -1237,7 +1237,7 @@ export function DaftarNilaiView({
                             type="button"
                             onClick={() => setEditingColId(col.id)}
                             title={col.tpLabel || 'Klik untuk isi TP'}
-                            className="max-w-[110px] truncate text-[10px] font-medium opacity-80 hover:underline"
+                            className="max-w-[110px] truncate text-[12px] font-medium opacity-80 hover:underline"
                           >
                             {col.tpLabel || 'Isi label TP'}
                           </button>
@@ -1254,7 +1254,7 @@ export function DaftarNilaiView({
                 <tr>
                   <td
                     colSpan={sheet.shColumns.length + (sheet.includeSas ? 7 : 6)}
-                    className="px-6 py-10 text-center text-[13px] text-[#587078] dark:text-[#98AEB6]"
+                    className="px-6 py-10 text-center text-[15px] text-[#587078] dark:text-[#98AEB6]"
                   >
                     Belum ada data murid pada {selectedClass}. Tambahkan murid melalui menu Arsip → Siswa.
                   </td>
@@ -1267,16 +1267,16 @@ export function DaftarNilaiView({
                   return (
                     <tr
                       key={item.student.id}
-                      className="transition-colors hover:bg-[#0F7682]/[0.035] dark:hover:bg-white/[0.025]"
+                      className="transition-colors hover:bg-[#0B5E68]/[0.035] dark:hover:bg-white/[0.025]"
                     >
-                      <td className="px-2.5 py-2 text-center font-mono text-[12px] text-[#587078] dark:text-[#98AEB6]">
+                      <td className="px-2.5 py-2 text-center font-mono text-[14px] text-[#587078] dark:text-[#98AEB6]">
                         {rowIdx + 1}
                       </td>
                       <td className="px-3.5 py-2">
                         <p className="font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
                           {item.student.name}
                         </p>
-                        <p className="font-mono text-[10.5px] text-[#587078] dark:text-[#98AEB6]">
+                        <p className="font-mono text-[12px] text-[#587078] dark:text-[#98AEB6]">
                           NIS {item.student.nis}
                         </p>
                       </td>
@@ -1298,7 +1298,7 @@ export function DaftarNilaiView({
                               onChange={(e) =>
                                 handleScoreChange(item.student.id, col.id, e.target.value)
                               }
-                              className={`sg-bare-input h-8 w-16 rounded-lg text-center font-mono text-[12.5px] font-semibold transition-colors focus:bg-[#0F7682]/10 dark:focus:bg-[#25A4B2]/20 ${
+                              className={`sg-bare-input h-8 w-16 rounded-lg text-center font-mono text-[14px] font-semibold transition-colors focus:bg-[#0B5E68]/10 dark:focus:bg-[#25A4B2]/20 ${
                                 cellBelow
                                   ? 'bg-rose-500/10 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300'
                                   : 'bg-transparent text-[#1B2B31] dark:text-[#EAF2F4]'
@@ -1309,7 +1309,7 @@ export function DaftarNilaiView({
                       })}
 
                       {/* Average SH */}
-                      <td className="px-2.5 py-2 text-center font-mono text-[12.5px] font-semibold text-[#0B5962] dark:text-[#67D4DF]">
+                      <td className="px-2.5 py-2 text-center font-mono text-[14px] font-semibold text-[#0B5962] dark:text-[#67D4DF]">
                         {formatScore(item.avgSh)}
                       </td>
 
@@ -1325,7 +1325,7 @@ export function DaftarNilaiView({
                             onChange={(e) =>
                               handleScoreChange(item.student.id, 'sas', e.target.value)
                             }
-                            className={`sg-bare-input h-8 w-16 rounded-lg text-center font-mono text-[12.5px] font-semibold transition-colors focus:bg-indigo-500/12 dark:focus:bg-indigo-400/20 ${
+                            className={`sg-bare-input h-8 w-16 rounded-lg text-center font-mono text-[14px] font-semibold transition-colors focus:bg-indigo-500/12 dark:focus:bg-indigo-400/20 ${
                               item.sasVal !== null && item.sasVal < sheet.kktp
                                 ? 'bg-rose-500/10 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300'
                                 : 'bg-indigo-500/[0.05] text-indigo-800 dark:bg-indigo-400/10 dark:text-indigo-200'
@@ -1337,7 +1337,7 @@ export function DaftarNilaiView({
                       {/* Final Nilai Rapor */}
                       <td className="px-2.5 py-2 text-center">
                         <span
-                          className={`inline-flex min-w-[44px] items-center justify-center rounded-lg px-2 py-1 font-mono text-[13px] font-bold ${
+                          className={`inline-flex min-w-[44px] items-center justify-center rounded-lg px-2 py-1 font-mono text-[15px] font-bold ${
                             isPassed
                               ? 'bg-emerald-500/14 text-emerald-800 dark:bg-emerald-400/20 dark:text-emerald-200'
                               : isBelow
@@ -1348,7 +1348,7 @@ export function DaftarNilaiView({
                           {item.raporScore !== null ? item.raporScore : '—'}
                         </span>
                         {item.raporPartial && (
-                          <p className="mt-0.5 text-[9.5px] text-[#587078] dark:text-[#98AEB6]">
+                          <p className="mt-0.5 text-[12px] text-[#587078] dark:text-[#98AEB6]">
                             sementara
                           </p>
                         )}
@@ -1359,33 +1359,33 @@ export function DaftarNilaiView({
                         {item.importedAch ? (
                           <div className="space-y-0.5">
                             <div className="flex items-center justify-between gap-1">
-                              <p className="text-[10.5px] font-semibold text-emerald-700 dark:text-emerald-300">
+                              <p className="text-[12px] font-semibold text-emerald-700 dark:text-emerald-300">
                                 Tercapai (impor)
                               </p>
                               <button
                                 type="button"
                                 onClick={() => handleClearImportedTp(item.student.id)}
                                 title="Hapus catatan TP impor dan hitung otomatis dari nilai SH"
-                                className="text-[10px] font-medium text-[#587078] hover:text-rose-600 hover:underline dark:text-[#98AEB6]"
+                                className="text-[12px] font-medium text-[#587078] hover:text-rose-600 hover:underline dark:text-[#98AEB6]"
                               >
                                 Hitung ulang
                               </button>
                             </div>
-                            <p className="line-clamp-2 text-[10.5px] leading-snug text-[#456069] dark:text-[#A4B9C1]">
+                            <p className="line-clamp-2 text-[12px] leading-snug text-[#456069] dark:text-[#A4B9C1]">
                               {item.importedAch}
                             </p>
                           </div>
                         ) : item.tpAchieved.length > 0 ? (
                           <div className="space-y-0.5">
-                            <p className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+                            <p className="text-[13px] font-semibold text-emerald-700 dark:text-emerald-300">
                               {item.tpAchieved.length} TP tercapai
                             </p>
-                            <p className="line-clamp-2 text-[10.5px] leading-snug text-[#456069] dark:text-[#A4B9C1]">
+                            <p className="line-clamp-2 text-[12px] leading-snug text-[#456069] dark:text-[#A4B9C1]">
                               {item.tpAchieved.join(', ')}
                             </p>
                           </div>
                         ) : (
-                          <p className="text-center text-[11.5px] text-[#94A8B0]">—</p>
+                          <p className="text-center text-[13px] text-[#94A8B0]">—</p>
                         )}
                       </td>
 
@@ -1393,24 +1393,24 @@ export function DaftarNilaiView({
                       <td className="px-3 py-2 align-middle">
                         {item.importedUnach && item.importedUnach !== '—' && item.importedUnach !== '-' ? (
                           <div className="space-y-0.5">
-                            <p className="text-[10.5px] font-semibold text-rose-700 dark:text-rose-300">
+                            <p className="text-[12px] font-semibold text-rose-700 dark:text-rose-300">
                               Perlu bimbingan (impor)
                             </p>
-                            <p className="line-clamp-2 text-[10.5px] leading-snug text-[#456069] dark:text-[#A4B9C1]">
+                            <p className="line-clamp-2 text-[12px] leading-snug text-[#456069] dark:text-[#A4B9C1]">
                               {item.importedUnach}
                             </p>
                           </div>
                         ) : item.tpUnachieved.length > 0 && !item.hasImportedTp ? (
                           <div className="space-y-0.5">
-                            <p className="text-[11px] font-semibold text-rose-700 dark:text-rose-300">
+                            <p className="text-[13px] font-semibold text-rose-700 dark:text-rose-300">
                               {item.tpUnachieved.length} TP perlu bimbingan
                             </p>
-                            <p className="line-clamp-2 text-[10.5px] leading-snug text-[#456069] dark:text-[#A4B9C1]">
+                            <p className="line-clamp-2 text-[12px] leading-snug text-[#456069] dark:text-[#A4B9C1]">
                               {item.tpUnachieved.join(', ')}
                             </p>
                           </div>
                         ) : (
-                          <p className="text-center text-[11.5px] text-emerald-700/80 dark:text-emerald-300/75">
+                          <p className="text-center text-[13px] text-emerald-700/80 dark:text-emerald-300/75">
                             {item.importedAch || item.tpAchieved.length > 0 ? 'Tuntas semua' : '—'}
                           </p>
                         )}
@@ -1423,7 +1423,7 @@ export function DaftarNilaiView({
           </table>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#0F7682]/[0.1] px-4 py-2.5 text-[11.5px] text-[#587078] dark:border-white/[0.08] dark:text-[#98AEB6]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#0B5E68]/[0.1] px-4 py-2.5 text-[13px] text-[#587078] dark:border-white/[0.08] dark:text-[#98AEB6]">
           <span>
             Klik judul kolom <strong className="font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">SH</strong> untuk mengubah nama atau label TP. Semua perubahan tersimpan otomatis.
           </span>

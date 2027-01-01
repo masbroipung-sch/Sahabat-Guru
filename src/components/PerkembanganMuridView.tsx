@@ -135,7 +135,7 @@ export function PerkembanganMuridView({
         <h2 className="mt-3 text-[17px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
           Akses Dibatasi untuk Perlindungan Data Pribadi
         </h2>
-        <p className="mx-auto mt-1.5 max-w-md text-[13px] leading-relaxed text-[#587078] dark:text-[#98AEB6]">
+        <p className="mx-auto mt-1.5 max-w-md text-[15px] leading-relaxed text-[#587078] dark:text-[#98AEB6]">
           Catatan perkembangan pedagogis dan pendampingan murid hanya dapat diakses oleh Guru kelas terkait dan Kepala Sekolah.
         </p>
       </div>
@@ -214,9 +214,9 @@ export function PerkembanganMuridView({
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2 px-0.5 text-[12px] text-[#587078] dark:text-[#98AEB6]">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-0.5 text-[14px] text-[#587078] dark:text-[#98AEB6]">
         <span className="inline-flex items-center gap-1.5">
-          <Lock className="h-3.5 w-3.5 text-[#0F7682] dark:text-[#52C6D2]" strokeWidth={1.75} />
+          <Lock className="h-3.5 w-3.5 text-[#0B5E68] dark:text-[#52C6D2]" strokeWidth={1.75} />
           {role === 'guru' && assignedClass
             ? `${assignedClass} · ${scopedStudents.length} murid · Akses terbatas`
             : `${classes.length} rombel · Akses terbatas`}
@@ -245,7 +245,7 @@ export function PerkembanganMuridView({
             value={catFilter}
             onChange={(e) => setCatFilter(e.target.value as 'Semua' | ProgressNoteCategory)}
             aria-label="Filter kategori"
-            className="sg-input h-9 w-full rounded-full px-3.5 text-[12.5px] font-medium"
+            className="sg-input h-9 w-full rounded-full px-3.5 text-[14px] font-medium"
           >
             <option value="Semua">Semua Kategori ({sortedNotes.length})</option>
             {CATEGORIES.map((c) => (
@@ -281,7 +281,7 @@ export function PerkembanganMuridView({
           <div className="space-y-4">
             <div className="grid min-w-0 gap-3 sm:grid-cols-2">
               <div className="min-w-0">
-                <label className="mb-1.5 block text-[12px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
+                <label className="mb-1.5 block text-[14px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
                   Nama Murid
                 </label>
                 <select
@@ -304,7 +304,7 @@ export function PerkembanganMuridView({
                 </select>
               </div>
               <div className="min-w-0">
-                <label className="mb-1.5 block text-[12px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
+                <label className="mb-1.5 block text-[14px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
                   Kategori Catatan
                 </label>
                 <select
@@ -324,7 +324,7 @@ export function PerkembanganMuridView({
                 </select>
               </div>
               <div className="min-w-0">
-                <label className="mb-1.5 block text-[12px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
+                <label className="mb-1.5 block text-[14px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
                   Tanggal
                 </label>
                 <input
@@ -338,7 +338,7 @@ export function PerkembanganMuridView({
                 />
               </div>
               <div className="min-w-0">
-                <label className="mb-1.5 block text-[12px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
+                <label className="mb-1.5 block text-[14px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
                   Konteks / Mata Pelajaran
                 </label>
                 <select
@@ -362,10 +362,10 @@ export function PerkembanganMuridView({
 
             <div>
               <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
-                <label className="text-[13px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+                <label className="text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                   Observasi Faktual
                 </label>
-                <span className="text-[11.5px] text-[#587078] dark:text-[#98AEB6]">
+                <span className="text-[13px] text-[#587078] dark:text-[#98AEB6]">
                   Catat fakta objektif tanpa label negatif.
                 </span>
               </div>
@@ -386,7 +386,7 @@ export function PerkembanganMuridView({
                 <button
                   type="button"
                   onClick={onOpenAi}
-                  className="sg-btn-ai inline-flex h-9 items-center gap-1.5 px-3.5 text-[12.5px] font-semibold"
+                  className="sg-btn-ai inline-flex h-9 items-center gap-1.5 px-3.5 text-[14px] font-semibold"
                 >
                   <Wand2 className="h-3.5 w-3.5" strokeWidth={1.75} />
                   <span>Bantu Format AI</span>
@@ -396,7 +396,7 @@ export function PerkembanganMuridView({
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[12.5px] font-semibold text-white"
+                  className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[14px] font-semibold text-white"
                 >
                   <span>Lanjut: Tindak Lanjut</span>
                   <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
@@ -406,22 +406,22 @@ export function PerkembanganMuridView({
           </div>
         ) : (
           <div className="space-y-4">
-            <div className="rounded-[14px] bg-[#0F7682]/[0.045] px-4 py-3 dark:bg-white/[0.045]">
-              <p className="text-[11.5px] font-semibold text-[#0F7682] dark:text-[#67D4DF]">
+            <div className="rounded-[14px] bg-[#0B5E68]/[0.045] px-4 py-3 dark:bg-white/[0.045]">
+              <p className="text-[13px] font-semibold text-[#0B5E68] dark:text-[#67D4DF]">
                 {currentCategory} · {formatShortDate(currentDate)}
               </p>
               <h3 className="mt-0.5 break-words text-[18px] font-bold leading-snug text-[#1B2B31] dark:text-[#EAF2F4]">
                 {currentStudent?.name || 'Pilih Murid'}
               </h3>
               {currentNoteText && (
-                <p className="mt-1.5 whitespace-pre-line break-words text-[13px] leading-relaxed text-[#334A52] dark:text-[#C8DCE2]">
+                <p className="mt-1.5 whitespace-pre-line break-words text-[15px] leading-relaxed text-[#334A52] dark:text-[#C8DCE2]">
                   {currentNoteText}
                 </p>
               )}
             </div>
 
             <div>
-              <label className="mb-1.5 block text-[13px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+              <label className="mb-1.5 block text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                 Umpan Balik &amp; Tindak Lanjut
               </label>
               <textarea
@@ -437,7 +437,7 @@ export function PerkembanganMuridView({
             </div>
 
             {activeNote && (
-              <p className="text-[12px] text-[#587078] dark:text-[#98AEB6]">
+              <p className="text-[14px] text-[#587078] dark:text-[#98AEB6]">
                 Dicatat oleh {activeNote.recordedBy} · {formatShortDate(activeNote.date)}
               </p>
             )}
@@ -447,7 +447,7 @@ export function PerkembanganMuridView({
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="sg-btn-secondary inline-flex h-9 items-center gap-1.5 px-3.5 text-[12.5px] font-semibold"
+                  className="sg-btn-secondary inline-flex h-9 items-center gap-1.5 px-3.5 text-[14px] font-semibold"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.9} />
                   <span>Kembali</span>
@@ -458,7 +458,7 @@ export function PerkembanganMuridView({
                   <button
                     type="button"
                     onClick={() => flashSaved('Catatan sudah tersimpan')}
-                    className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[12.5px] font-semibold text-white"
+                    className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[14px] font-semibold text-white"
                   >
                     <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2} />
                     <span>Selesai</span>
@@ -468,7 +468,7 @@ export function PerkembanganMuridView({
                     type="button"
                     disabled={!fNote.trim() || scopedStudents.length === 0}
                     onClick={handleCreate}
-                    className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[12.5px] font-semibold text-white disabled:opacity-50"
+                    className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[14px] font-semibold text-white disabled:opacity-50"
                   >
                     <span>Simpan Catatan</span>
                   </button>

@@ -41,7 +41,7 @@ const TODO_PRIORITY_OPTIONS: Array<{ value: TodoPriority; label: string }> = [
 ];
 
 const NOTE_COLOR_OPTIONS: Array<{ value: StickyNoteColor; label: string; dot: string }> = [
-  { value: 'teal', label: 'Teal', dot: 'bg-[#0F7682]' },
+  { value: 'teal', label: 'Teal', dot: 'bg-[#0B5E68]' },
   { value: 'cyan', label: 'Biru', dot: 'bg-sky-500' },
   { value: 'indigo', label: 'Indigo', dot: 'bg-indigo-500' },
   { value: 'emerald', label: 'Hijau', dot: 'bg-emerald-500' },
@@ -332,12 +332,12 @@ export function ScheduleImportModal({
       <div className="sg-modal-backdrop absolute inset-0" onClick={handleClose} />
       <div className="sg-glass-modal relative z-10 flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-[22px]">
         {/* Header */}
-        <div className="flex items-start justify-between gap-3 border-b border-[#0F7682]/12 px-5 py-4 dark:border-white/10">
+        <div className="flex items-start justify-between gap-3 border-b border-[#0B5E68]/12 px-5 py-4 dark:border-white/10">
           <div>
             <h3 className="text-[16px] font-bold tracking-[-0.015em] text-[#1B2B31] dark:text-[#EAF2F4]">
               Impor Jadwal dari Gambar &amp; Teks WA
             </h3>
-            <p className="mt-0.5 text-[12px] text-[#587078] dark:text-[#98AEB6]">
+            <p className="mt-0.5 text-[14px] text-[#587078] dark:text-[#98AEB6]">
               Unggah foto jadwal/edaran atau tempel pesan WhatsApp — tinjau hasilnya sebelum disimpan ke Kalender, To-do, atau Catatan.
             </p>
           </div>
@@ -370,13 +370,13 @@ export function ScheduleImportModal({
                 }}
               />
               {imageDataUrl ? (
-                <div className="relative flex h-full min-h-[144px] flex-col overflow-hidden rounded-[14px] border border-[#0F7682]/22 bg-white/80 dark:border-white/12 dark:bg-[#162730]">
+                <div className="relative flex h-full min-h-[144px] flex-col overflow-hidden rounded-[14px] border border-[#0B5E68]/22 bg-white/80 dark:border-white/12 dark:bg-[#162730]">
                   <img
                     src={imageDataUrl}
                     alt={imageName || 'Pratinjau gambar jadwal'}
                     className="h-28 w-full object-cover object-top"
                   />
-                  <div className="flex items-center justify-between gap-2 px-3 py-2 text-[11.5px]">
+                  <div className="flex items-center justify-between gap-2 px-3 py-2 text-[13px]">
                     <span className="truncate font-medium text-[#1B2B31] dark:text-[#EAF2F4]">
                       {imageName}
                     </span>
@@ -385,7 +385,7 @@ export function ScheduleImportModal({
                         type="button"
                         disabled={extracting}
                         onClick={() => fileInputRef.current?.click()}
-                        className="rounded-md px-2 py-1 text-[11px] font-semibold text-[#0F7682] hover:bg-[#0F7682]/10 dark:text-[#67D4DF]"
+                        className="rounded-md px-2 py-1 text-[13px] font-semibold text-[#0B5E68] hover:bg-[#0B5E68]/10 dark:text-[#67D4DF]"
                       >
                         Ganti
                       </button>
@@ -410,16 +410,16 @@ export function ScheduleImportModal({
                   type="button"
                   disabled={extracting}
                   onClick={() => fileInputRef.current?.click()}
-                  className="flex h-full min-h-[144px] w-full flex-col items-center justify-center gap-2 rounded-[14px] border border-dashed border-[#0F7682]/32 bg-white/60 px-4 py-5 text-center transition-colors hover:border-[#0F7682]/55 hover:bg-white/90 dark:border-white/18 dark:bg-white/[0.03] dark:hover:bg-white/[0.06]"
+                  className="flex h-full min-h-[144px] w-full flex-col items-center justify-center gap-2 rounded-[14px] border border-dashed border-[#0B5E68]/32 bg-white/60 px-4 py-5 text-center transition-colors hover:border-[#0B5E68]/55 hover:bg-white/90 dark:border-white/18 dark:bg-white/[0.03] dark:hover:bg-white/[0.06]"
                 >
                   <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/12 text-sky-700 dark:bg-sky-400/18 dark:text-sky-300">
                     <FileImage className="h-5 w-5" strokeWidth={1.85} />
                   </span>
                   <div>
-                    <p className="text-[12.5px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
+                    <p className="text-[14px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
                       Unggah Foto / Tangkapan Layar
                     </p>
-                    <p className="mt-0.5 text-[11px] text-[#587078] dark:text-[#98AEB6]">
+                    <p className="mt-0.5 text-[13px] text-[#587078] dark:text-[#98AEB6]">
                       JPG, PNG, atau WebP · maks. 7 MB
                     </p>
                   </div>
@@ -431,7 +431,7 @@ export function ScheduleImportModal({
             <div className="flex flex-col sm:col-span-7">
               <label
                 htmlFor="schedule-raw-text"
-                className="mb-1.5 text-[11.5px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]"
+                className="mb-1.5 text-[13px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]"
               >
                 Tempel Teks Pesan WA / Edaran (Opsional)
               </label>
@@ -442,14 +442,14 @@ export function ScheduleImportModal({
                 value={rawText}
                 onChange={(e) => setRawText(e.target.value)}
                 placeholder={'Contoh:\nAssalamu’alaikum Bapak/Ibu guru, besok Selasa pukul 09.00 rapat koordinasi di Ruang Guru. Mohon siapkan rekap nilai kelas 5 paling lambat Kamis. Seragam batik.'}
-                className="sg-input min-h-[104px] flex-1 resize-none rounded-[12px] px-3 py-2.5 text-[12.5px] leading-relaxed"
+                className="sg-input min-h-[104px] flex-1 resize-none rounded-[12px] px-3 py-2.5 text-[14px] leading-relaxed"
               />
             </div>
           </div>
 
           {/* Extract Action Bar */}
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-[11.5px] text-[#587078] dark:text-[#98AEB6]">
+            <span className="text-[13px] text-[#587078] dark:text-[#98AEB6]">
               Bisa mengisi gambar saja, teks saja, atau keduanya sekaligus.
             </span>
             <div className="flex items-center gap-2">
@@ -458,7 +458,7 @@ export function ScheduleImportModal({
                   type="button"
                   disabled={extracting}
                   onClick={resetAll}
-                  className="sg-btn-secondary h-9 px-3.5 text-[12px] font-semibold disabled:opacity-50"
+                  className="sg-btn-secondary h-9 px-3.5 text-[14px] font-semibold disabled:opacity-50"
                 >
                   Bersihkan
                 </button>
@@ -467,7 +467,7 @@ export function ScheduleImportModal({
                 type="button"
                 disabled={extracting || (!imageDataUrl && !rawText.trim())}
                 onClick={() => void handleExtract()}
-                className="sg-btn-ai inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap px-4 text-[12.5px] font-semibold disabled:opacity-50"
+                className="sg-btn-ai inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap px-4 text-[14px] font-semibold disabled:opacity-50"
               >
                 {extracting ? (
                   <>
@@ -485,14 +485,14 @@ export function ScheduleImportModal({
           </div>
 
           {errorMsg && (
-            <div className="flex items-start gap-2 rounded-[12px] border border-rose-500/25 bg-rose-50 px-3.5 py-2.5 text-[12px] font-medium text-rose-700 dark:border-rose-400/30 dark:bg-rose-500/15 dark:text-rose-200">
+            <div className="flex items-start gap-2 rounded-[12px] border border-rose-500/25 bg-rose-50 px-3.5 py-2.5 text-[14px] font-medium text-rose-700 dark:border-rose-400/30 dark:bg-rose-500/15 dark:text-rose-200">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.9} />
               <span>{errorMsg}</span>
             </div>
           )}
 
           {summary && (
-            <div className="flex items-start gap-2 rounded-[12px] border border-sky-500/25 bg-sky-50 px-3.5 py-2.5 text-[12px] font-medium text-sky-900 dark:border-sky-400/30 dark:bg-sky-500/15 dark:text-sky-100">
+            <div className="flex items-start gap-2 rounded-[12px] border border-sky-500/25 bg-sky-50 px-3.5 py-2.5 text-[14px] font-medium text-sky-900 dark:border-sky-400/30 dark:bg-sky-500/15 dark:text-sky-100">
               <UploadCloud className="mt-0.5 h-4 w-4 shrink-0 text-sky-700 dark:text-sky-300" strokeWidth={1.85} />
               <span>{summary}</span>
             </div>
@@ -501,8 +501,8 @@ export function ScheduleImportModal({
           {/* Review Results */}
           {events.length > 0 && (
             <div className="space-y-2.5">
-              <div className="flex items-center gap-2 text-[12.5px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
-                <Calendar className="h-4 w-4 text-[#0F7682] dark:text-[#67D4DF]" strokeWidth={1.85} />
+              <div className="flex items-center gap-2 text-[14px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+                <Calendar className="h-4 w-4 text-[#0B5E68] dark:text-[#67D4DF]" strokeWidth={1.85} />
                 <span>Agenda Kalender ({events.filter((e) => e.selected).length}/{events.length})</span>
               </div>
               <div className="space-y-2">
@@ -511,7 +511,7 @@ export function ScheduleImportModal({
                     key={ev.id}
                     className={`space-y-2 rounded-[14px] border p-3 transition-colors ${
                       ev.selected
-                        ? 'border-[#0F7682]/22 bg-white dark:border-[#25A4B2]/30 dark:bg-[#162730]'
+                        ? 'border-[#0B5E68]/22 bg-white dark:border-[#25A4B2]/30 dark:bg-[#162730]'
                         : 'border-slate-200/70 bg-slate-50/70 opacity-65 dark:border-white/10 dark:bg-white/[0.02]'
                     }`}
                   >
@@ -527,7 +527,7 @@ export function ScheduleImportModal({
                           )
                         }
                         aria-label={`Pilih agenda ${ev.title}`}
-                        className="h-4 w-4 accent-[#0F7682]"
+                        className="h-4 w-4 accent-[#0B5E68]"
                       />
                       <input
                         type="text"
@@ -540,7 +540,7 @@ export function ScheduleImportModal({
                           )
                         }
                         placeholder="Judul agenda"
-                        className="sg-input h-8 flex-1 rounded-[9px] px-2.5 text-[12.5px] font-semibold"
+                        className="sg-input h-8 flex-1 rounded-[9px] px-2.5 text-[14px] font-semibold"
                       />
                       <button
                         type="button"
@@ -562,7 +562,7 @@ export function ScheduleImportModal({
                             )
                           )
                         }
-                        className="sg-input h-8 rounded-[8px] px-2 text-[11.5px]"
+                        className="sg-input h-8 rounded-[8px] px-2 text-[13px]"
                       />
                       <div className="flex items-center gap-1">
                         <input
@@ -575,9 +575,9 @@ export function ScheduleImportModal({
                               )
                             )
                           }
-                          className="sg-input h-8 w-full rounded-[8px] px-2 text-[11.5px]"
+                          className="sg-input h-8 w-full rounded-[8px] px-2 text-[13px]"
                         />
-                        <span className="text-[11px] text-[#587078]">-</span>
+                        <span className="text-[13px] text-[#587078]">-</span>
                         <input
                           type="time"
                           value={ev.endTime}
@@ -588,7 +588,7 @@ export function ScheduleImportModal({
                               )
                             )
                           }
-                          className="sg-input h-8 w-full rounded-[8px] px-2 text-[11.5px]"
+                          className="sg-input h-8 w-full rounded-[8px] px-2 text-[13px]"
                         />
                       </div>
                       <select
@@ -602,7 +602,7 @@ export function ScheduleImportModal({
                             )
                           )
                         }
-                        className="sg-input h-8 rounded-[8px] px-2 text-[11.5px]"
+                        className="sg-input h-8 rounded-[8px] px-2 text-[13px]"
                       >
                         {EVENT_CATEGORY_OPTIONS.map((opt) => (
                           <option key={opt.value} value={opt.value}>
@@ -621,7 +621,7 @@ export function ScheduleImportModal({
                           )
                         }
                         placeholder="Lokasi (opsional)"
-                        className="sg-input h-8 rounded-[8px] px-2 text-[11.5px]"
+                        className="sg-input h-8 rounded-[8px] px-2 text-[13px]"
                       />
                     </div>
                   </div>
@@ -632,7 +632,7 @@ export function ScheduleImportModal({
 
           {todos.length > 0 && (
             <div className="space-y-2.5">
-              <div className="flex items-center gap-2 text-[12.5px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+              <div className="flex items-center gap-2 text-[14px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                 <ListTodo className="h-4 w-4 text-indigo-600 dark:text-indigo-300" strokeWidth={1.85} />
                 <span>To-do &amp; Pengingat ({todos.filter((t) => t.selected).length}/{todos.length})</span>
               </div>
@@ -671,7 +671,7 @@ export function ScheduleImportModal({
                           )
                         }
                         placeholder="Judul tugas"
-                        className="sg-input h-8 flex-1 rounded-[9px] px-2.5 text-[12.5px] font-semibold"
+                        className="sg-input h-8 flex-1 rounded-[9px] px-2.5 text-[14px] font-semibold"
                       />
                       <button
                         type="button"
@@ -693,7 +693,7 @@ export function ScheduleImportModal({
                             )
                           )
                         }
-                        className="sg-input h-8 rounded-[8px] px-2 text-[11.5px]"
+                        className="sg-input h-8 rounded-[8px] px-2 text-[13px]"
                       />
                       <select
                         value={td.priority}
@@ -706,7 +706,7 @@ export function ScheduleImportModal({
                             )
                           )
                         }
-                        className="sg-input h-8 rounded-[8px] px-2 text-[11.5px]"
+                        className="sg-input h-8 rounded-[8px] px-2 text-[13px]"
                       >
                         {TODO_PRIORITY_OPTIONS.map((opt) => (
                           <option key={opt.value} value={opt.value}>
@@ -725,7 +725,7 @@ export function ScheduleImportModal({
                           )
                         }
                         placeholder="Catatan tambahan (opsional)"
-                        className="sg-input h-8 rounded-[8px] px-2 text-[11.5px]"
+                        className="sg-input h-8 rounded-[8px] px-2 text-[13px]"
                       />
                     </div>
                   </div>
@@ -736,7 +736,7 @@ export function ScheduleImportModal({
 
           {notes.length > 0 && (
             <div className="space-y-2.5">
-              <div className="flex items-center gap-2 text-[12.5px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+              <div className="flex items-center gap-2 text-[14px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                 <StickyNote className="h-4 w-4 text-emerald-600 dark:text-emerald-300" strokeWidth={1.85} />
                 <span>Catatan Tempel ({notes.filter((n) => n.selected).length}/{notes.length})</span>
               </div>
@@ -775,7 +775,7 @@ export function ScheduleImportModal({
                           )
                         }
                         placeholder="Judul catatan"
-                        className="sg-input h-8 flex-1 rounded-[9px] px-2.5 text-[12.5px] font-semibold"
+                        className="sg-input h-8 flex-1 rounded-[9px] px-2.5 text-[14px] font-semibold"
                       />
                       <select
                         value={nt.color}
@@ -788,7 +788,7 @@ export function ScheduleImportModal({
                             )
                           )
                         }
-                        className="sg-input h-8 rounded-[8px] px-2 text-[11.5px]"
+                        className="sg-input h-8 rounded-[8px] px-2 text-[13px]"
                       >
                         {NOTE_COLOR_OPTIONS.map((c) => (
                           <option key={c.value} value={c.value}>
@@ -817,7 +817,7 @@ export function ScheduleImportModal({
                           )
                         }
                         placeholder="Isi catatan..."
-                        className="sg-input rounded-[8px] px-2.5 py-1.5 text-[12px] sm:col-span-3"
+                        className="sg-input rounded-[8px] px-2.5 py-1.5 text-[14px] sm:col-span-3"
                       />
                       <input
                         type="text"
@@ -830,7 +830,7 @@ export function ScheduleImportModal({
                           )
                         }
                         placeholder="Label"
-                        className="sg-input h-8 self-start rounded-[8px] px-2 text-[11.5px]"
+                        className="sg-input h-8 self-start rounded-[8px] px-2 text-[13px]"
                       />
                     </div>
                   </div>
@@ -841,8 +841,8 @@ export function ScheduleImportModal({
         </div>
 
         {/* Footer */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#0F7682]/12 px-5 py-3.5 dark:border-white/10">
-          <span className="text-[11.5px] text-[#587078] dark:text-[#98AEB6]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#0B5E68]/12 px-5 py-3.5 dark:border-white/10">
+          <span className="text-[13px] text-[#587078] dark:text-[#98AEB6]">
             Data yang disimpan langsung tersinkron ke perangkat lain Anda.
           </span>
           <div className="flex items-center gap-2">
@@ -850,7 +850,7 @@ export function ScheduleImportModal({
               type="button"
               disabled={extracting}
               onClick={handleClose}
-              className="sg-btn-secondary h-9 px-4 text-[12.5px] font-semibold"
+              className="sg-btn-secondary h-9 px-4 text-[14px] font-semibold"
             >
               Batal
             </button>
@@ -858,7 +858,7 @@ export function ScheduleImportModal({
               type="button"
               disabled={extracting || selectedCount === 0}
               onClick={handleSaveSelected}
-              className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-5 text-[12.5px] font-bold text-white whitespace-nowrap shrink-0 disabled:opacity-45"
+              className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-5 text-[14px] font-bold text-white whitespace-nowrap shrink-0 disabled:opacity-45"
             >
               <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2} />
               <span>Simpan Terpilih ({selectedCount})</span>

@@ -8,9 +8,9 @@ interface AvatarProps {
 }
 
 const SIZE_CLASSES: Record<NonNullable<AvatarProps['size']>, string> = {
-  sm: 'h-7 w-7 text-[11px]',
-  md: 'h-9 w-9 text-[12px]',
-  lg: 'h-11 w-11 text-[13px]',
+  sm: 'h-7 w-7 text-[13px]',
+  md: 'h-9 w-9 text-[14px]',
+  lg: 'h-11 w-11 text-[15px]',
   xl: 'h-16 w-16 text-[18px]',
 };
 
@@ -35,7 +35,7 @@ export function Avatar({ src, name, size = 'md', className = '' }: AvatarProps) 
     return (
       <div
         aria-label={name}
-        className={`flex shrink-0 items-center justify-center rounded-full bg-[#0F7682]/14 font-semibold text-[#0F7682] ring-1 ring-inset ring-[#0F7682]/25 dark:bg-[#25A4B2]/20 dark:text-[#67D4DF] dark:ring-[#25A4B2]/35 ${SIZE_CLASSES[size]} ${className}`}
+        className={`flex shrink-0 items-center justify-center rounded-full bg-[#0B5E68]/14 font-semibold text-[#0B5E68] ring-1 ring-inset ring-[#0B5E68]/25 dark:bg-[#25A4B2]/20 dark:text-[#67D4DF] dark:ring-[#25A4B2]/35 ${SIZE_CLASSES[size]} ${className}`}
       >
         {getInitials(name)}
       </div>

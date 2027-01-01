@@ -59,9 +59,9 @@ import {
 } from './RpmEditorSection';
 import { UnderlineTabs } from './ScheduleShared';
 
-const INPUT_CLASS = 'sg-input w-full rounded-[11px] px-3 py-2 text-[13px]';
+const INPUT_CLASS = 'sg-input w-full rounded-[11px] px-3 py-2 text-[15px]';
 
-const LABEL_CLASS = 'mb-1.5 block text-[12.5px] font-medium text-[#2B3D4E] dark:text-[#C8DCE2]';
+const LABEL_CLASS = 'mb-1.5 block text-[14px] font-medium text-[#2B3D4E] dark:text-[#C8DCE2]';
 
 const MATERIAL_TYPES: TeachingMaterialType[] = [
   'RPM',
@@ -273,7 +273,7 @@ const SCHEDULE_CATEGORIES: Array<{
     tone: {
       card: 'border-[#C2E3E6] bg-[#ECF7F8] dark:border-[#25A4B2]/25 dark:bg-[#132A2E]',
       title: 'text-[#0F5B64] dark:text-[#88D8E0]',
-      dot: 'bg-[#0F7682] dark:bg-[#25A4B2]',
+      dot: 'bg-[#0B5E68] dark:bg-[#25A4B2]',
       badge: 'border-[#C2E3E6]/90 bg-white/85 text-[#0F5B64] dark:border-[#25A4B2]/30 dark:bg-[#19363B] dark:text-[#A3E3EA]',
       meta: 'text-[#3D6D73] dark:text-[#7FB6BE]',
       pillText: 'text-[#0F5B64] dark:text-[#88D8E0]',
@@ -549,7 +549,7 @@ export function JadwalMengajarView({
           <h2 className="text-[17px] font-bold tracking-[-0.015em] text-[#1B2B31] dark:text-[#EAF2F4] sm:text-[18px]">
             Jadwal Pelajaran {selectedClass}
           </h2>
-          <p className="mt-0.5 text-[13px] text-[#587078] dark:text-[#98AEB6]">
+          <p className="mt-0.5 text-[15px] text-[#587078] dark:text-[#98AEB6]">
             {subtitleParts.join(' · ')} · Istirahat 09.35–09.55 &amp; 11.05–11.25
           </p>
         </div>
@@ -562,9 +562,9 @@ export function JadwalMengajarView({
                   key={cls}
                   type="button"
                   onClick={() => setSelectedClass(cls)}
-                  className={`h-7 rounded-full px-3 text-[12px] font-semibold transition-colors ${
+                  className={`h-7 rounded-full px-3 text-[14px] font-semibold transition-colors ${
                     selectedClass === cls
-                      ? 'bg-white text-[#0F7682] shadow-xs dark:bg-[#1E2E35] dark:text-[#67D4DF]'
+                      ? 'bg-white text-[#0B5E68] shadow-xs dark:bg-[#1E2E35] dark:text-[#67D4DF]'
                       : 'text-[#587078] hover:text-[#1B2B31] dark:text-[#98AEB6]'
                   }`}
                 >
@@ -578,9 +578,9 @@ export function JadwalMengajarView({
             <button
               type="button"
               onClick={() => setViewMode('tabel')}
-              className={`h-7 rounded-full px-3 text-[12px] font-semibold transition-colors ${
+              className={`h-7 rounded-full px-3 text-[14px] font-semibold transition-colors ${
                 viewMode === 'tabel'
-                  ? 'bg-white text-[#0F7682] shadow-xs dark:bg-[#1E2E35] dark:text-[#67D4DF]'
+                  ? 'bg-white text-[#0B5E68] shadow-xs dark:bg-[#1E2E35] dark:text-[#67D4DF]'
                   : 'text-[#587078] hover:text-[#1B2B31] dark:text-[#98AEB6]'
               }`}
             >
@@ -589,9 +589,9 @@ export function JadwalMengajarView({
             <button
               type="button"
               onClick={() => setViewMode('kartu')}
-              className={`h-7 rounded-full px-3 text-[12px] font-semibold transition-colors ${
+              className={`h-7 rounded-full px-3 text-[14px] font-semibold transition-colors ${
                 viewMode === 'kartu'
-                  ? 'bg-white text-[#0F7682] shadow-xs dark:bg-[#1E2E35] dark:text-[#67D4DF]'
+                  ? 'bg-white text-[#0B5E68] shadow-xs dark:bg-[#1E2E35] dark:text-[#67D4DF]'
                   : 'text-[#587078] hover:text-[#1B2B31] dark:text-[#98AEB6]'
               }`}
             >
@@ -605,10 +605,10 @@ export function JadwalMengajarView({
                 type="button"
                 onClick={() => setEditMode((prev) => !prev)}
                 title={editMode ? 'Selesai mengedit jadwal' : 'Edit jadwal pelajaran'}
-                className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[12.5px] font-semibold transition-colors ${
+                className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[14px] font-semibold transition-colors ${
                   editMode
-                    ? 'border-[#0F7682]/40 bg-[#0F7682]/10 text-[#0F7682] dark:border-[#67D4DF]/40 dark:bg-[#25A4B2]/20 dark:text-[#7CE0EA]'
-                    : 'border-[#DCE7EA] bg-white/90 text-[#334A52] hover:border-[#0F7682]/35 hover:text-[#0F7682] dark:border-white/10 dark:bg-[#152228]/90 dark:text-[#C8DCE2] dark:hover:text-[#7CE0EA]'
+                    ? 'border-[#0B5E68]/40 bg-[#0B5E68]/10 text-[#0B5E68] dark:border-[#67D4DF]/40 dark:bg-[#25A4B2]/20 dark:text-[#7CE0EA]'
+                    : 'border-[#DCE7EA] bg-white/90 text-[#334A52] hover:border-[#0B5E68]/35 hover:text-[#0B5E68] dark:border-white/10 dark:bg-[#152228]/90 dark:text-[#C8DCE2] dark:hover:text-[#7CE0EA]'
                 }`}
               >
                 <Pencil className="h-3.5 w-3.5" />
@@ -619,7 +619,7 @@ export function JadwalMengajarView({
                 <button
                   type="button"
                   onClick={() => openCreateModal()}
-                  className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[#0F7682]/30 bg-white px-3.5 text-[12.5px] font-semibold text-[#0F7682] transition-colors hover:bg-[#F2F9FA] dark:border-[#67D4DF]/30 dark:bg-[#152228] dark:text-[#7CE0EA]"
+                  className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[#0B5E68]/30 bg-white px-3.5 text-[14px] font-semibold text-[#0B5E68] transition-colors hover:bg-[#F2F9FA] dark:border-[#67D4DF]/30 dark:bg-[#152228] dark:text-[#7CE0EA]"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>Tambah</span>
@@ -631,7 +631,7 @@ export function JadwalMengajarView({
           <button
             type="button"
             onClick={onNavigateToJournal}
-            className="sg-glass-teal inline-flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-4 text-[12.5px] font-semibold text-white"
+            className="sg-glass-teal inline-flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-4 text-[14px] font-semibold text-white"
           >
             Buka Jurnal
           </button>
@@ -639,7 +639,7 @@ export function JadwalMengajarView({
       </div>
 
       {editMode && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-[14px] border border-[#0F7682]/20 bg-[#F1F8F9] px-3.5 py-2 text-[12px] text-[#0F5B64] dark:border-[#25A4B2]/25 dark:bg-[#16272D] dark:text-[#8EE2EC]">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-[14px] border border-[#0B5E68]/20 bg-[#F1F8F9] px-3.5 py-2 text-[14px] text-[#0F5B64] dark:border-[#25A4B2]/25 dark:bg-[#16272D] dark:text-[#8EE2EC]">
           <span className="inline-flex items-center gap-2 font-medium">
             <Pencil className="h-3.5 w-3.5 shrink-0" />
             <span>Mode edit aktif — klik kartu jadwal untuk mengubah/menghapus, atau klik slot kosong untuk menambah sesi baru.</span>
@@ -651,10 +651,10 @@ export function JadwalMengajarView({
         <div className="min-w-0 space-y-4">
           <section className="overflow-hidden rounded-[22px] border border-[#E1ECEF] bg-white shadow-[0_8px_30px_-14px_rgba(15,118,130,0.1)] dark:border-white/10 dark:bg-[#131F25]">
             <div className="overflow-x-auto">
-              <div className="grid min-w-[840px] grid-cols-[126px_repeat(5,minmax(0,1fr))] text-[12px]">
+              <div className="grid min-w-[840px] grid-cols-[126px_repeat(5,minmax(0,1fr))] text-[14px]">
                 {/* Header Row */}
                 <div className="col-start-1 row-start-1 flex items-end border-b border-r border-[#E8F0F2] px-4 py-3.5 dark:border-white/[0.08]">
-                  <span className="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#7D939B] dark:text-[#7E97A0]">
+                  <span className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#7D939B] dark:text-[#7E97A0]">
                     WAKTU
                   </span>
                 </div>
@@ -674,18 +674,18 @@ export function JadwalMengajarView({
                       <div className="flex items-end justify-between gap-2">
                         <div>
                           <span
-                            className={`block text-[10.5px] font-semibold uppercase tracking-[0.08em] ${
+                            className={`block text-[12px] font-semibold uppercase tracking-[0.08em] ${
                               isToday
-                                ? 'text-[#0F7682] dark:text-[#67D4DF]'
+                                ? 'text-[#0B5E68] dark:text-[#67D4DF]'
                                 : 'text-[#7D939B] dark:text-[#7E97A0]'
                             }`}
                           >
                             {day.short}
                           </span>
                           <span
-                            className={`mt-0.5 block text-[13.5px] font-bold tracking-[-0.01em] ${
+                            className={`mt-0.5 block text-[15px] font-bold tracking-[-0.01em] ${
                               isToday
-                                ? 'text-[#0F7682] dark:text-[#7CE0EA]'
+                                ? 'text-[#0B5E68] dark:text-[#7CE0EA]'
                                 : 'text-[#1B2B31] dark:text-[#EAF2F4]'
                             }`}
                           >
@@ -693,7 +693,7 @@ export function JadwalMengajarView({
                           </span>
                         </div>
                         {isToday && (
-                          <span className="rounded-full bg-[#0F7682]/10 px-2 py-0.5 text-[10px] font-semibold text-[#0F7682] dark:bg-[#25A4B2]/20 dark:text-[#7CE0EA]">
+                          <span className="rounded-full bg-[#0B5E68]/10 px-2 py-0.5 text-[12px] font-semibold text-[#0B5E68] dark:bg-[#25A4B2]/20 dark:text-[#7CE0EA]">
                             Hari Ini
                           </span>
                         )}
@@ -731,17 +731,17 @@ export function JadwalMengajarView({
                         <div
                           className={`col-start-1 ${rowStartClass} flex h-[48px] flex-col justify-center border-b border-r border-[#E8F0F2] px-4 dark:border-white/[0.08]`}
                         >
-                          <p className="text-[10.5px] font-bold uppercase tracking-[0.04em] text-[#0F7682] dark:text-[#67D4DF]">
+                          <p className="text-[12px] font-bold uppercase tracking-[0.04em] text-[#0B5E68] dark:text-[#67D4DF]">
                             {slot.period}
                           </p>
-                          <p className="mt-0.5 whitespace-nowrap text-[11px] font-medium tabular-nums text-[#587078] dark:text-[#98AEB6]">
+                          <p className="mt-0.5 whitespace-nowrap text-[13px] font-medium tabular-nums text-[#587078] dark:text-[#98AEB6]">
                             {slot.label}
                           </p>
                         </div>
                         <div
                           className={`col-start-2 col-span-5 ${rowStartClass} flex h-[48px] items-center border-b border-[#E8F0F2] px-2 dark:border-white/[0.08]`}
                         >
-                          <div className="flex w-full items-center justify-center gap-2 rounded-[12px] border border-[#CBE4E8] bg-[#F1F8F9] px-4 py-1.5 text-center text-[11px] font-bold tracking-[0.08em] text-[#0F7682] dark:border-[#25A4B2]/25 dark:bg-[#192B31] dark:text-[#7CE0EA]">
+                          <div className="flex w-full items-center justify-center gap-2 rounded-[12px] border border-[#CBE4E8] bg-[#F1F8F9] px-4 py-1.5 text-center text-[13px] font-bold tracking-[0.08em] text-[#0B5E68] dark:border-[#25A4B2]/25 dark:bg-[#192B31] dark:text-[#7CE0EA]">
                             <span>ISTIRAHAT • {slot.label}</span>
                           </div>
                         </div>
@@ -758,14 +758,14 @@ export function JadwalMengajarView({
                         }`}
                       >
                         <div>
-                          <p className="text-[10.5px] font-bold uppercase tracking-[0.04em] text-[#1B2B31] dark:text-[#E2ECEF]">
+                          <p className="text-[12px] font-bold uppercase tracking-[0.04em] text-[#1B2B31] dark:text-[#E2ECEF]">
                             {slot.period}
                           </p>
-                          <p className="mt-0.5 whitespace-nowrap text-[11px] font-medium tabular-nums text-[#587078] dark:text-[#9BB0B7]">
+                          <p className="mt-0.5 whitespace-nowrap text-[13px] font-medium tabular-nums text-[#587078] dark:text-[#9BB0B7]">
                             {slot.label}
                           </p>
                         </div>
-                        <p className="text-[10px] tabular-nums text-[#90A4AB] dark:text-[#6D858E]">
+                        <p className="text-[12px] tabular-nums text-[#90A4AB] dark:text-[#6D858E]">
                           {slot.duration}
                         </p>
                       </div>
@@ -818,13 +818,13 @@ export function JadwalMengajarView({
                                       className: selectedClass,
                                     })
                                   }
-                                  className="flex h-full w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-[14px] border border-dashed border-[#0F7682]/35 bg-[#F4FAFB]/70 text-[11px] font-semibold text-[#0F7682] transition-colors hover:bg-[#EAF5F7] dark:border-[#67D4DF]/30 dark:bg-[#17272D]/60 dark:text-[#7CE0EA]"
+                                  className="flex h-full w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-[14px] border border-dashed border-[#0B5E68]/35 bg-[#F4FAFB]/70 text-[13px] font-semibold text-[#0B5E68] transition-colors hover:bg-[#EAF5F7] dark:border-[#67D4DF]/30 dark:bg-[#17272D]/60 dark:text-[#7CE0EA]"
                                 >
                                   <Plus className="h-3.5 w-3.5" />
                                   <span>Tambah</span>
                                 </button>
                               ) : (
-                                <div className="flex h-full w-full items-center justify-center rounded-[14px] border border-dashed border-[#E3ECEF] text-[11px] text-[#9BB0B7] dark:border-white/[0.07] dark:text-[#5B737C]">
+                                <div className="flex h-full w-full items-center justify-center rounded-[14px] border border-dashed border-[#E3ECEF] text-[13px] text-[#9BB0B7] dark:border-white/[0.07] dark:text-[#5B737C]">
                                   —
                                 </div>
                               )}
@@ -910,13 +910,13 @@ export function JadwalMengajarView({
                               className={`flex h-full min-h-0 w-full cursor-pointer flex-col justify-between overflow-hidden rounded-[14px] border text-left transition-all duration-150 hover:-translate-y-0.5 hover:shadow-sm ${
                                 rowSpan >= 2 ? 'p-3' : 'px-2.5 py-2'
                               } ${tone.card} ${
-                                editMode && canEdit ? 'ring-1 ring-[#0F7682]/25' : ''
+                                editMode && canEdit ? 'ring-1 ring-[#0B5E68]/25' : ''
                               }`}
                             >
                               <div className="min-w-0 pr-5">
                                 <p
                                   className={`${
-                                    rowSpan >= 2 ? 'text-[13px]' : 'line-clamp-1 text-[11.5px]'
+                                    rowSpan >= 2 ? 'text-[15px]' : 'line-clamp-1 text-[13px]'
                                   } font-bold leading-snug ${tone.title}`}
                                 >
                                   {displayLabel}
@@ -924,7 +924,7 @@ export function JadwalMengajarView({
 
                                 <div className="mt-1 flex flex-wrap items-center gap-1">
                                   <span
-                                    className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[10px] font-semibold leading-none ${tone.badge}`}
+                                    className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[12px] font-semibold leading-none ${tone.badge}`}
                                   >
                                     <span>{item.hours} JP</span>
                                     {rowSpan >= 2 && (
@@ -937,7 +937,7 @@ export function JadwalMengajarView({
                                     displayLabel !== item.subject &&
                                     item.subject.includes('(Pembiasaan)') && (
                                       <span
-                                        className={`inline-flex items-center rounded-md border px-1.5 py-0.5 text-[9.5px] font-medium leading-none opacity-85 ${tone.badge}`}
+                                        className={`inline-flex items-center rounded-md border px-1.5 py-0.5 text-[12px] font-medium leading-none opacity-85 ${tone.badge}`}
                                       >
                                         Pembiasaan
                                       </span>
@@ -958,7 +958,7 @@ export function JadwalMengajarView({
 
                               {colSpan > 1 ? (
                                 <div
-                                  className={`mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10.5px] font-medium ${tone.meta}`}
+                                  className={`mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] font-medium ${tone.meta}`}
                                 >
                                   <span className="inline-flex items-center gap-1">
                                     <MapPin className="h-3 w-3 shrink-0 opacity-75" />
@@ -968,13 +968,13 @@ export function JadwalMengajarView({
                                     <UserRound className="h-3 w-3 shrink-0 opacity-75" />
                                     <span>{item.teacherName}</span>
                                   </span>
-                                  <span className="inline-flex items-center rounded-md border border-current/15 bg-white/75 px-1.5 py-0.5 text-[10px] font-semibold leading-none dark:bg-black/20">
+                                  <span className="inline-flex items-center rounded-md border border-current/15 bg-white/75 px-1.5 py-0.5 text-[12px] font-semibold leading-none dark:bg-black/20">
                                     Senin–Kamis
                                   </span>
                                 </div>
                               ) : (
                                 <div
-                                  className={`space-y-0.5 text-[10px] font-medium leading-tight ${tone.meta}`}
+                                  className={`space-y-0.5 text-[12px] font-medium leading-tight ${tone.meta}`}
                                 >
                                   <p className="flex items-center gap-1 truncate">
                                     <MapPin className="h-3 w-3 shrink-0 opacity-75" />
@@ -1001,7 +1001,7 @@ export function JadwalMengajarView({
                                 }}
                                 aria-label={`Edit ${item.subject}`}
                                 title="Edit jadwal"
-                                className={`absolute right-3 top-3 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-[#0F7682]/20 bg-white/95 text-[#0F7682] shadow-xs transition-opacity hover:bg-[#0F7682] hover:text-white dark:border-white/15 dark:bg-[#1B2B31]/95 dark:text-[#7CE0EA] dark:hover:bg-[#25A4B2] dark:hover:text-[#0B171B] ${
+                                className={`absolute right-3 top-3 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-[#0B5E68]/20 bg-white/95 text-[#0B5E68] shadow-xs transition-opacity hover:bg-[#0B5E68] hover:text-white dark:border-white/15 dark:bg-[#1B2B31]/95 dark:text-[#7CE0EA] dark:hover:bg-[#25A4B2] dark:hover:text-[#0B171B] ${
                                   editMode ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
                                 }`}
                               >
@@ -1019,13 +1019,13 @@ export function JadwalMengajarView({
           </section>
 
           <section className="rounded-[18px] border border-[#E1ECEF] bg-white/90 px-4 py-3.5 dark:border-white/10 dark:bg-[#152228]/90">
-            <p className="mb-2 text-[10.5px] font-bold uppercase tracking-[0.06em] text-[#6B848E] dark:text-[#8CA4AC]">
+            <p className="mb-2 text-[12px] font-bold uppercase tracking-[0.06em] text-[#6B848E] dark:text-[#8CA4AC]">
               Keterangan Singkatan
             </p>
-            <div className="flex flex-wrap gap-x-5 gap-y-1.5 text-[12px] text-[#334A52] dark:text-[#C8DCE2]">
+            <div className="flex flex-wrap gap-x-5 gap-y-1.5 text-[14px] text-[#334A52] dark:text-[#C8DCE2]">
               {SCHEDULE_LEGEND.map((item) => (
                 <span key={item.abbr}>
-                  <strong className="font-bold text-[#0F7682] dark:text-[#67D4DF]">
+                  <strong className="font-bold text-[#0B5E68] dark:text-[#67D4DF]">
                     {item.abbr}
                   </strong>
                   : {item.full}
@@ -1060,7 +1060,7 @@ export function JadwalMengajarView({
                   <div className="mb-3 flex items-center justify-between border-b border-[#EEF3F5] pb-3 dark:border-white/[0.08]">
                     <div className="flex items-center gap-2">
                       <div>
-                        <span className="block text-[10px] font-semibold uppercase tracking-[0.08em] text-[#7D939B] dark:text-[#7E97A0]">
+                        <span className="block text-[12px] font-semibold uppercase tracking-[0.08em] text-[#7D939B] dark:text-[#7E97A0]">
                           {day.short}
                         </span>
                         <h3 className="text-[15px] font-bold tracking-[-0.015em] text-[#1B2B31] dark:text-[#EAF2F4]">
@@ -1068,13 +1068,13 @@ export function JadwalMengajarView({
                         </h3>
                       </div>
                       {isToday && (
-                        <span className="rounded-full bg-[#0F7682]/10 px-2 py-0.5 text-[10px] font-semibold text-[#0F7682] dark:bg-[#25A4B2]/20 dark:text-[#7CE0EA]">
+                        <span className="rounded-full bg-[#0B5E68]/10 px-2 py-0.5 text-[12px] font-semibold text-[#0B5E68] dark:bg-[#25A4B2]/20 dark:text-[#7CE0EA]">
                           Hari Ini
                         </span>
                       )}
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <span className="rounded-full bg-[#F1F6F8] px-2.5 py-1 text-[11.5px] font-semibold tabular-nums text-[#456069] dark:bg-white/[0.06] dark:text-[#B4C8CF]">
+                      <span className="rounded-full bg-[#F1F6F8] px-2.5 py-1 text-[13px] font-semibold tabular-nums text-[#456069] dark:bg-white/[0.06] dark:text-[#B4C8CF]">
                         {dayItems.reduce((sum, i) => sum + i.hours, 0)} JP
                       </span>
                       {canEdit && editMode && (
@@ -1088,7 +1088,7 @@ export function JadwalMengajarView({
                           }
                           aria-label={`Tambah jadwal ${day.key}`}
                           title={`Tambah jadwal ${day.key}`}
-                          className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#0F7682]/25 bg-[#F1F8F9] text-[#0F7682] hover:bg-[#0F7682] hover:text-white dark:border-[#67D4DF]/30 dark:bg-[#192B31] dark:text-[#7CE0EA]"
+                          className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#0B5E68]/25 bg-[#F1F8F9] text-[#0B5E68] hover:bg-[#0B5E68] hover:text-white dark:border-[#67D4DF]/30 dark:bg-[#192B31] dark:text-[#7CE0EA]"
                         >
                           <Plus className="h-3.5 w-3.5" />
                         </button>
@@ -1097,7 +1097,7 @@ export function JadwalMengajarView({
                   </div>
 
                   {dayItems.length === 0 ? (
-                    <p className="py-8 text-center text-[13px] text-[#587078] dark:text-[#98AEB6]">
+                    <p className="py-8 text-center text-[15px] text-[#587078] dark:text-[#98AEB6]">
                       Tidak ada jadwal untuk {selectedClass}.
                     </p>
                   ) : (
@@ -1122,22 +1122,22 @@ export function JadwalMengajarView({
                             >
                               <div className="flex items-start justify-between gap-2 pr-7">
                                 <span
-                                  className={`text-[11px] font-semibold tabular-nums ${tone.meta}`}
+                                  className={`text-[13px] font-semibold tabular-nums ${tone.meta}`}
                                 >
                                   {item.startTime.replace(':', '.')} –{' '}
                                   {item.endTime.replace(':', '.')}
                                 </span>
                                 <span
-                                  className={`rounded-md border px-1.5 py-0.5 text-[10px] font-semibold leading-none ${tone.badge}`}
+                                  className={`rounded-md border px-1.5 py-0.5 text-[12px] font-semibold leading-none ${tone.badge}`}
                                 >
                                   {item.hours} JP
                                 </span>
                               </div>
-                              <p className={`text-[13px] font-bold leading-snug ${tone.title}`}>
+                              <p className={`text-[15px] font-bold leading-snug ${tone.title}`}>
                                 {item.subject}
                               </p>
                               <div
-                                className={`flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] font-medium ${tone.meta}`}
+                                className={`flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[13px] font-medium ${tone.meta}`}
                               >
                                 <span className="inline-flex items-center gap-1">
                                   <MapPin className="h-3 w-3 shrink-0 opacity-75" />
@@ -1159,7 +1159,7 @@ export function JadwalMengajarView({
                                 }}
                                 aria-label={`Edit ${item.subject}`}
                                 title="Edit jadwal"
-                                className={`absolute right-2.5 top-2.5 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-[#0F7682]/20 bg-white/95 text-[#0F7682] shadow-xs transition-opacity hover:bg-[#0F7682] hover:text-white dark:border-white/15 dark:bg-[#1B2B31]/95 dark:text-[#7CE0EA] ${
+                                className={`absolute right-2.5 top-2.5 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-[#0B5E68]/20 bg-white/95 text-[#0B5E68] shadow-xs transition-opacity hover:bg-[#0B5E68] hover:text-white dark:border-white/15 dark:bg-[#1B2B31]/95 dark:text-[#7CE0EA] ${
                                   editMode ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
                                 }`}
                               >
@@ -1378,7 +1378,7 @@ export function JadwalMengajarView({
                         onDeleteSchedule(editingItem.id);
                         closeEditorModal();
                       }}
-                      className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full bg-rose-600 px-3.5 text-[12.5px] font-semibold text-white hover:bg-rose-700"
+                      className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full bg-rose-600 px-3.5 text-[14px] font-semibold text-white hover:bg-rose-700"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                       <span>Ya, Hapus</span>
@@ -1386,7 +1386,7 @@ export function JadwalMengajarView({
                     <button
                       type="button"
                       onClick={() => setConfirmDelete(false)}
-                      className="h-9 cursor-pointer rounded-full px-3 text-[12.5px] font-semibold text-[#587078] hover:text-[#1B2B31] dark:text-[#98AEB6]"
+                      className="h-9 cursor-pointer rounded-full px-3 text-[14px] font-semibold text-[#587078] hover:text-[#1B2B31] dark:text-[#98AEB6]"
                     >
                       Batal
                     </button>
@@ -1395,7 +1395,7 @@ export function JadwalMengajarView({
                   <button
                     type="button"
                     onClick={() => setConfirmDelete(true)}
-                    className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-3.5 text-[12.5px] font-semibold text-rose-700 hover:bg-rose-100 dark:border-rose-400/25 dark:bg-rose-500/15 dark:text-rose-300"
+                    className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-3.5 text-[14px] font-semibold text-rose-700 hover:bg-rose-100 dark:border-rose-400/25 dark:bg-rose-500/15 dark:text-rose-300"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     <span>Hapus</span>
@@ -1409,13 +1409,13 @@ export function JadwalMengajarView({
                 <button
                   type="button"
                   onClick={closeEditorModal}
-                  className="h-9 cursor-pointer rounded-full border border-[#DCE7EA] bg-white px-4 text-[12.5px] font-semibold text-[#334A52] hover:bg-slate-50 dark:border-white/10 dark:bg-white/[0.06] dark:text-[#C8DCE2]"
+                  className="h-9 cursor-pointer rounded-full border border-[#DCE7EA] bg-white px-4 text-[14px] font-semibold text-[#334A52] hover:bg-slate-50 dark:border-white/10 dark:bg-white/[0.06] dark:text-[#C8DCE2]"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
-                  className="sg-glass-teal h-9 cursor-pointer rounded-full px-4 text-[12.5px] font-semibold text-white"
+                  className="sg-glass-teal h-9 cursor-pointer rounded-full px-4 text-[14px] font-semibold text-white"
                 >
                   Simpan
                 </button>
@@ -1836,7 +1836,7 @@ export function JurnalMengajarView({
     <div className="space-y-3">
       {(initialTab === 'rekap' || savedToast) && (
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="text-[13px] text-[#587078] dark:text-[#98AEB6]">
+          <div className="text-[15px] text-[#587078] dark:text-[#98AEB6]">
             {initialTab === 'rekap' ? (
               <span>
                 <strong className="font-bold text-[#1B2B31] dark:text-[#EAF2F4]">{journals.length}</strong> entri ·{' '}
@@ -1849,7 +1849,7 @@ export function JurnalMengajarView({
 
           <div className="flex items-center gap-2.5">
             {savedToast && (
-              <span className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-emerald-700 dark:text-emerald-300">
+              <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-emerald-700 dark:text-emerald-300">
                 <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2} />
                 {savedToast}
               </span>
@@ -1859,7 +1859,7 @@ export function JurnalMengajarView({
                 <button
                   type="button"
                   onClick={() => openPreview(buildJournalPayload(filtered, periodFilter.toLowerCase()), 'word')}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/80 bg-white/75 px-3.5 text-[12.5px] font-medium text-[#334A52] hover:bg-white dark:border-white/12 dark:bg-white/[0.06] dark:text-[#EAF2F4]"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/80 bg-white/75 px-3.5 text-[14px] font-medium text-[#334A52] hover:bg-white dark:border-white/12 dark:bg-white/[0.06] dark:text-[#EAF2F4]"
                 >
                   <FileText className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-300" strokeWidth={1.7} />
                   Word
@@ -1867,9 +1867,9 @@ export function JurnalMengajarView({
                 <button
                   type="button"
                   onClick={() => openPreview(buildJournalPayload(filtered, periodFilter.toLowerCase()), 'pdf')}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/80 bg-white/75 px-3.5 text-[12.5px] font-medium text-[#334A52] hover:bg-white dark:border-white/12 dark:bg-white/[0.06] dark:text-[#EAF2F4]"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/80 bg-white/75 px-3.5 text-[14px] font-medium text-[#334A52] hover:bg-white dark:border-white/12 dark:bg-white/[0.06] dark:text-[#EAF2F4]"
                 >
-                  <Printer className="h-3.5 w-3.5 text-[#0F7682] dark:text-[#52C6D2]" strokeWidth={1.7} />
+                  <Printer className="h-3.5 w-3.5 text-[#0B5E68] dark:text-[#52C6D2]" strokeWidth={1.7} />
                   PDF
                 </button>
               </div>
@@ -1923,14 +1923,14 @@ export function JurnalMengajarView({
           <StepBar steps={journalSteps} currentStep={step} onStepChange={setStep} />
 
           {calendarHolidayForDate && (
-            <div className="mb-4 flex items-center gap-2 rounded-[12px] bg-rose-50/80 px-3.5 py-2 text-[12.5px] text-rose-700 dark:bg-rose-500/15 dark:text-rose-200">
+            <div className="mb-4 flex items-center gap-2 rounded-[12px] bg-rose-50/80 px-3.5 py-2 text-[14px] text-rose-700 dark:bg-rose-500/15 dark:text-rose-200">
               <AlertTriangle className="h-4 w-4 shrink-0" strokeWidth={1.75} />
               <span className="break-words">Tanggal ini tercatat hari libur: {calendarHolidayForDate.title}</span>
             </div>
           )}
 
           {aiNotice && (
-            <div className="mb-4 rounded-[12px] bg-indigo-50/75 px-3.5 py-2.5 text-[12.5px] leading-snug text-[#334A52] dark:bg-indigo-500/[0.14] dark:text-[#D0DCF2]">
+            <div className="mb-4 rounded-[12px] bg-indigo-50/75 px-3.5 py-2.5 text-[14px] leading-snug text-[#334A52] dark:bg-indigo-500/[0.14] dark:text-[#D0DCF2]">
               {aiNotice}
             </div>
           )}
@@ -1939,7 +1939,7 @@ export function JurnalMengajarView({
             <div className="space-y-5">
               {(preps.length > 0 || todaySchedules.length > 0) && (
                 <div>
-                  <p className="mb-2 text-[12px] font-medium text-[#587078] dark:text-[#98AEB6]">
+                  <p className="mb-2 text-[14px] font-medium text-[#587078] dark:text-[#98AEB6]">
                     Ambil cepat dari persiapan atau jadwal hari ini
                   </p>
                   <div className="flex min-w-0 flex-wrap items-center gap-2">
@@ -1948,7 +1948,7 @@ export function JurnalMengajarView({
                         key={prep.id}
                         type="button"
                         onClick={() => startFromPrep(prep)}
-                        className="max-w-full truncate rounded-full border border-[#0F7682]/20 bg-[#0F7682]/[0.08] px-3 py-1.5 text-left text-[12px] font-medium text-[#0B5E68] transition-colors hover:bg-[#0F7682]/[0.14] dark:border-[#25A4B2]/30 dark:bg-[#25A4B2]/16 dark:text-[#7CE0EA]"
+                        className="max-w-full truncate rounded-full border border-[#0B5E68]/20 bg-[#0B5E68]/[0.08] px-3 py-1.5 text-left text-[14px] font-medium text-[#0B5E68] transition-colors hover:bg-[#0B5E68]/[0.14] dark:border-[#25A4B2]/30 dark:bg-[#25A4B2]/16 dark:text-[#7CE0EA]"
                       >
                         {prep.topic}
                       </button>
@@ -1958,7 +1958,7 @@ export function JurnalMengajarView({
                         key={sc.id}
                         type="button"
                         onClick={() => startNew(sc)}
-                        className="max-w-full truncate rounded-full border border-white/80 bg-white/65 px-3 py-1.5 text-left text-[12px] font-medium text-[#334A52] transition-colors hover:bg-white dark:border-white/10 dark:bg-white/[0.05] dark:text-[#C8DCE2]"
+                        className="max-w-full truncate rounded-full border border-white/80 bg-white/65 px-3 py-1.5 text-left text-[14px] font-medium text-[#334A52] transition-colors hover:bg-white dark:border-white/10 dark:bg-white/[0.05] dark:text-[#C8DCE2]"
                       >
                         {sc.subject} · {sc.className}
                       </button>
@@ -2058,7 +2058,7 @@ export function JurnalMengajarView({
                     type="button"
                     disabled={aiLoading || !(activeJournal ? activeJournal.topic : fTopic).trim()}
                     onClick={() => void handleAiAssistJournal()}
-                    className="sg-btn-ai inline-flex h-9 items-center gap-1.5 px-3.5 text-[12.5px] font-semibold disabled:opacity-50"
+                    className="sg-btn-ai inline-flex h-9 items-center gap-1.5 px-3.5 text-[14px] font-semibold disabled:opacity-50"
                   >
                     <Wand2 className="h-3.5 w-3.5" strokeWidth={1.75} />
                     {aiLoading ? 'Menyusun...' : 'Bantu Isi AI'}
@@ -2069,7 +2069,7 @@ export function JurnalMengajarView({
                     type="button"
                     disabled={!(activeJournal ? activeJournal.topic : fTopic).trim()}
                     onClick={() => setStep(2)}
-                    className="sg-btn-soft inline-flex h-9 items-center gap-1.5 px-4 text-[12.5px] font-semibold disabled:opacity-50"
+                    className="sg-btn-soft inline-flex h-9 items-center gap-1.5 px-4 text-[14px] font-semibold disabled:opacity-50"
                   >
                     <span>Lanjut Manual</span>
                     <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
@@ -2081,9 +2081,9 @@ export function JurnalMengajarView({
 
           {step === 2 && (
             <div className="space-y-5">
-              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#0F7682]/[0.09] pb-4 dark:border-white/[0.08]">
+              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#0B5E68]/[0.09] pb-4 dark:border-white/[0.08]">
                 <div className="min-w-0 flex-1">
-                  <p className="text-[11.5px] font-medium text-[#587078] dark:text-[#98AEB6]">
+                  <p className="text-[13px] font-medium text-[#587078] dark:text-[#98AEB6]">
                     {activeJournal ? `${activeJournal.className} · ${activeJournal.subject} · ${formatShortDate(activeJournal.date)}` : `${fClass} · ${fSubject} · ${formatShortDate(fDate)}`}
                   </p>
                   <h3 className="mt-0.5 break-words text-[17px] font-bold leading-snug text-[#1B2B31] dark:text-[#EAF2F4]">
@@ -2092,7 +2092,7 @@ export function JurnalMengajarView({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex h-9 items-center gap-1 rounded-full bg-[#0F7682]/[0.07] px-3 text-[12px] font-medium tabular-nums text-[#334A52] dark:bg-white/[0.06] dark:text-[#C8DCE2]">
+                  <span className="inline-flex h-9 items-center gap-1 rounded-full bg-[#0B5E68]/[0.07] px-3 text-[14px] font-medium tabular-nums text-[#334A52] dark:bg-white/[0.06] dark:text-[#C8DCE2]">
                     Hadir
                     <input
                       type="number"
@@ -2125,7 +2125,7 @@ export function JurnalMengajarView({
                     type="button"
                     disabled={aiLoading}
                     onClick={() => void handleAiAssistJournal()}
-                    className="sg-btn-ai inline-flex h-9 shrink-0 items-center gap-1.5 px-3.5 text-[12.5px] font-semibold disabled:opacity-60"
+                    className="sg-btn-ai inline-flex h-9 shrink-0 items-center gap-1.5 px-3.5 text-[14px] font-semibold disabled:opacity-60"
                   >
                     <Wand2 className="h-3.5 w-3.5" strokeWidth={1.75} />
                     {aiLoading ? 'Menyusun...' : 'Bantu Isi AI'}
@@ -2134,7 +2134,7 @@ export function JurnalMengajarView({
               </div>
 
               <div>
-                <label className="mb-1.5 block text-[13px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+                <label className="mb-1.5 block text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                   Tujuan Pembelajaran
                 </label>
                 <input
@@ -2150,7 +2150,7 @@ export function JurnalMengajarView({
               </div>
 
               <div>
-                <label className="mb-1.5 block text-[13px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+                <label className="mb-1.5 block text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                   Kegiatan Pembelajaran
                 </label>
                 <textarea
@@ -2170,7 +2170,7 @@ export function JurnalMengajarView({
                   <button
                     type="button"
                     onClick={() => setStep(1)}
-                    className="inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-[#587078] transition-colors hover:bg-black/[0.04] hover:text-[#1B2B31] dark:text-[#98AEB6] dark:hover:bg-white/[0.06] dark:hover:text-[#EAF2F4]"
+                    className="inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-[15px] font-medium text-[#587078] transition-colors hover:bg-black/[0.04] hover:text-[#1B2B31] dark:text-[#98AEB6] dark:hover:bg-white/[0.06] dark:hover:text-[#EAF2F4]"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" strokeWidth={2} />
                     <span>Ubah Topik</span>
@@ -2180,7 +2180,7 @@ export function JurnalMengajarView({
                   <button
                     type="button"
                     onClick={() => setStep(3)}
-                    className="sg-glass-teal inline-flex h-10 items-center gap-1.5 rounded-full px-5 text-[13px] font-semibold text-white"
+                    className="sg-glass-teal inline-flex h-10 items-center gap-1.5 rounded-full px-5 text-[15px] font-semibold text-white"
                   >
                     <span>Lanjut: Refleksi</span>
                     <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
@@ -2192,9 +2192,9 @@ export function JurnalMengajarView({
 
           {step === 3 && (
             <div className="space-y-5">
-              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#0F7682]/[0.09] pb-4 dark:border-white/[0.08]">
+              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#0B5E68]/[0.09] pb-4 dark:border-white/[0.08]">
                 <div className="min-w-0 flex-1">
-                  <p className="text-[11.5px] font-medium text-[#587078] dark:text-[#98AEB6]">
+                  <p className="text-[13px] font-medium text-[#587078] dark:text-[#98AEB6]">
                     Langkah akhir · Refleksi &amp; status jurnal
                   </p>
                   <h3 className="mt-0.5 break-words text-[17px] font-bold leading-snug text-[#1B2B31] dark:text-[#EAF2F4]">
@@ -2218,7 +2218,7 @@ export function JurnalMengajarView({
 
               <div className="grid min-w-0 gap-4 sm:grid-cols-2">
                 <div className="min-w-0">
-                  <label className="mb-1.5 block text-[13px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+                  <label className="mb-1.5 block text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                     Refleksi Guru
                   </label>
                   <textarea
@@ -2233,7 +2233,7 @@ export function JurnalMengajarView({
                   />
                 </div>
                 <div className="min-w-0">
-                  <label className="mb-1.5 block text-[13px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+                  <label className="mb-1.5 block text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                     Catatan Murid
                   </label>
                   <textarea
@@ -2250,7 +2250,7 @@ export function JurnalMengajarView({
               </div>
 
               <div>
-                <label className="mb-1.5 block text-[13px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+                <label className="mb-1.5 block text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                   Tindak Lanjut
                 </label>
                 <input
@@ -2270,7 +2270,7 @@ export function JurnalMengajarView({
                   <button
                     type="button"
                     onClick={() => setStep(2)}
-                    className="inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-[#587078] transition-colors hover:bg-black/[0.04] hover:text-[#1B2B31] dark:text-[#98AEB6] dark:hover:bg-white/[0.06] dark:hover:text-[#EAF2F4]"
+                    className="inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-[15px] font-medium text-[#587078] transition-colors hover:bg-black/[0.04] hover:text-[#1B2B31] dark:text-[#98AEB6] dark:hover:bg-white/[0.06] dark:hover:text-[#EAF2F4]"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" strokeWidth={2} />
                     <span>Kembali</span>
@@ -2284,7 +2284,7 @@ export function JurnalMengajarView({
                         updateActive({ status: 'Selesai' });
                         flashSaved('Jurnal diperbarui');
                       }}
-                      className="sg-glass-teal inline-flex h-10 items-center gap-1.5 rounded-full px-5 text-[13px] font-semibold text-white"
+                      className="sg-glass-teal inline-flex h-10 items-center gap-1.5 rounded-full px-5 text-[15px] font-semibold text-white"
                     >
                       <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2} />
                       <span>Tandai Selesai</span>
@@ -2294,7 +2294,7 @@ export function JurnalMengajarView({
                       type="button"
                       disabled={!fTopic.trim()}
                       onClick={handleSaveNew}
-                      className="sg-glass-teal inline-flex h-10 items-center gap-1.5 rounded-full px-5 text-[13px] font-semibold text-white disabled:opacity-50"
+                      className="sg-glass-teal inline-flex h-10 items-center gap-1.5 rounded-full px-5 text-[15px] font-semibold text-white disabled:opacity-50"
                     >
                       <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2} />
                       <span>Simpan Jurnal</span>
@@ -2312,7 +2312,7 @@ export function JurnalMengajarView({
               <h2 className="text-[15px] font-bold tracking-[-0.015em] text-[#1B2B31] dark:text-[#EAF2F4]">
                 Rekap Jurnal Mengajar
               </h2>
-              <p className="mt-0.5 text-[12px] text-[#587078] dark:text-[#98AEB6]">
+              <p className="mt-0.5 text-[14px] text-[#587078] dark:text-[#98AEB6]">
                 {filtered.length} catatan jurnal pembelajaran
               </p>
             </div>
@@ -2324,7 +2324,7 @@ export function JurnalMengajarView({
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Cari materi atau mapel..."
-                  className="w-full min-w-0 bg-transparent text-[12.5px] text-[#1B2B31] placeholder:text-[#587078] focus:outline-none dark:text-[#EAF2F4] dark:placeholder:text-[#7D959E]"
+                  className="w-full min-w-0 bg-transparent text-[14px] text-[#1B2B31] placeholder:text-[#587078] focus:outline-none dark:text-[#EAF2F4] dark:placeholder:text-[#7D959E]"
                 />
               </div>
 
@@ -2337,7 +2337,7 @@ export function JurnalMengajarView({
                     )
                   }
                   aria-label="Filter periode"
-                  className="sg-input h-9 max-w-full rounded-[10px] px-3 text-[12.5px] font-medium"
+                  className="sg-input h-9 max-w-full rounded-[10px] px-3 text-[14px] font-medium"
                 >
                   <option value="Hari">Hari Ini</option>
                   <option value="Minggu">Minggu Ini</option>
@@ -2353,14 +2353,14 @@ export function JurnalMengajarView({
                       type="date"
                       value={rangeStart}
                       onChange={(e) => setRangeStart(e.target.value)}
-                      className="sg-input h-9 min-w-0 max-w-full rounded-[10px] px-2.5 text-[12.5px] tabular-nums"
+                      className="sg-input h-9 min-w-0 max-w-full rounded-[10px] px-2.5 text-[14px] tabular-nums"
                     />
-                    <span className="text-[12px] text-[#587078]">–</span>
+                    <span className="text-[14px] text-[#587078]">–</span>
                     <input
                       type="date"
                       value={rangeEnd}
                       onChange={(e) => setRangeEnd(e.target.value)}
-                      className="sg-input h-9 min-w-0 max-w-full rounded-[10px] px-2.5 text-[12.5px] tabular-nums"
+                      className="sg-input h-9 min-w-0 max-w-full rounded-[10px] px-2.5 text-[14px] tabular-nums"
                     />
                   </div>
                 )}
@@ -2369,7 +2369,7 @@ export function JurnalMengajarView({
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value as 'Semua' | 'Selesai' | 'Draf')}
                   aria-label="Filter status"
-                  className="sg-input h-9 max-w-full rounded-[10px] px-3 text-[12.5px] font-medium"
+                  className="sg-input h-9 max-w-full rounded-[10px] px-3 text-[14px] font-medium"
                 >
                   <option value="Semua">Semua Status</option>
                   <option value="Selesai">Selesai</option>
@@ -2380,7 +2380,7 @@ export function JurnalMengajarView({
           </div>
 
           <div className="overflow-x-auto">
-            <table className="sg-table-grid w-full min-w-[820px] text-left text-[12.5px]">
+            <table className="sg-table-grid w-full min-w-[820px] text-left text-[14px]">
               <thead>
                 <tr>
                   <th className="px-5 py-3">Tanggal</th>
@@ -2394,7 +2394,7 @@ export function JurnalMengajarView({
               <tbody>
                 {filtered.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="px-5 py-12 text-center text-[13px] text-[#587078] dark:text-[#98AEB6]">
+                    <td colSpan={6} className="px-5 py-12 text-center text-[15px] text-[#587078] dark:text-[#98AEB6]">
                       Belum ada catatan jurnal pada filter ini.
                     </td>
                   </tr>
@@ -2403,11 +2403,11 @@ export function JurnalMengajarView({
                     <tr key={j.id} className="align-top transition-colors hover:bg-slate-50/70 dark:hover:bg-white/[0.03]">
                       <td className="px-5 py-3.5 tabular-nums text-[#334A52] dark:text-[#C8DCE2] whitespace-nowrap">
                         <div className="font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">{formatShortDate(j.date)}</div>
-                        <div className="text-[11px] text-[#587078] dark:text-[#98AEB6]">{j.timeSlot}</div>
+                        <div className="text-[13px] text-[#587078] dark:text-[#98AEB6]">{j.timeSlot}</div>
                       </td>
                       <td className="px-4 py-3.5">
                         <div className="font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">{j.subject}</div>
-                        <div className="text-[11.5px] text-[#587078] dark:text-[#98AEB6]">{j.className} · {j.attendanceSummary}</div>
+                        <div className="text-[13px] text-[#587078] dark:text-[#98AEB6]">{j.className} · {j.attendanceSummary}</div>
                       </td>
                       <td className="max-w-[280px] px-4 py-3.5">
                         <p className="break-words font-semibold leading-snug text-[#1B2B31] dark:text-[#EAF2F4]">{j.topic}</p>
@@ -2418,7 +2418,7 @@ export function JurnalMengajarView({
                       </td>
                       <td className="px-4 py-3.5">
                         <span
-                          className={`inline-flex items-center rounded-[6px] border px-2 py-0.5 text-[11.5px] font-semibold whitespace-nowrap ${
+                          className={`inline-flex items-center rounded-[6px] border px-2 py-0.5 text-[13px] font-semibold whitespace-nowrap ${
                             j.status === 'Selesai'
                               ? 'border-emerald-200/80 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300'
                               : 'border-indigo-200/80 bg-indigo-50 text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300'
@@ -2441,7 +2441,7 @@ export function JurnalMengajarView({
                               type="button"
                               onClick={() => openPreview(buildJournalPayload([j], j.className.toLowerCase().replace(/\s+/g, '-')), 'pdf')}
                               aria-label="Pratinjau PDF"
-                              className="flex h-8 w-8 items-center justify-center rounded-full text-[#0F7682] hover:bg-[#0F7682]/10 dark:text-[#52C6D2]"
+                              className="flex h-8 w-8 items-center justify-center rounded-full text-[#0B5E68] hover:bg-[#0B5E68]/10 dark:text-[#52C6D2]"
                             >
                               <Printer className="h-3.5 w-3.5" strokeWidth={1.7} />
                             </button>
@@ -2804,14 +2804,14 @@ export function PerangkatAjarView({
           <h2 className="text-[17px] font-bold tracking-[-0.015em] text-[#1B2B31] dark:text-[#EAF2F4] sm:text-[18px]">
             Perangkat Ajar &amp; RPM
           </h2>
-          <p className="mt-0.5 text-[13px] text-[#587078] dark:text-[#98AEB6]">
+          <p className="mt-0.5 text-[15px] text-[#587078] dark:text-[#98AEB6]">
             {materials.length} dokumen tersimpan
           </p>
         </div>
 
         <div className="flex items-center gap-3">
           {savedToast && (
-            <span className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-emerald-700 dark:text-emerald-300">
+            <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-emerald-700 dark:text-emerald-300">
               <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2} />
               {savedToast}
             </span>
@@ -2819,7 +2819,7 @@ export function PerangkatAjarView({
           <button
             type="button"
             onClick={onOpenAi}
-            className="sg-btn-ai inline-flex h-9 items-center gap-1.5 px-3.5 text-[12.5px] font-semibold"
+            className="sg-btn-ai inline-flex h-9 items-center gap-1.5 px-3.5 text-[14px] font-semibold"
           >
             <Wand2 className="h-3.5 w-3.5" strokeWidth={1.75} />
             <span>Bantu Susun AI</span>
@@ -2840,7 +2840,7 @@ export function PerangkatAjarView({
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value as MaterialFilterGroup)}
             aria-label="Filter jenis perangkat"
-            className="sg-input h-9 w-full rounded-full px-3.5 text-[12.5px] font-medium"
+            className="sg-input h-9 w-full rounded-full px-3.5 text-[14px] font-medium"
           >
             <option value="Semua">Semua Jenis ({materials.length})</option>
             <option value="Modul-RPP">RPM &amp; Modul Ajar</option>
@@ -2871,7 +2871,7 @@ export function PerangkatAjarView({
                 <button
                   type="button"
                   onClick={() => onUpdateStatus(activeMaterial.id, 'Disetujui')}
-                  className="sg-glass-teal h-9 rounded-full px-3.5 text-[12.5px] font-semibold text-white"
+                  className="sg-glass-teal h-9 rounded-full px-3.5 text-[14px] font-semibold text-white"
                 >
                   Setujui
                 </button>
@@ -2897,7 +2897,7 @@ export function PerangkatAjarView({
               type="button"
               disabled={!fTitle.trim()}
               onClick={handleCreateNew}
-              className="sg-glass-teal inline-flex h-9 shrink-0 items-center rounded-full px-4 text-[12.5px] font-semibold text-white disabled:opacity-50"
+              className="sg-glass-teal inline-flex h-9 shrink-0 items-center rounded-full px-4 text-[14px] font-semibold text-white disabled:opacity-50"
             >
               Simpan Dokumen
             </button>
@@ -2977,7 +2977,7 @@ export function PerangkatAjarView({
           </select>
 
           {activeMaterial && (
-            <span className="w-fit rounded-full bg-[#0F7682]/[0.08] px-3 py-1 text-[11.5px] font-semibold text-[#0B5E68] dark:bg-[#25A4B2]/16 dark:text-[#7CE0EA]">
+            <span className="w-fit rounded-full bg-[#0B5E68]/[0.08] px-3 py-1 text-[13px] font-semibold text-[#0B5E68] dark:bg-[#25A4B2]/16 dark:text-[#7CE0EA]">
               {activeMaterial.status}
             </span>
           )}
@@ -3013,7 +3013,7 @@ export function PerangkatAjarView({
               <button
                 type="button"
                 onClick={handleGenerateDraft}
-                className="sg-btn-ai inline-flex h-8 items-center gap-1.5 px-3 text-[12px] font-semibold"
+                className="sg-btn-ai inline-flex h-8 items-center gap-1.5 px-3 text-[14px] font-semibold"
               >
                 <Wand2 className="h-3.5 w-3.5" strokeWidth={1.75} />
                 Buat Kerangka
@@ -3350,7 +3350,7 @@ export function AsesmenView({
             <button
               type="button"
               onClick={() => onNavigate('ujian-online')}
-              className="sg-btn-soft inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[12.5px] font-semibold"
+              className="sg-btn-soft inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[14px] font-semibold"
             >
               <FileCheck2 className="h-3.5 w-3.5" strokeWidth={1.75} />
               Ujian CBT Poin &amp; PDF
@@ -3359,7 +3359,7 @@ export function AsesmenView({
           <button
             type="button"
             onClick={() => openCreate(activeGroup)}
-            className="sg-glass-teal inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[12.5px] font-semibold text-white"
+            className="sg-glass-teal inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[14px] font-semibold text-white"
           >
             <Plus className="h-4 w-4" strokeWidth={1.65} />
             {activeGroup === 'formatif' ? 'Input Formatif' : 'Input Sumatif'}
@@ -3374,7 +3374,7 @@ export function AsesmenView({
           onClick={() => handleSwitchGroup('formatif')}
           className={`sg-glass-interactive flex items-center justify-between gap-3.5 rounded-[16px] p-4 text-left transition-all ${
             activeGroup === 'formatif'
-              ? 'border-[#0F7682]/45 bg-white ring-1 ring-[#0F7682]/25 dark:border-[#25A4B2]/45 dark:bg-[#1B2B32] dark:ring-[#25A4B2]/25'
+              ? 'border-[#0B5E68]/45 bg-white ring-1 ring-[#0B5E68]/25 dark:border-[#25A4B2]/45 dark:bg-[#1B2B32] dark:ring-[#25A4B2]/25'
               : 'opacity-85 hover:opacity-100'
           }`}
         >
@@ -3383,10 +3383,10 @@ export function AsesmenView({
               <Lock className="h-4 w-4" strokeWidth={1.75} />
             </span>
             <div className="min-w-0">
-              <span className="block truncate text-[13.5px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+              <span className="block truncate text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                 Asesmen Formatif (Non-Rapor)
               </span>
-              <p className="mt-0.5 truncate text-[11.5px] text-[#587078] dark:text-[#98AEB6]">
+              <p className="mt-0.5 truncate text-[13px] text-[#587078] dark:text-[#98AEB6]">
                 Diagnostik, AfL &amp; AaL · Tidak masuk rapor
               </p>
             </div>
@@ -3401,7 +3401,7 @@ export function AsesmenView({
           onClick={() => handleSwitchGroup('sumatif')}
           className={`sg-glass-interactive flex items-center justify-between gap-3.5 rounded-[16px] p-4 text-left transition-all ${
             activeGroup === 'sumatif'
-              ? 'border-[#0F7682]/45 bg-white ring-1 ring-[#0F7682]/25 dark:border-[#25A4B2]/45 dark:bg-[#1B2B32] dark:ring-[#25A4B2]/25'
+              ? 'border-[#0B5E68]/45 bg-white ring-1 ring-[#0B5E68]/25 dark:border-[#25A4B2]/45 dark:bg-[#1B2B32] dark:ring-[#25A4B2]/25'
               : 'opacity-85 hover:opacity-100'
           }`}
         >
@@ -3410,10 +3410,10 @@ export function AsesmenView({
               <FileCheck2 className="h-4 w-4" strokeWidth={1.75} />
             </span>
             <div className="min-w-0">
-              <span className="block truncate text-[13.5px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+              <span className="block truncate text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                 Asesmen Sumatif (AoL)
               </span>
-              <p className="mt-0.5 truncate text-[11.5px] text-[#587078] dark:text-[#98AEB6]">
+              <p className="mt-0.5 truncate text-[13px] text-[#587078] dark:text-[#98AEB6]">
                 Lingkup materi &amp; capaian kualitatif
               </p>
             </div>
@@ -3441,13 +3441,13 @@ export function AsesmenView({
             <h2 className="text-[15px] font-bold tracking-[-0.015em] text-[#1B2B31] dark:text-[#EAF2F4]">
               {activeGroup === 'formatif' ? 'Daftar Asesmen Formatif' : 'Daftar Asesmen Sumatif'}
             </h2>
-            <p className="mt-0.5 text-[12px] text-[#587078] dark:text-[#98AEB6]">
+            <p className="mt-0.5 text-[14px] text-[#587078] dark:text-[#98AEB6]">
               {filtered.length} asesmen ditampilkan
             </p>
           </div>
         </div>
         <div className="overflow-x-auto">
-          <table className="sg-table-grid w-full min-w-[760px] text-left text-[13px]">
+          <table className="sg-table-grid w-full min-w-[760px] text-left text-[15px]">
             <thead>
               <tr>
                 <th className="px-5 py-3">Judul Asesmen</th>
@@ -3475,7 +3475,7 @@ export function AsesmenView({
                 <tr>
                   <td
                     colSpan={activeGroup === 'formatif' ? 8 : 9}
-                    className="px-5 py-10 text-center text-[13px] text-[#587078] dark:text-[#98AEB6]"
+                    className="px-5 py-10 text-center text-[15px] text-[#587078] dark:text-[#98AEB6]"
                   >
                     Belum ada catatan pada kelompok{' '}
                     {activeGroup === 'formatif' ? 'Asesmen Formatif (Non-Rapor)' : 'Asesmen Sumatif (AoL)'}.
@@ -3490,7 +3490,7 @@ export function AsesmenView({
                       <td className="px-5 py-3.5 align-top">
                         <p className="font-medium text-[#1B2B31] dark:text-[#EAF2F4]">{a.title}</p>
                         {a.tpReference && (
-                          <p className="mt-0.5 text-[11.5px] text-[#587078] dark:text-[#98AEB6]">
+                          <p className="mt-0.5 text-[13px] text-[#587078] dark:text-[#98AEB6]">
                             TP: {a.tpReference}
                           </p>
                         )}
@@ -3498,7 +3498,7 @@ export function AsesmenView({
                       <td className="px-4 py-3.5 align-top text-[#2B3D4E] dark:text-[#C8DCE2]">
                         {a.subject} · {a.className}
                       </td>
-                      <td className="px-4 py-3.5 align-top text-[12px] text-[#2B3D4E] dark:text-[#C8DCE2]">
+                      <td className="px-4 py-3.5 align-top text-[14px] text-[#2B3D4E] dark:text-[#C8DCE2]">
                         {subType}
                       </td>
                       <td className="px-4 py-3.5 align-top font-mono text-[#587078] tabular-nums dark:text-[#98AEB6] whitespace-nowrap">
@@ -3507,7 +3507,7 @@ export function AsesmenView({
                       {activeGroup === 'formatif' ? (
                         <>
                           <td className="px-4 py-3.5 align-top">
-                            <span className="inline-flex items-center gap-1 rounded-[6px] border border-indigo-200/80 bg-indigo-50 px-2 py-0.5 text-[11.5px] font-semibold text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300 whitespace-nowrap">
+                            <span className="inline-flex items-center gap-1 rounded-[6px] border border-indigo-200/80 bg-indigo-50 px-2 py-0.5 text-[13px] font-semibold text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300 whitespace-nowrap">
                               <Lock className="h-3 w-3" strokeWidth={1.65} />
                               Tidak Masuk Rapor
                             </span>
@@ -3519,11 +3519,11 @@ export function AsesmenView({
                       ) : (
                         <>
                           <td className="max-w-[260px] px-4 py-3.5 align-top">
-                            <p className="text-[12px] font-medium text-[#1B2B31] dark:text-[#EAF2F4]">
+                            <p className="text-[14px] font-medium text-[#1B2B31] dark:text-[#EAF2F4]">
                               {a.scopeMaterial || 'Lingkup materi belum diisi'}
                             </p>
                             {a.qualitativeDescription && (
-                              <p className="mt-0.5 break-words text-[11.5px] leading-snug text-[#587078] dark:text-[#98AEB6]">
+                              <p className="mt-0.5 break-words text-[13px] leading-snug text-[#587078] dark:text-[#98AEB6]">
                                 {a.qualitativeDescription}
                               </p>
                             )}
@@ -3535,7 +3535,7 @@ export function AsesmenView({
                             <button
                               type="button"
                               onClick={() => setAuditModalItem(a)}
-                              className="sg-btn-secondary inline-flex items-center gap-1 px-2.5 py-0.5 font-mono text-[11.5px] font-medium tabular-nums"
+                              className="sg-btn-secondary inline-flex items-center gap-1 px-2.5 py-0.5 font-mono text-[13px] font-medium tabular-nums"
                               title="Lihat riwayat perubahan"
                             >
                               <History className="h-3 w-3" strokeWidth={1.65} />
@@ -3546,7 +3546,7 @@ export function AsesmenView({
                       )}
                       <td className="px-4 py-3.5 align-top">
                         <span
-                          className={`inline-flex items-center rounded-[6px] border px-2 py-0.5 text-[11.5px] font-semibold whitespace-nowrap ${
+                          className={`inline-flex items-center rounded-[6px] border px-2 py-0.5 text-[13px] font-semibold whitespace-nowrap ${
                             a.status === 'Selesai'
                               ? 'border-emerald-200/80 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300'
                               : a.status === 'Proses Penilaian'
@@ -3573,7 +3573,7 @@ export function AsesmenView({
                             onClick={() => openPreview(buildAssessmentPayload(a), 'pdf')}
                             aria-label="Pratinjau PDF"
                             title="Pratinjau / Cetak PDF"
-                            className="flex h-8 w-8 items-center justify-center rounded-full text-[#0F7682] hover:bg-[#0F7682]/10 dark:text-[#37B7C5] dark:hover:bg-[#25A4B2]/15"
+                            className="flex h-8 w-8 items-center justify-center rounded-full text-[#0B5E68] hover:bg-[#0B5E68]/10 dark:text-[#37B7C5] dark:hover:bg-[#25A4B2]/15"
                           >
                             <Printer className="h-3.5 w-3.5" strokeWidth={1.7} />
                           </button>
@@ -3581,7 +3581,7 @@ export function AsesmenView({
                             type="button"
                             onClick={() => openEdit(a)}
                             aria-label="Kelola asesmen"
-                            className="flex h-8 w-8 items-center justify-center rounded-full text-[#587078] transition-all hover:bg-white/85 hover:text-[#0F7682] dark:text-[#98AEB6] dark:hover:bg-white/10 dark:hover:text-[#67D4DF]"
+                            className="flex h-8 w-8 items-center justify-center rounded-full text-[#587078] transition-all hover:bg-white/85 hover:text-[#0B5E68] dark:text-[#98AEB6] dark:hover:bg-white/10 dark:hover:text-[#67D4DF]"
                           >
                             <Pencil className="h-3.5 w-3.5" strokeWidth={1.65} />
                           </button>
@@ -3617,17 +3617,17 @@ export function AsesmenView({
             <div className="mb-4 flex items-start justify-between gap-3 border-b border-white/60 pb-3.5 dark:border-white/10">
               <div>
                 <h3 className="flex items-center gap-2 text-[16px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
-                  <History className="h-4 w-4 text-[#0F7682] dark:text-[#37B7C5]" strokeWidth={1.65} />
+                  <History className="h-4 w-4 text-[#0B5E68] dark:text-[#37B7C5]" strokeWidth={1.65} />
                   Audit Trail Perubahan
                 </h3>
-                <p className="mt-0.5 text-[12px] text-[#587078] dark:text-[#98AEB6]">
+                <p className="mt-0.5 text-[14px] text-[#587078] dark:text-[#98AEB6]">
                   {auditModalItem.title}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setAuditModalItem(null)}
-                className="flex h-8 w-8 items-center justify-center rounded-full text-[#587078] transition-all hover:bg-white/80 hover:text-[#0F7682] dark:text-[#98AEB6] dark:hover:bg-white/10 dark:hover:text-[#67D4DF]"
+                className="flex h-8 w-8 items-center justify-center rounded-full text-[#587078] transition-all hover:bg-white/80 hover:text-[#0B5E68] dark:text-[#98AEB6] dark:hover:bg-white/10 dark:hover:text-[#67D4DF]"
               >
                 <X className="h-4 w-4" strokeWidth={1.65} />
               </button>
@@ -3639,7 +3639,7 @@ export function AsesmenView({
                     key={`${entry.date}-${idx}`}
                     className="rounded-xl border border-white/80 bg-white/58 p-3 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.04]"
                   >
-                    <div className="flex items-center justify-between gap-2 text-[11.5px]">
+                    <div className="flex items-center justify-between gap-2 text-[13px]">
                       <span className="font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
                         {entry.by}
                       </span>
@@ -3647,14 +3647,14 @@ export function AsesmenView({
                         {formatShortDate(entry.date)}
                       </span>
                     </div>
-                    <p className="mt-1 text-[12.5px] text-[#2B3D4E] dark:text-[#C8DCE2]">
+                    <p className="mt-1 text-[14px] text-[#2B3D4E] dark:text-[#C8DCE2]">
                       {entry.summary}
                     </p>
                   </li>
                 ))}
               </ol>
             ) : (
-              <p className="py-6 text-center text-[13px] text-[#587078] dark:text-[#98AEB6]">
+              <p className="py-6 text-center text-[15px] text-[#587078] dark:text-[#98AEB6]">
                 Belum ada log revisi tercatat. Log akan terisi otomatis saat asesmen diperbarui.
               </p>
             )}
@@ -3688,7 +3688,7 @@ export function AsesmenView({
               <button
                 type="button"
                 onClick={() => setFormOpen(false)}
-                className="flex h-8 w-8 items-center justify-center rounded-full text-[#587078] transition-all hover:bg-white/80 hover:text-[#0F7682] dark:text-[#98AEB6] dark:hover:bg-white/10 dark:hover:text-[#67D4DF]"
+                className="flex h-8 w-8 items-center justify-center rounded-full text-[#587078] transition-all hover:bg-white/80 hover:text-[#0B5E68] dark:text-[#98AEB6] dark:hover:bg-white/10 dark:hover:text-[#67D4DF]"
               >
                 <X className="h-4 w-4" strokeWidth={1.65} />
               </button>
@@ -3697,7 +3697,7 @@ export function AsesmenView({
             <div className="space-y-3.5">
               {/* Group Lock Banner inside modal */}
               {fGroup === 'formatif' ? (
-                <div className="sg-glass-colored flex items-center gap-2 rounded-[10px] border-indigo-500/30 bg-indigo-500/12 px-3 py-2 text-[12px] text-indigo-900 dark:border-indigo-400/25 dark:bg-indigo-400/14 dark:text-indigo-100">
+                <div className="sg-glass-colored flex items-center gap-2 rounded-[10px] border-indigo-500/30 bg-indigo-500/12 px-3 py-2 text-[14px] text-indigo-900 dark:border-indigo-400/25 dark:bg-indigo-400/14 dark:text-indigo-100">
                   <Lock className="h-3.5 w-3.5 shrink-0 text-indigo-600 dark:text-indigo-300" strokeWidth={1.65} />
                   <span>
                     Mode <strong>Formatif (Non-Rapor)</strong> terkunci: tidak menyertakan angka
@@ -3705,7 +3705,7 @@ export function AsesmenView({
                   </span>
                 </div>
               ) : (
-                <div className="sg-glass-colored flex items-center justify-between gap-2 rounded-[10px] border-emerald-500/30 bg-emerald-500/12 px-3 py-2 text-[12px] text-[#1B2B31] dark:border-emerald-400/25 dark:bg-emerald-400/14 dark:text-[#D5EAE2]">
+                <div className="sg-glass-colored flex items-center justify-between gap-2 rounded-[10px] border-emerald-500/30 bg-emerald-500/12 px-3 py-2 text-[14px] text-[#1B2B31] dark:border-emerald-400/25 dark:bg-emerald-400/14 dark:text-[#D5EAE2]">
                   <span>
                     Mode <strong>Sumatif (AoL)</strong> — simpan lingkup materi &amp; deskripsi
                     kualitatif.
@@ -3715,7 +3715,7 @@ export function AsesmenView({
                       type="checkbox"
                       checked={fIncludeInReport}
                       onChange={(e) => setFIncludeInReport(e.target.checked)}
-                      className="h-3.5 w-3.5 accent-[#0F7682] dark:accent-[#25A4B2]"
+                      className="h-3.5 w-3.5 accent-[#0B5E68] dark:accent-[#25A4B2]"
                     />
                     Rujukan rapor
                   </label>
@@ -3952,13 +3952,13 @@ export function AsesmenView({
               <button
                 type="button"
                 onClick={() => setFormOpen(false)}
-                className="sg-btn-secondary h-9 px-4 text-[12.5px] font-semibold"
+                className="sg-btn-secondary h-9 px-4 text-[14px] font-semibold"
               >
                 Batal
               </button>
               <button
                 type="submit"
-                className="sg-glass-teal h-9 rounded-full px-4.5 text-[13px] font-semibold text-white"
+                className="sg-glass-teal h-9 rounded-full px-4.5 text-[15px] font-semibold text-white"
               >
                 Simpan
               </button>

@@ -978,7 +978,7 @@ export function CatatanRaporPanel({
 
   if (computedRows.length === 0) {
     return (
-      <section className="sg-glass rounded-[16px] px-6 py-12 text-center text-[13px] text-[#587078] dark:text-[#98AEB6]">
+      <section className="sg-glass rounded-[16px] px-6 py-12 text-center text-[15px] text-[#587078] dark:text-[#98AEB6]">
         Belum ada data murid pada {classNameLabel}. Tambahkan murid melalui menu Arsip → Siswa.
       </section>
     );
@@ -989,7 +989,7 @@ export function CatatanRaporPanel({
   return (
     <div className="space-y-3">
       {notice && (
-        <div className="flex items-center gap-2 rounded-[12px] border border-emerald-500/20 bg-emerald-500/10 px-4 py-2 text-[12.5px] font-semibold text-emerald-800 dark:border-emerald-400/20 dark:bg-emerald-500/15 dark:text-emerald-200">
+        <div className="flex items-center gap-2 rounded-[12px] border border-emerald-500/20 bg-emerald-500/10 px-4 py-2 text-[14px] font-semibold text-emerald-800 dark:border-emerald-400/20 dark:bg-emerald-500/15 dark:text-emerald-200">
           <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={2} />
           <span>{notice}</span>
         </div>
@@ -1005,7 +1005,7 @@ export function CatatanRaporPanel({
               value={attitudeFilter}
               onChange={(e) => setAttitudeFilter(e.target.value as 'all' | AttitudeGrade)}
               aria-label="Filter predikat sikap"
-              className="sg-input h-9.5 w-full rounded-[12px] px-3 text-[12px] font-medium"
+              className="sg-input h-9.5 w-full rounded-[12px] px-3 text-[14px] font-medium"
             >
               <option value="all">Semua Sikap</option>
               {ATTITUDE_OPTIONS.map((opt) => (
@@ -1018,7 +1018,7 @@ export function CatatanRaporPanel({
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as 'all' | 'filled' | 'empty')}
               aria-label="Filter status catatan"
-              className="sg-input h-9.5 w-full rounded-[12px] px-3 text-[12px] font-medium"
+              className="sg-input h-9.5 w-full rounded-[12px] px-3 text-[14px] font-medium"
             >
               <option value="all">Semua Status</option>
               <option value="filled">Sudah Terisi</option>
@@ -1038,18 +1038,18 @@ export function CatatanRaporPanel({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari nama atau no. absen..."
               aria-label="Cari siswa"
-              className="sg-input h-10 w-full rounded-[12px] pl-9 pr-3 text-[12.5px]"
+              className="sg-input h-10 w-full rounded-[12px] pl-9 pr-3 text-[14px]"
             />
           </div>
 
           {/* Count + Sort Row */}
-          <div className="mt-2.5 flex items-center justify-between gap-2 px-0.5 text-[12px] text-[#5E767E] dark:text-[#90A8B0]">
+          <div className="mt-2.5 flex items-center justify-between gap-2 px-0.5 text-[14px] text-[#5E767E] dark:text-[#90A8B0]">
             <span className="tabular-nums">{displayRows.length} siswa ditampilkan</span>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as 'absen' | 'nama' | 'nilai')}
               aria-label="Urutkan siswa"
-              className="sg-input h-8 rounded-[9px] px-2.5 text-[11.5px] font-medium"
+              className="sg-input h-8 rounded-[9px] px-2.5 text-[13px] font-medium"
             >
               <option value="absen">No. Absen</option>
               <option value="nama">Nama A–Z</option>
@@ -1060,7 +1060,7 @@ export function CatatanRaporPanel({
           {/* Scrollable Student Cards */}
           <div className="mt-3 max-h-[360px] space-y-2 overflow-y-auto pr-1 lg:max-h-[640px]">
             {displayRows.length === 0 ? (
-              <div className="rounded-[12px] border border-dashed border-[#D6E3E6] px-4 py-8 text-center text-[12.5px] text-[#6B828A] dark:border-white/[0.12] dark:text-[#8CA3AB]">
+              <div className="rounded-[12px] border border-dashed border-[#D6E3E6] px-4 py-8 text-center text-[14px] text-[#6B828A] dark:border-white/[0.12] dark:text-[#8CA3AB]">
                 Tidak ada siswa yang cocok dengan filter ini.
               </div>
             ) : (
@@ -1079,22 +1079,22 @@ export function CatatanRaporPanel({
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <span className="truncate text-[13px] font-bold text-[#142328] dark:text-[#EEF4F6]">
+                      <span className="truncate text-[15px] font-bold text-[#142328] dark:text-[#EEF4F6]">
                         {row.student.name}
                       </span>
                       <CheckCircle2
                         className={`mt-0.5 h-4 w-4 shrink-0 ${
                           meta?.filled
-                            ? 'text-[#0F7682] dark:text-[#52C6D2]'
+                            ? 'text-[#0B5E68] dark:text-[#52C6D2]'
                             : 'text-[#C2D1D5] dark:text-white/25'
                         }`}
                         strokeWidth={1.85}
                       />
                     </div>
-                    <p className="mt-0.5 text-[11.5px] text-[#5E767E] dark:text-[#96AEB6]">
+                    <p className="mt-0.5 text-[13px] text-[#5E767E] dark:text-[#96AEB6]">
                       {classNameLabel} · Absen #{absen}
                     </p>
-                    <div className="mt-2 flex items-center justify-between gap-2 text-[11.5px] font-medium tabular-nums text-[#314D56] dark:text-[#C5D8DE]">
+                    <div className="mt-2 flex items-center justify-between gap-2 text-[13px] font-medium tabular-nums text-[#314D56] dark:text-[#C5D8DE]">
                       <span>
                         Asesmen: {meta?.scoredCount ?? 0}/{subjects.length} ·{' '}
                         {meta?.avg !== null && meta?.avg !== undefined ? meta.avg : '—'}
@@ -1116,12 +1116,12 @@ export function CatatanRaporPanel({
               <div>
                 <h3 className="flex items-center gap-2 text-[16px] font-bold text-[#142328] dark:text-[#EEF4F6]">
                   <ClipboardList
-                    className="h-4.5 w-4.5 shrink-0 text-[#0F7682] dark:text-[#52C6D2]"
+                    className="h-4.5 w-4.5 shrink-0 text-[#0B5E68] dark:text-[#52C6D2]"
                     strokeWidth={1.85}
                   />
                   <span>Pengamatan Perilaku di Kelas (5 Aspek)</span>
                 </h3>
-                <p className="mt-0.5 text-[12.5px] text-[#5C747C] dark:text-[#94ACB4]">
+                <p className="mt-0.5 text-[14px] text-[#5C747C] dark:text-[#94ACB4]">
                   Isi aspek yang benar-benar diamati saja. Aspek yang dibiarkan kosong tidak dianggap sebagai kekurangan anak.
                 </p>
               </div>
@@ -1131,7 +1131,7 @@ export function CatatanRaporPanel({
                 <button
                   type="button"
                   onClick={handlePullFromAttitude}
-                  className="sg-btn-soft inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-semibold whitespace-nowrap"
+                  className="sg-btn-soft inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[14px] font-semibold whitespace-nowrap"
                 >
                   <UserCheck className="h-3.5 w-3.5" strokeWidth={1.75} />
                   <span>Tarik dari Sikap Raport</span>
@@ -1140,7 +1140,7 @@ export function CatatanRaporPanel({
                   type="button"
                   disabled={saving}
                   onClick={() => void handleSave()}
-                  className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[12.5px] font-semibold text-white whitespace-nowrap disabled:opacity-50"
+                  className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[14px] font-semibold text-white whitespace-nowrap disabled:opacity-50"
                 >
                   <Save className="h-3.5 w-3.5" strokeWidth={1.75} />
                   <span>{saving ? 'Menyimpan...' : 'Simpan Pengamatan'}</span>
@@ -1149,7 +1149,7 @@ export function CatatanRaporPanel({
                   type="button"
                   disabled={generatingAi}
                   onClick={() => void handleGenerateAiNote()}
-                  className="sg-btn-ai inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-semibold whitespace-nowrap disabled:opacity-50"
+                  className="sg-btn-ai inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[14px] font-semibold whitespace-nowrap disabled:opacity-50"
                 >
                   {generatingAi ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.75} />
@@ -1161,7 +1161,7 @@ export function CatatanRaporPanel({
                 <button
                   type="button"
                   onClick={handlePrintAll}
-                  className="sg-btn-secondary inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-semibold whitespace-nowrap"
+                  className="sg-btn-secondary inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[14px] font-semibold whitespace-nowrap"
                 >
                   <Printer className="h-3.5 w-3.5" strokeWidth={1.75} />
                   <span>Cetak Rekap</span>
@@ -1169,7 +1169,7 @@ export function CatatanRaporPanel({
               </div>
 
               {/* Compact Active Student & Auto Attendance Strip */}
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[12px] text-[#4C646C] dark:text-[#A4B9C1]">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[14px] text-[#4C646C] dark:text-[#A4B9C1]">
                 <div className="flex flex-wrap items-center gap-2">
                   <strong className="font-bold text-[#142328] dark:text-[#EEF4F6]">
                     {activeRow.student.name}
@@ -1180,7 +1180,7 @@ export function CatatanRaporPanel({
                     aria-label="Predikat sikap murid"
                     value={attitude}
                     onChange={(e) => setAttitude(e.target.value as AttitudeGrade)}
-                    className="sg-input h-7.5 rounded-[8px] px-2 text-[11.5px] font-semibold"
+                    className="sg-input h-7.5 rounded-[8px] px-2 text-[13px] font-semibold"
                   >
                     {ATTITUDE_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
@@ -1189,7 +1189,7 @@ export function CatatanRaporPanel({
                     ))}
                   </select>
                   <span className="inline-flex items-center gap-1 tabular-nums">
-                    <CalendarCheck2 className="h-3.5 w-3.5 text-[#0F7682] dark:text-[#52C6D2]" strokeWidth={1.75} />
+                    <CalendarCheck2 className="h-3.5 w-3.5 text-[#0B5E68] dark:text-[#52C6D2]" strokeWidth={1.75} />
                     <span>
                       Hadir {activeAttendance.hadir} · S {activeAttendance.sakit} · I{' '}
                       {activeAttendance.izin} · A {activeAttendance.alpa}
@@ -1200,7 +1200,7 @@ export function CatatanRaporPanel({
                   <button
                     type="button"
                     onClick={onGoToDaftarHadir}
-                    className="text-[11.5px] font-semibold text-[#0F7682] hover:underline dark:text-[#52C6D2]"
+                    className="text-[13px] font-semibold text-[#0B5E68] hover:underline dark:text-[#52C6D2]"
                   >
                     Kelola di Daftar Hadir →
                   </button>
@@ -1209,7 +1209,7 @@ export function CatatanRaporPanel({
             </div>
 
             {aiError && (
-              <div className="flex items-start gap-2 rounded-[12px] border border-rose-500/20 bg-rose-500/10 px-3.5 py-2.5 text-[12.5px] font-medium text-rose-800 dark:bg-rose-500/15 dark:text-rose-200">
+              <div className="flex items-start gap-2 rounded-[12px] border border-rose-500/20 bg-rose-500/10 px-3.5 py-2.5 text-[14px] font-medium text-rose-800 dark:bg-rose-500/15 dark:text-rose-200">
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.75} />
                 <span>{aiError}</span>
               </div>
@@ -1225,14 +1225,14 @@ export function CatatanRaporPanel({
                     key={aspect.key}
                     className="flex flex-col rounded-[16px] border border-[#CBE0E3] bg-[#FBFDFE] p-4 dark:border-white/[0.1] dark:bg-[#111F25]"
                   >
-                    <h4 className="text-[13.5px] font-bold text-[#142328] dark:text-[#EEF4F6]">
+                    <h4 className="text-[15px] font-bold text-[#142328] dark:text-[#EEF4F6]">
                       {aspect.title}
                     </h4>
-                    <p className="mt-0.5 text-[12px] leading-snug text-[#5C747C] dark:text-[#94ACB4]">
+                    <p className="mt-0.5 text-[14px] leading-snug text-[#5C747C] dark:text-[#94ACB4]">
                       {aspect.description}
                     </p>
 
-                    <p className="mt-2.5 text-[12px] font-semibold text-[#0F7682] dark:text-[#52C6D2]">
+                    <p className="mt-2.5 text-[14px] font-semibold text-[#0B5E68] dark:text-[#52C6D2]">
                       {selectedRating || 'Belum dipilih'}
                     </p>
 
@@ -1245,7 +1245,7 @@ export function CatatanRaporPanel({
                             key={rating}
                             type="button"
                             onClick={() => handleToggleAspectRating(aspect.key, rating)}
-                            className={`rounded-full border px-3 py-1 text-[11.5px] font-semibold transition-colors whitespace-nowrap ${
+                            className={`rounded-full border px-3 py-1 text-[13px] font-semibold transition-colors whitespace-nowrap ${
                               isActive
                                 ? 'border-[#6EB3BD] bg-[#E0F2F4] text-[#0B5962] dark:border-[#397D88] dark:bg-[#173940] dark:text-[#8DE2EB]'
                                 : 'border-[#D6E3E6] bg-white text-[#4A636C] hover:bg-[#F3F8F9] dark:border-white/[0.12] dark:bg-[#0D181C] dark:text-[#B2C6CC] dark:hover:bg-white/[0.06]'
@@ -1265,7 +1265,7 @@ export function CatatanRaporPanel({
                         setObservations((prev) => ({ ...prev, [aspect.key]: e.target.value }))
                       }
                       placeholder={`Catatan pengamatan ${aspect.title.toLowerCase()}...`}
-                      className="mt-3 w-full resize-none rounded-[12px] border border-[#DFE8EA] bg-white px-3 py-2 text-[12.5px] leading-relaxed text-[#1B2B31] placeholder:text-[#889FA7] focus:border-[#0F7682] focus:outline-none dark:border-white/[0.1] dark:bg-[#0D181C] dark:text-[#EAF2F4] dark:placeholder:text-[#6D858D]"
+                      className="mt-3 w-full resize-none rounded-[12px] border border-[#DFE8EA] bg-white px-3 py-2 text-[14px] leading-relaxed text-[#1B2B31] placeholder:text-[#889FA7] focus:border-[#0B5E68] focus:outline-none dark:border-white/[0.1] dark:bg-[#0D181C] dark:text-[#EAF2F4] dark:placeholder:text-[#6D858D]"
                     />
 
                     {/* Quick-Add Phrase Chips */}
@@ -1275,7 +1275,7 @@ export function CatatanRaporPanel({
                           key={phrase}
                           type="button"
                           onClick={() => handleAppendPhrase(aspect.key, phrase)}
-                          className="rounded-full border border-[#CBE0E3] bg-[#EAF4F5] px-2.5 py-1 text-left text-[11px] font-medium text-[#0F5D66] transition-colors hover:bg-[#DBECEF] dark:border-white/[0.08] dark:bg-white/[0.06] dark:text-[#BBD3DA] dark:hover:bg-white/[0.1]"
+                          className="rounded-full border border-[#CBE0E3] bg-[#EAF4F5] px-2.5 py-1 text-left text-[13px] font-medium text-[#0F5D66] transition-colors hover:bg-[#DBECEF] dark:border-white/[0.08] dark:bg-white/[0.06] dark:text-[#BBD3DA] dark:hover:bg-white/[0.1]"
                         >
                           + {phrase}
                         </button>
@@ -1288,10 +1288,10 @@ export function CatatanRaporPanel({
               {/* 6th Balanced Card: Additional Character Notes & Cross-Subject Snapshot */}
               <div className="flex flex-col justify-between rounded-[16px] border border-[#CBE0E3] bg-[#FBFDFE] p-4 dark:border-white/[0.1] dark:bg-[#111F25]">
                 <div>
-                  <h4 className="text-[13.5px] font-bold text-[#142328] dark:text-[#EEF4F6]">
+                  <h4 className="text-[15px] font-bold text-[#142328] dark:text-[#EEF4F6]">
                     Catatan Singkat Tambahan
                   </h4>
-                  <p className="mt-0.5 text-[12px] leading-snug text-[#5C747C] dark:text-[#94ACB4]">
+                  <p className="mt-0.5 text-[14px] leading-snug text-[#5C747C] dark:text-[#94ACB4]">
                     Informasi pendukung lain di luar 5 aspek utama untuk membantu AI menyusun narasi personal.
                   </p>
                   <textarea
@@ -1299,11 +1299,11 @@ export function CatatanRaporPanel({
                     value={characterNotes}
                     onChange={(e) => setCharacterNotes(e.target.value)}
                     placeholder="Contoh: Menjadi ketua piket semester ini, aktif mengikuti literasi pagi..."
-                    className="mt-3 w-full resize-none rounded-[12px] border border-[#DFE8EA] bg-white px-3 py-2 text-[12.5px] leading-relaxed text-[#1B2B31] placeholder:text-[#889FA7] focus:border-[#0F7682] focus:outline-none dark:border-white/[0.1] dark:bg-[#0D181C] dark:text-[#EAF2F4] dark:placeholder:text-[#6D858D]"
+                    className="mt-3 w-full resize-none rounded-[12px] border border-[#DFE8EA] bg-white px-3 py-2 text-[14px] leading-relaxed text-[#1B2B31] placeholder:text-[#889FA7] focus:border-[#0B5E68] focus:outline-none dark:border-white/[0.1] dark:bg-[#0D181C] dark:text-[#EAF2F4] dark:placeholder:text-[#6D858D]"
                   />
                 </div>
 
-                <div className="mt-3 rounded-[12px] bg-[#EAF4F5]/70 px-3.5 py-2.5 text-[11.5px] leading-relaxed text-[#2D4A53] tabular-nums dark:bg-white/[0.045] dark:text-[#B8CFD6]">
+                <div className="mt-3 rounded-[12px] bg-[#EAF4F5]/70 px-3.5 py-2.5 text-[13px] leading-relaxed text-[#2D4A53] tabular-nums dark:bg-white/[0.045] dark:text-[#B8CFD6]">
                   {loadingSubjects ? (
                     'Memuat ringkasan asesmen lintas mata pelajaran...'
                   ) : (
@@ -1330,17 +1330,17 @@ export function CatatanRaporPanel({
                   <h4 className="text-[14px] font-bold text-[#142328] dark:text-[#EEF4F6]">
                     Catatan Wali Kelas untuk Rapor
                   </h4>
-                  <p className="text-[12px] text-[#5C747C] dark:text-[#94ACB4]">
+                  <p className="text-[14px] text-[#5C747C] dark:text-[#94ACB4]">
                     Satu narasi hangat &amp; membangun per murid (~80–130 kata) sebagai mitra orang tua.
                   </p>
                 </div>
-                <span className="font-mono text-[11.5px] font-semibold tabular-nums text-[#587078] dark:text-[#98AEB6]">
+                <span className="font-mono text-[13px] font-semibold tabular-nums text-[#587078] dark:text-[#98AEB6]">
                   {wordCount} kata · {teacherNote.length}/1500
                 </span>
               </div>
 
               {aiPreview?.insufficientData && (
-                <div className="flex items-start gap-2.5 rounded-[12px] border border-sky-500/20 bg-sky-500/10 px-4 py-3 text-[12.5px] text-sky-900 dark:bg-sky-500/15 dark:text-sky-100">
+                <div className="flex items-start gap-2.5 rounded-[12px] border border-sky-500/20 bg-sky-500/10 px-4 py-3 text-[14px] text-sky-900 dark:bg-sky-500/15 dark:text-sky-100">
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-sky-600 dark:text-sky-300" strokeWidth={1.75} />
                   <div>
                     <p className="font-bold">Data Belum Cukup untuk Menyusun Catatan Objektif</p>
@@ -1350,7 +1350,7 @@ export function CatatanRaporPanel({
               )}
 
               {aiPreview && !aiPreview.insufficientData && (
-                <div className="grid gap-3 rounded-[12px] border border-[#D4E4E7] bg-white p-3.5 text-[12px] dark:border-white/[0.08] dark:bg-[#0D181C] sm:grid-cols-3">
+                <div className="grid gap-3 rounded-[12px] border border-[#D4E4E7] bg-white p-3.5 text-[14px] dark:border-white/[0.08] dark:bg-[#0D181C] sm:grid-cols-3">
                   <div className="space-y-1">
                     <p className="font-bold text-emerald-700 dark:text-emerald-300">
                       A. Yang Sudah Baik
@@ -1393,7 +1393,7 @@ export function CatatanRaporPanel({
                   <button
                     type="button"
                     onClick={onGoToKokurikuler}
-                    className="text-[12px] font-semibold text-[#0F7682] hover:underline dark:text-[#52C6D2]"
+                    className="text-[14px] font-semibold text-[#0B5E68] hover:underline dark:text-[#52C6D2]"
                   >
                     Kelola Kokurikuler &amp; Ekskul di tab terpisah →
                   </button>
@@ -1406,7 +1406,7 @@ export function CatatanRaporPanel({
                     type="button"
                     disabled={generatingAi}
                     onClick={() => void handleGenerateAiNote()}
-                    className="sg-btn-ai inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[12px] font-semibold whitespace-nowrap disabled:opacity-50"
+                    className="sg-btn-ai inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[14px] font-semibold whitespace-nowrap disabled:opacity-50"
                   >
                     {generatingAi ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.75} />
@@ -1419,7 +1419,7 @@ export function CatatanRaporPanel({
                     type="button"
                     disabled={saving}
                     onClick={() => void handleSave()}
-                    className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[12px] font-semibold text-white whitespace-nowrap disabled:opacity-50"
+                    className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[14px] font-semibold text-white whitespace-nowrap disabled:opacity-50"
                   >
                     <Save className="h-3.5 w-3.5" strokeWidth={1.75} />
                     <span>{saving ? 'Menyimpan...' : 'Simpan Data Wali'}</span>

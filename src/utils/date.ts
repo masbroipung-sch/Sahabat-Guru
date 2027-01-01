@@ -1,4 +1,6 @@
-export const TODAY_ISO = '2026-12-24';
+// Tanggal perangkat (zona waktu lokal), dibaca saat aplikasi dimuat.
+const now = new Date();
+export const TODAY_ISO = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 
 export const INDONESIAN_MONTHS = [
   'Januari',

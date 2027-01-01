@@ -20,7 +20,7 @@ export const CATEGORY_PASTEL: Record<EventCategory, PastelTone> = {
   'jadwal-mengajar': {
     bg: 'bg-cyan-50/90 dark:bg-[#25A4B2]/16',
     text: 'text-[#0B5E68] dark:text-[#7CE0EA]',
-    dot: '#0F7682',
+    dot: '#0B5E68',
     border: 'border-cyan-200/70 dark:border-[#25A4B2]/30',
   },
   'tugas-pribadi': {
@@ -71,18 +71,18 @@ export function UnderlineTabs<T extends string>({
             key={tab.id}
             type="button"
             onClick={() => onChange(tab.id)}
-            className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[12.5px] leading-none transition-all ${
+            className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[14px] leading-none transition-all ${
               isActive
-                ? 'bg-white font-semibold text-[#0F7682] shadow-xs dark:bg-[#1E2E35] dark:text-[#67D4DF]'
+                ? 'bg-white font-semibold text-[#0B5E68] shadow-xs dark:bg-[#1E2E35] dark:text-[#67D4DF]'
                 : 'font-medium text-[#587078] hover:text-[#1B2B31] dark:text-[#98AEB6] dark:hover:text-[#EAF2F4]'
             }`}
           >
             <span>{tab.label}</span>
             {typeof tab.count === 'number' && (
               <span
-                className={`tabular-nums text-[11px] ${
+                className={`tabular-nums text-[13px] ${
                   isActive
-                    ? 'text-[#0F7682]/80 dark:text-[#67D4DF]/80'
+                    ? 'text-[#0B5E68]/80 dark:text-[#67D4DF]/80'
                     : 'text-[#587078]/75 dark:text-[#98AEB6]/75'
                 }`}
               >

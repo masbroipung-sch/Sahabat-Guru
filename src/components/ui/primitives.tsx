@@ -88,9 +88,9 @@ export function SectionHeader({
     <div
       className={cx(
         'flex items-center justify-between gap-4',
-        variant === 'card' && 'border-b border-[#0F7682]/10 px-5 py-4 dark:border-white/10',
-        variant === 'glass' && 'border-b border-[#0F7682]/10 px-5 py-4 dark:border-white/10',
-        variant === 'canvas' && 'border-b border-[#0F7682]/12 pb-3 dark:border-white/10',
+        variant === 'card' && 'border-b border-[#0B5E68]/10 px-5 py-4 dark:border-white/10',
+        variant === 'glass' && 'border-b border-[#0B5E68]/10 px-5 py-4 dark:border-white/10',
+        variant === 'canvas' && 'border-b border-[#0B5E68]/12 pb-3 dark:border-white/10',
         className
       )}
     >
@@ -100,7 +100,7 @@ export function SectionHeader({
             {title}
           </h2>
           {typeof meta === 'string' ? (
-            <span className="text-[12px] font-medium tabular-nums text-[#587078] dark:text-[#98AEB6]">
+            <span className="text-[14px] font-medium tabular-nums text-[#587078] dark:text-[#98AEB6]">
               {meta}
             </span>
           ) : null}
@@ -112,7 +112,7 @@ export function SectionHeader({
         <button
           type="button"
           onClick={onAction}
-          className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-[8px] text-[12.5px] font-semibold text-[#0F7682] transition-colors hover:text-[#0B606B] hover:underline dark:text-[#25A4B2] dark:hover:text-[#37B7C5]"
+          className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-[8px] text-[14px] font-semibold text-[#0B5E68] transition-colors hover:text-[#0B606B] hover:underline dark:text-[#25A4B2] dark:hover:text-[#37B7C5]"
         >
           <span>{actionLabel}</span>
           {showActionIcon && (
@@ -148,22 +148,22 @@ const BUTTON_VARIANT_STYLES: Record<ButtonVariant, string> = {
   coral:
     'sg-glass-teal text-white',
   secondary:
-    'border border-white/80 bg-white/80 text-[#1B2B31] shadow-[0_2px_8px_rgba(15,52,60,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md hover:border-[#0F7682]/30 hover:bg-white dark:border-white/12 dark:bg-[#162126]/85 dark:text-[#EAF2F4] dark:shadow-none dark:hover:border-[#25A4B2]/35 dark:hover:bg-[#1E2C32]',
+    'border border-white/80 bg-white/80 text-[#1B2B31] shadow-[0_2px_8px_rgba(15,52,60,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md hover:border-[#0B5E68]/30 hover:bg-white dark:border-white/12 dark:bg-[#162126]/85 dark:text-[#EAF2F4] dark:shadow-none dark:hover:border-[#25A4B2]/35 dark:hover:bg-[#1E2C32]',
   subtle:
-    'border border-white/75 bg-white/60 text-[#334A52] backdrop-blur-md hover:border-[#0F7682]/30 hover:bg-[#0F7682]/10 hover:text-[#0F7682] dark:border-white/10 dark:bg-white/6 dark:text-[#C8DCE2] dark:hover:border-[#25A4B2]/35 dark:hover:bg-[#25A4B2]/15 dark:hover:text-[#67D4DF]',
+    'border border-white/75 bg-white/60 text-[#334A52] backdrop-blur-md hover:border-[#0B5E68]/30 hover:bg-[#0B5E68]/10 hover:text-[#0B5E68] dark:border-white/10 dark:bg-white/6 dark:text-[#C8DCE2] dark:hover:border-[#25A4B2]/35 dark:hover:bg-[#25A4B2]/15 dark:hover:text-[#67D4DF]',
   ghost:
-    'bg-transparent text-[#587078] hover:bg-white/75 hover:text-[#0F7682] dark:text-[#98AEB6] dark:hover:bg-white/10 dark:hover:text-[#67D4DF]',
+    'bg-transparent text-[#587078] hover:bg-white/75 hover:text-[#0B5E68] dark:text-[#98AEB6] dark:hover:bg-white/10 dark:hover:text-[#67D4DF]',
   ai:
-    'border border-cyan-300/65 bg-cyan-50/80 text-[#0F7682] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-md hover:border-[#0F7682]/40 hover:bg-cyan-100/85 dark:border-[#25A4B2]/35 dark:bg-[#25A4B2]/16 dark:text-[#67D4DF] dark:hover:bg-[#25A4B2]/25',
+    'border border-cyan-300/65 bg-cyan-50/80 text-[#0B5E68] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-md hover:border-[#0B5E68]/40 hover:bg-cyan-100/85 dark:border-[#25A4B2]/35 dark:bg-[#25A4B2]/16 dark:text-[#67D4DF] dark:hover:bg-[#25A4B2]/25',
   hero:
-    'border border-white/90 bg-white/90 text-[#0F7682] shadow-[0_6px_18px_-6px_rgba(0,0,0,0.2)] backdrop-blur-md hover:bg-white hover:shadow-[0_10px_22px_-6px_rgba(0,0,0,0.25)] dark:bg-white/92 dark:text-[#0B606B]',
+    'border border-white/90 bg-white/90 text-[#0B5E68] shadow-[0_6px_18px_-6px_rgba(0,0,0,0.2)] backdrop-blur-md hover:bg-white hover:shadow-[0_10px_22px_-6px_rgba(0,0,0,0.25)] dark:bg-white/92 dark:text-[#0B606B]',
   heroGhost:
     'border border-white/35 bg-white/15 text-white backdrop-blur-md hover:border-white/55 hover:bg-white/25',
 };
 
 const BUTTON_SIZE_STYLES: Record<ButtonSize, string> = {
-  sm: 'h-[34px] px-3.5 text-[12.5px] gap-1.5 rounded-full',
-  md: 'h-[38px] px-4.5 text-[13px] gap-1.5 rounded-full',
+  sm: 'h-[34px] px-3.5 text-[14px] gap-1.5 rounded-full',
+  md: 'h-[38px] px-4.5 text-[15px] gap-1.5 rounded-full',
 };
 
 export function Button({
@@ -207,7 +207,7 @@ export function IconButton({
       aria-label={label}
       title={label}
       className={cx(
-        'flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#587078] transition-all duration-150 hover:bg-white/85 hover:text-[#0F7682] hover:shadow-xs dark:text-[#98AEB6] dark:hover:bg-white/12 dark:hover:text-[#67D4DF]',
+        'flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#587078] transition-all duration-150 hover:bg-white/85 hover:text-[#0B5E68] hover:shadow-xs dark:text-[#98AEB6] dark:hover:bg-white/12 dark:hover:text-[#67D4DF]',
         className
       )}
       {...props}
@@ -266,8 +266,8 @@ export function CheckboxControl({
       className={cx(
         'flex h-[19px] w-[19px] shrink-0 items-center justify-center rounded-[6px] border backdrop-blur-sm transition-colors',
         checked
-          ? 'border-[#0F7682] bg-[#0F7682] text-white shadow-[0_2px_6px_rgba(15,118,130,0.28)] dark:border-[#25A4B2] dark:bg-[#25A4B2]'
-          : 'border-[#0F7682]/25 bg-white/80 text-transparent hover:border-[#0F7682] hover:bg-[#0F7682]/15 dark:border-white/20 dark:bg-[#131D22]/85 dark:hover:border-[#25A4B2] dark:hover:bg-[#25A4B2]/18',
+          ? 'border-[#0B5E68] bg-[#0B5E68] text-white shadow-[0_2px_6px_rgba(15,118,130,0.28)] dark:border-[#25A4B2] dark:bg-[#25A4B2]'
+          : 'border-[#0B5E68]/25 bg-white/80 text-transparent hover:border-[#0B5E68] hover:bg-[#0B5E68]/15 dark:border-white/20 dark:bg-[#131D22]/85 dark:hover:border-[#25A4B2] dark:hover:bg-[#25A4B2]/18',
         className
       )}
     >
@@ -294,12 +294,12 @@ export function ProgressBar({
       aria-valuemin={0}
       aria-valuemax={100}
       className={cx(
-        'h-[6px] w-20 overflow-hidden rounded-full bg-[#0F7682]/12 ring-1 ring-black/5 backdrop-blur-sm dark:bg-white/10 dark:ring-white/10 sm:w-28',
+        'h-[6px] w-20 overflow-hidden rounded-full bg-[#0B5E68]/12 ring-1 ring-black/5 backdrop-blur-sm dark:bg-white/10 dark:ring-white/10 sm:w-28',
         className
       )}
     >
       <div
-        className="h-full rounded-full bg-[#0F7682] transition-[width] duration-300 dark:bg-[#25A4B2]"
+        className="h-full rounded-full bg-[#0B5E68] transition-[width] duration-300 dark:bg-[#25A4B2]"
         style={{ width: `${pct}%` }}
       />
     </div>

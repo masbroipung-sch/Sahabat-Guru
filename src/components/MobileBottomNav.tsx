@@ -1,5 +1,5 @@
 import {
-  CalendarCheck2,
+  FileSpreadsheet,
   Home,
   ListChecks,
   Menu,
@@ -22,10 +22,10 @@ interface BottomNavItem {
 }
 
 const GURU_BOTTOM_ITEMS: BottomNavItem[] = [
-  { id: 'dashboard', label: 'Beranda', icon: Home },
-  { id: 'persiapan-mengajar', label: 'Persiapan', icon: CalendarCheck2, moduleKey: 'akademik' },
-  { id: 'daftar-hadir', label: 'Hadir', icon: ListChecks, moduleKey: 'kesiswaan' },
+  { id: 'dashboard', label: 'Hari ini', icon: Home },
+    { id: 'daftar-hadir', label: 'Hadir', icon: ListChecks, moduleKey: 'kesiswaan' },
   { id: 'jurnal-mengajar', label: 'Jurnal', icon: NotebookPen, moduleKey: 'akademik' },
+  { id: 'daftar-nilai', label: 'Nilai', icon: FileSpreadsheet, moduleKey: 'akademik' },
   { id: 'menu', label: 'Menu', icon: Menu },
 ];
 
@@ -50,7 +50,7 @@ export function MobileBottomNav({
   return (
     <nav
       aria-label="Navigasi utama mobile"
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-[#0F7682]/[0.08] bg-white/82 shadow-[0_-6px_24px_-12px_rgba(15,52,60,0.12)] backdrop-blur-2xl backdrop-saturate-150 dark:border-white/[0.08] dark:bg-[#121C21]/88 dark:shadow-none lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-[#0B5E68]/[0.08] bg-white/82 shadow-[0_-6px_24px_-12px_rgba(15,52,60,0.12)] backdrop-blur-2xl backdrop-saturate-150 dark:border-white/[0.08] dark:bg-[#121C21]/88 dark:shadow-none lg:hidden"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
       <div
@@ -79,16 +79,16 @@ export function MobileBottomNav({
               <span
                 className={`flex h-7 w-11 items-center justify-center rounded-full transition-all duration-150 ${
                   isActive
-                    ? 'bg-[#0F7682]/[0.12] text-[#0F7682] dark:bg-[#25A4B2]/20 dark:text-[#67D4DF]'
-                    : 'text-[#587078] group-hover:bg-[#0F7682]/[0.07] group-hover:text-[#0F7682] dark:text-[#98AEB6] dark:group-hover:bg-white/[0.08] dark:group-hover:text-[#EAF2F4]'
+                    ? 'bg-[#0B5E68]/[0.12] text-[#0B5E68] dark:bg-[#25A4B2]/20 dark:text-[#67D4DF]'
+                    : 'text-[#587078] group-hover:bg-[#0B5E68]/[0.07] group-hover:text-[#0B5E68] dark:text-[#98AEB6] dark:group-hover:bg-white/[0.08] dark:group-hover:text-[#EAF2F4]'
                 }`}
               >
                 <Icon className="h-[18px] w-[18px]" strokeWidth={isActive ? 2 : 1.65} />
               </span>
               <span
-                className={`max-w-full truncate text-[10.5px] leading-tight transition-colors ${
+                className={`max-w-full truncate text-[12px] leading-tight transition-colors ${
                   isActive
-                    ? 'font-semibold text-[#0F7682] dark:text-[#67D4DF]'
+                    ? 'font-semibold text-[#0B5E68] dark:text-[#67D4DF]'
                     : 'font-medium text-[#587078] group-hover:text-[#1B2B31] dark:text-[#98AEB6] dark:group-hover:text-[#EAF2F4]'
                 }`}
               >

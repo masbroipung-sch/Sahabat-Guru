@@ -330,7 +330,7 @@ export function DaftarHadirView({
                 'word'
               )
             }
-            className="sg-btn-secondary inline-flex h-9 items-center gap-1.5 px-3.5 text-[12.5px] font-semibold"
+            className="sg-btn-secondary inline-flex h-9 items-center gap-1.5 px-3.5 text-[14px] font-semibold"
           >
             <FileText className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-300" strokeWidth={1.7} />
             Word
@@ -343,9 +343,9 @@ export function DaftarHadirView({
                 'pdf'
               )
             }
-            className="sg-btn-secondary inline-flex h-9 items-center gap-1.5 px-3.5 text-[12.5px] font-semibold"
+            className="sg-btn-secondary inline-flex h-9 items-center gap-1.5 px-3.5 text-[14px] font-semibold"
           >
-            <Printer className="h-3.5 w-3.5 text-[#0F7682] dark:text-[#52C6D2]" strokeWidth={1.7} />
+            <Printer className="h-3.5 w-3.5 text-[#0B5E68] dark:text-[#52C6D2]" strokeWidth={1.7} />
             PDF
           </button>
         </div>
@@ -357,13 +357,13 @@ export function DaftarHadirView({
           <div className="sg-glass-card flex flex-col justify-between gap-3 rounded-[16px] p-4 sm:flex-row sm:items-center">
             <div className="grid grid-cols-1 gap-2.5 sm:flex sm:flex-wrap sm:items-end">
               <div className="min-w-0">
-                <label className="mb-1 block text-[11px] font-semibold text-[#587078] dark:text-[#98AEB6]">
+                <label className="mb-1 block text-[13px] font-semibold text-[#587078] dark:text-[#98AEB6]">
                   Pilih Kelas
                 </label>
                 <select
                   value={selectedClass}
                   onChange={(e) => setSelectedClass(e.target.value)}
-                  className="sg-input h-9 w-full max-w-full rounded-[9px] px-3 text-[13px] font-semibold sm:w-auto"
+                  className="sg-input h-9 w-full max-w-full rounded-[9px] px-3 text-[15px] font-semibold sm:w-auto"
                 >
                   {classes.map((c) => (
                     <option key={c.id} value={c.name}>
@@ -373,18 +373,18 @@ export function DaftarHadirView({
                 </select>
               </div>
               <div className="min-w-0">
-                <label className="mb-1 block text-[11px] font-semibold text-[#587078] dark:text-[#98AEB6]">
+                <label className="mb-1 block text-[13px] font-semibold text-[#587078] dark:text-[#98AEB6]">
                   Tanggal
                 </label>
                 <input
                   type="date"
                   value={selectedDate}
                   onChange={(e) => setSelectedDate(e.target.value)}
-                  className="sg-input h-9 w-full rounded-[9px] px-3 text-[13px] font-semibold tabular-nums sm:w-auto"
+                  className="sg-input h-9 w-full rounded-[9px] px-3 text-[15px] font-semibold tabular-nums sm:w-auto"
                 />
               </div>
               {existingRecord && (
-                <span className="inline-flex h-8 w-fit items-center rounded-full bg-emerald-500/15 px-3 text-[11.5px] font-semibold text-emerald-800 dark:bg-emerald-400/20 dark:text-emerald-200 sm:mb-0.5">
+                <span className="inline-flex h-8 w-fit items-center rounded-full bg-emerald-500/15 px-3 text-[13px] font-semibold text-emerald-800 dark:bg-emerald-400/20 dark:text-emerald-200 sm:mb-0.5">
                   Tersimpan
                 </span>
               )}
@@ -392,17 +392,17 @@ export function DaftarHadirView({
 
             <div className="flex items-center justify-between gap-2.5 sm:justify-end">
               {autosaveState === 'saving' ? (
-                <span className="inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#0F7682]/20 bg-[#0F7682]/10 px-3 text-[11.5px] font-semibold text-[#0F7682] dark:border-[#25A4B2]/30 dark:bg-[#25A4B2]/15 dark:text-[#67D4DF]">
+                <span className="inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#0B5E68]/20 bg-[#0B5E68]/10 px-3 text-[13px] font-semibold text-[#0B5E68] dark:border-[#25A4B2]/30 dark:bg-[#25A4B2]/15 dark:text-[#67D4DF]">
                   <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.85} />
                   Menyimpan...
                 </span>
               ) : autosaveState === 'saved' || existingRecord ? (
-                <span className="inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-emerald-500/25 bg-emerald-500/12 px-3 text-[11.5px] font-semibold text-emerald-800 dark:border-emerald-400/25 dark:bg-emerald-400/15 dark:text-emerald-200">
+                <span className="inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-emerald-500/25 bg-emerald-500/12 px-3 text-[13px] font-semibold text-emerald-800 dark:border-emerald-400/25 dark:bg-emerald-400/15 dark:text-emerald-200">
                   <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={1.85} />
                   Tersimpan otomatis
                 </span>
               ) : (
-                <span className="text-[11.5px] font-medium text-[#587078] dark:text-[#98AEB6]">
+                <span className="text-[13px] font-medium text-[#587078] dark:text-[#98AEB6]">
                   Otomatis tersimpan
                 </span>
               )}
@@ -410,7 +410,7 @@ export function DaftarHadirView({
                 type="button"
                 onClick={handleMarkAllPresent}
                 disabled={draftEntries.length === 0}
-                className="sg-btn-success inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap px-3.5 text-[12.5px] font-semibold disabled:opacity-50"
+                className="sg-btn-success inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap px-3.5 text-[14px] font-semibold disabled:opacity-50"
               >
                 <CheckCheck className="h-4 w-4" strokeWidth={1.75} />
                 Hadir Semua
@@ -425,7 +425,7 @@ export function DaftarHadirView({
                 <UserCheck className="h-4 w-4" strokeWidth={1.75} />
               </span>
               <div className="min-w-0">
-                <p className="text-[11.5px] font-medium leading-snug text-[#587078] dark:text-[#98AEB6]">
+                <p className="text-[13px] font-medium leading-snug text-[#587078] dark:text-[#98AEB6]">
                   Hadir
                 </p>
                 <p className="mt-1 text-[20px] font-bold leading-none tabular-nums tracking-[-0.02em] text-[#1B2B31] dark:text-[#EAF2F4]">
@@ -439,7 +439,7 @@ export function DaftarHadirView({
                 <HeartPulse className="h-4 w-4" strokeWidth={1.75} />
               </span>
               <div className="min-w-0">
-                <p className="text-[11.5px] font-medium leading-snug text-[#587078] dark:text-[#98AEB6]">
+                <p className="text-[13px] font-medium leading-snug text-[#587078] dark:text-[#98AEB6]">
                   Sakit
                 </p>
                 <p className="mt-1 text-[20px] font-bold leading-none tabular-nums tracking-[-0.02em] text-[#1B2B31] dark:text-[#EAF2F4]">
@@ -449,11 +449,11 @@ export function DaftarHadirView({
             </div>
 
             <div className="sg-glass-card flex items-center gap-3.5 rounded-[16px] p-4">
-              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cyan-100/80 text-[#0F7682] dark:bg-[#25A4B2]/20 dark:text-[#67D4DF]">
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cyan-100/80 text-[#0B5E68] dark:bg-[#25A4B2]/20 dark:text-[#67D4DF]">
                 <FileClock className="h-4 w-4" strokeWidth={1.75} />
               </span>
               <div className="min-w-0">
-                <p className="text-[11.5px] font-medium leading-snug text-[#587078] dark:text-[#98AEB6]">
+                <p className="text-[13px] font-medium leading-snug text-[#587078] dark:text-[#98AEB6]">
                   Izin
                 </p>
                 <p className="mt-1 text-[20px] font-bold leading-none tabular-nums tracking-[-0.02em] text-[#1B2B31] dark:text-[#EAF2F4]">
@@ -467,7 +467,7 @@ export function DaftarHadirView({
                 <UserX className="h-4 w-4" strokeWidth={1.75} />
               </span>
               <div className="min-w-0">
-                <p className="text-[11.5px] font-medium leading-snug text-[#587078] dark:text-[#98AEB6]">
+                <p className="text-[13px] font-medium leading-snug text-[#587078] dark:text-[#98AEB6]">
                   Alpa
                 </p>
                 <p className="mt-1 text-[20px] font-bold leading-none tabular-nums tracking-[-0.02em] text-[#1B2B31] dark:text-[#EAF2F4]">
@@ -484,18 +484,18 @@ export function DaftarHadirView({
                 <h2 className="text-[14.5px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                   Daftar Murid · {selectedClass}
                 </h2>
-                <p className="text-[12px] text-[#587078] dark:text-[#98AEB6]">
+                <p className="text-[14px] text-[#587078] dark:text-[#98AEB6]">
                   {draftEntries.length} murid terdaftar pada rombel ini
                 </p>
               </div>
             </div>
             {draftEntries.length === 0 ? (
-              <div className="px-5 py-10 text-center text-[13px] text-[#587078] dark:text-[#98AEB6]">
+              <div className="px-5 py-10 text-center text-[15px] text-[#587078] dark:text-[#98AEB6]">
                 Belum ada daftar nama murid tercatat untuk {selectedClass} di Data Siswa.
               </div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="sg-table-grid w-full min-w-[680px] text-left text-[13px]">
+                <table className="sg-table-grid sg-hadir w-full sm:min-w-[680px] text-left text-[15px]">
                   <thead>
                     <tr>
                       <th className="w-12 px-4 py-2.5">No</th>
@@ -510,7 +510,7 @@ export function DaftarHadirView({
                         <td className="px-4 py-3 tabular-nums text-[#587078] dark:text-[#98AEB6]">{idx + 1}</td>
                         <td className="px-4 py-3">
                           <p className="font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">{entry.studentName}</p>
-                          <p className="text-[11.5px] tabular-nums text-[#587078] dark:text-[#98AEB6]">
+                          <p className="text-[13px] tabular-nums text-[#587078] dark:text-[#98AEB6]">
                             NIS {entry.nis}
                           </p>
                         </td>
@@ -523,7 +523,7 @@ export function DaftarHadirView({
                                   key={mark}
                                   type="button"
                                   onClick={() => handleMarkChange(entry.studentId, mark)}
-                                  className={`rounded-full border px-3 py-1 text-[12px] font-semibold transition-all duration-150 ${
+                                  className={`rounded-full border px-3 py-1 text-[14px] font-semibold transition-all duration-150 ${
                                     active
                                       ? MARK_STYLE[mark].active
                                       : 'border-white/80 bg-white/75 text-[#587078] hover:bg-white hover:text-[#1B2B31] dark:border-white/10 dark:bg-white/[0.06] dark:text-[#98AEB6] dark:hover:bg-white/12 dark:hover:text-[#EAF2F4]'
@@ -543,7 +543,7 @@ export function DaftarHadirView({
                             placeholder={
                               entry.status === 'Hadir' ? 'Catatan (opsional)' : 'Alasan sakit/izin/alpa...'
                             }
-                            className="sg-input h-8 w-full rounded-[8px] px-2.5 text-[12px]"
+                            className="sg-input h-8 w-full rounded-[8px] px-2.5 text-[14px]"
                           />
                         </td>
                       </tr>
@@ -564,7 +564,7 @@ export function DaftarHadirView({
                 <h2 className="text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                   Riwayat Pencatatan Harian
                 </h2>
-                <p className="mt-0.5 text-[12px] text-[#587078] dark:text-[#98AEB6]">
+                <p className="mt-0.5 text-[14px] text-[#587078] dark:text-[#98AEB6]">
                   {filteredHistory.length} sesi tercatat
                 </p>
               </div>
@@ -572,7 +572,7 @@ export function DaftarHadirView({
                 value={rekapClassFilter}
                 onChange={(e) => setRekapClassFilter(e.target.value)}
                 aria-label="Filter kelas rekap kehadiran"
-                className="sg-input h-9 rounded-[10px] px-3 text-[12.5px] font-medium"
+                className="sg-input h-9 rounded-[10px] px-3 text-[14px] font-medium"
               >
                 <option value="Semua">Semua Kelas</option>
                 {classes.map((c) => (
@@ -583,12 +583,12 @@ export function DaftarHadirView({
               </select>
             </div>
             {filteredHistory.length === 0 ? (
-              <p className="px-5 py-8 text-center text-[13px] text-[#587078] dark:text-[#98AEB6]">
+              <p className="px-5 py-8 text-center text-[15px] text-[#587078] dark:text-[#98AEB6]">
                 Belum ada riwayat daftar hadir untuk filter kelas ini.
               </p>
             ) : (
               <div className="overflow-x-auto">
-                <table className="sg-table-grid w-full min-w-[620px] text-left text-[12.5px]">
+                <table className="sg-table-grid w-full min-w-[620px] text-left text-[14px]">
                   <thead>
                     <tr>
                       <th className="px-5 py-3">Tanggal</th>
@@ -638,7 +638,7 @@ export function DaftarHadirView({
                                 setSelectedDate(rec.date);
                                 setMode('harian');
                               }}
-                              className="sg-btn-soft px-3.5 py-1 text-[12px] font-semibold"
+                              className="sg-btn-soft px-3.5 py-1 text-[14px] font-semibold"
                             >
                               Koreksi
                             </button>
@@ -658,12 +658,12 @@ export function DaftarHadirView({
               <h2 className="text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">Rekap Persentase per Murid</h2>
             </div>
             {studentSummary.length === 0 ? (
-              <p className="px-5 py-8 text-center text-[13px] text-[#587078] dark:text-[#98AEB6]">
+              <p className="px-5 py-8 text-center text-[15px] text-[#587078] dark:text-[#98AEB6]">
                 Belum ada data rekap murid.
               </p>
             ) : (
               <div className="overflow-x-auto">
-                <table className="sg-table-grid w-full min-w-[620px] text-left text-[12.5px]">
+                <table className="sg-table-grid w-full min-w-[620px] text-left text-[14px]">
                   <thead>
                     <tr>
                       <th className="px-4 py-3">Nama Murid</th>
