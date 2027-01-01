@@ -242,11 +242,11 @@ export function RemidialPanel({
       {/* KPI Summary */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <div className="sg-glass-card flex items-center gap-3 rounded-[14px] px-4 py-3.5">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0B5E68]/12 text-[#0B5E68] dark:bg-[#25A4B2]/18 dark:text-[#67D4DF]">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--acc)]/12 text-[var(--acc)] dark:bg-[var(--acc-dark)]/18 dark:text-[var(--acc-ink-dark)]">
             <TrendingUp className="h-[18px] w-[18px]" strokeWidth={1.75} />
           </div>
           <div>
-            <p className="text-[13px] font-medium text-[#587078] dark:text-[#98AEB6]">Total Item</p>
+            <p className="text-[11.5px] font-medium text-[#587078] dark:text-[#98AEB6]">Total Item</p>
             <p className="font-mono text-[19px] font-bold leading-tight text-[#1B2B31] dark:text-[#EAF2F4] tabular-nums">
               {stats.total}
             </p>
@@ -258,7 +258,7 @@ export function RemidialPanel({
             <AlertCircle className="h-[18px] w-[18px]" strokeWidth={1.75} />
           </div>
           <div>
-            <p className="text-[13px] font-medium text-[#587078] dark:text-[#98AEB6]">Belum Remidial</p>
+            <p className="text-[11.5px] font-medium text-[#587078] dark:text-[#98AEB6]">Belum Remidial</p>
             <p className="font-mono text-[19px] font-bold leading-tight text-rose-700 dark:text-rose-300 tabular-nums">
               {stats.belum}
             </p>
@@ -270,7 +270,7 @@ export function RemidialPanel({
             <Clock className="h-[18px] w-[18px]" strokeWidth={1.75} />
           </div>
           <div>
-            <p className="text-[13px] font-medium text-[#587078] dark:text-[#98AEB6]">Terjadwal</p>
+            <p className="text-[11.5px] font-medium text-[#587078] dark:text-[#98AEB6]">Terjadwal</p>
             <p className="font-mono text-[19px] font-bold leading-tight text-indigo-700 dark:text-indigo-300 tabular-nums">
               {stats.terjadwal}
             </p>
@@ -282,7 +282,7 @@ export function RemidialPanel({
             <CheckCircle2 className="h-[18px] w-[18px]" strokeWidth={1.75} />
           </div>
           <div>
-            <p className="text-[13px] font-medium text-[#587078] dark:text-[#98AEB6]">Tuntas</p>
+            <p className="text-[11.5px] font-medium text-[#587078] dark:text-[#98AEB6]">Tuntas</p>
             <p className="font-mono text-[19px] font-bold leading-tight text-emerald-700 dark:text-emerald-300 tabular-nums">
               {stats.tuntas}
             </p>
@@ -292,12 +292,12 @@ export function RemidialPanel({
 
       {/* Filter & Info */}
       <section className="sg-glass overflow-hidden rounded-[18px]">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#0B5E68]/10 px-4 py-3 dark:border-white/10">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--acc)]/10 px-4 py-3 dark:border-white/10">
           <div>
             <h3 className="text-[14.5px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
               Daftar Tindak Lanjut Remidial (KKTP {sheet.kktp})
             </h3>
-            <p className="text-[13px] text-[#587078] dark:text-[#98AEB6]">
+            <p className="text-[11.5px] text-[#587078] dark:text-[#98AEB6]">
               Siswa dengan nilai di bawah KKTP muncul otomatis. Terapkan hasil remidial langsung ke Leger Daftar Nilai.
             </p>
           </div>
@@ -313,7 +313,7 @@ export function RemidialPanel({
                 key={tab.id}
                 type="button"
                 onClick={() => setFilterStatus(tab.id)}
-                className={`rounded-md px-2.5 py-1 text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors ${
+                className={`rounded-md px-2.5 py-1 text-[11.5px] font-semibold whitespace-nowrap shrink-0 transition-colors ${
                   filterStatus === tab.id
                     ? 'bg-white text-[#0B5962] shadow-sm dark:bg-[#1E333C] dark:text-[#7CE0EA]'
                     : 'text-[#587078] hover:text-[#1B2B31] dark:text-[#98AEB6] dark:hover:text-[#EAF2F4]'
@@ -326,7 +326,7 @@ export function RemidialPanel({
         </div>
 
         {notice && (
-          <div className="border-b border-emerald-500/20 bg-emerald-500/10 px-4 py-2 text-[14px] font-medium text-emerald-800 dark:text-emerald-200">
+          <div className="border-b border-emerald-500/20 bg-emerald-500/10 px-4 py-2 text-[12px] font-medium text-emerald-800 dark:text-emerald-200">
             {notice}
           </div>
         )}
@@ -338,13 +338,13 @@ export function RemidialPanel({
                 ? 'Semua nilai yang terisi sudah memenuhi KKTP'
                 : 'Tidak ada item remidial pada filter ini'}
             </p>
-            <p className="text-[14px] text-[#587078] dark:text-[#98AEB6]">
+            <p className="text-[12.5px] text-[#587078] dark:text-[#98AEB6]">
               Ketika ada nilai Sumatif Harian atau SAS di bawah {sheet.kktp}, nama murid otomatis masuk ke daftar ini.
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="sg-table-grid w-full min-w-[900px] text-[14px]">
+            <table className="sg-table-grid w-full min-w-[900px] text-[12px]">
               <thead>
                 <tr>
                   <th className="px-3.5 py-2.5 text-left">Murid &amp; Asesmen</th>
@@ -370,7 +370,7 @@ export function RemidialPanel({
                         <p className="font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
                           {target.studentName}
                         </p>
-                        <p className="text-[13px] text-[#587078] dark:text-[#98AEB6]">
+                        <p className="text-[11px] text-[#587078] dark:text-[#98AEB6]">
                           {target.columnLabel} · {target.tpLabel || 'TP'}
                         </p>
                       </td>
@@ -386,7 +386,7 @@ export function RemidialPanel({
                           onChange={(e) =>
                             setDraftField(target.key, target, { remedialScore: e.target.value })
                           }
-                          className="sg-input h-8 w-16 rounded-lg px-1.5 text-center font-mono text-[14px] font-semibold"
+                          className="sg-input h-8 w-16 rounded-lg px-1.5 text-center font-mono text-[12px] font-semibold"
                         />
                       </td>
                       <td className="px-2 py-2.5 text-center">
@@ -397,7 +397,7 @@ export function RemidialPanel({
                               strategy: e.target.value as RemedialStrategy,
                             })
                           }
-                          className="sg-input h-8 w-full rounded-lg px-2 text-[13px]"
+                          className="sg-input h-8 w-full rounded-lg px-2 text-[11.5px]"
                         >
                           <option value="best">Nilai Terbaik</option>
                           <option value="kktp">Batas KKTP ({sheet.kktp})</option>
@@ -411,7 +411,7 @@ export function RemidialPanel({
                           onChange={(e) =>
                             setDraftField(target.key, target, { scheduledDate: e.target.value })
                           }
-                          className="sg-input h-8 w-full rounded-lg px-1.5 text-[13px]"
+                          className="sg-input h-8 w-full rounded-lg px-1.5 text-[11px]"
                         />
                       </td>
                       <td className="px-2 py-2.5 text-center">
@@ -422,7 +422,7 @@ export function RemidialPanel({
                               status: e.target.value as RemedialStatus,
                             })
                           }
-                          className="sg-input h-8 w-full rounded-lg px-2 text-[13px] font-semibold"
+                          className="sg-input h-8 w-full rounded-lg px-2 text-[11.5px] font-semibold"
                         >
                           <option value="belum">Belum</option>
                           <option value="terjadwal">Terjadwal</option>
@@ -437,7 +437,7 @@ export function RemidialPanel({
                             setDraftField(target.key, target, { note: e.target.value })
                           }
                           placeholder="Contoh: Bimbingan ulang soal cerita"
-                          className="sg-input h-8 w-full rounded-lg px-2.5 text-[13px]"
+                          className="sg-input h-8 w-full rounded-lg px-2.5 text-[11.5px]"
                         />
                       </td>
                       <td className="px-3 py-2.5 text-center">
@@ -447,7 +447,7 @@ export function RemidialPanel({
                             disabled={busy}
                             onClick={() => void handleSaveAndApply(target, false)}
                             title="Simpan catatan tanpa mengubah Leger"
-                            className="sg-btn-soft inline-flex h-8 items-center gap-1 px-2.5 text-[13px] font-semibold whitespace-nowrap shrink-0 disabled:opacity-50"
+                            className="sg-btn-soft inline-flex h-8 items-center gap-1 px-2.5 text-[11px] font-semibold whitespace-nowrap shrink-0 disabled:opacity-50"
                           >
                             <Save className="h-3 w-3" strokeWidth={1.85} />
                             <span>Simpan</span>
@@ -457,7 +457,7 @@ export function RemidialPanel({
                             disabled={busy}
                             onClick={() => void handleSaveAndApply(target, true)}
                             title="Simpan dan terapkan nilai ke Daftar Nilai"
-                            className="sg-glass-teal inline-flex h-8 items-center rounded-full px-3 text-[13px] font-semibold text-white whitespace-nowrap shrink-0 disabled:opacity-50"
+                            className="sg-glass-teal inline-flex h-8 items-center rounded-full px-3 text-[11px] font-semibold text-white whitespace-nowrap shrink-0 disabled:opacity-50"
                           >
                             {saved?.status === 'tuntas' ? 'Terapkan Lagi' : 'Terapkan'}
                           </button>

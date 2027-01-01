@@ -92,7 +92,7 @@ export const NAV_GROUPS: NavGroupConfig[] = [
     items: [
       {
         id: 'dashboard',
-        label: 'Hari ini',
+        label: 'Hari Ini',
         icon: LayoutDashboard,
         roles: ['guru'],
       },
@@ -131,7 +131,7 @@ export const NAV_GROUPS: NavGroupConfig[] = [
       },
       {
         id: 'asesmen',
-        label: 'Penilaian',
+        label: 'Asesmen & Ujian',
         icon: ClipboardCheck,
         roles: ['guru'],
         moduleKey: 'akademik',
@@ -195,7 +195,7 @@ export const HEADER_SUB_MENUS: Array<{
   subTabs: HeaderSubTab[];
 }> = [
   {
-    sectionLabel: 'Beranda',
+    sectionLabel: 'Hari Ini',
     routes: ['dashboard'],
     subTabs: [],
   },
@@ -251,18 +251,17 @@ export const HEADER_SUB_MENUS: Array<{
     ],
   },
   {
-    sectionLabel: 'Penilaian',
+    sectionLabel: 'Asesmen & Ujian',
     routes: ['asesmen', 'ujian-online', 'bank-soal', 'akses-ujian'],
     subTabs: [
       { id: 'asesmen', label: 'Asesmen Kelas' },
       { id: 'ujian-online', label: 'Ujian CBT' },
       { id: 'bank-soal', label: 'Bank Soal & PDF' },
       { id: 'akses-ujian', label: 'Akses Siswa' },
-      { id: 'daftar-nilai', label: 'Nilai & Rapor →' },
     ],
   },
   {
-    sectionLabel: 'Penilaian',
+    sectionLabel: 'Nilai & Hasil',
     routes: [
       'daftar-nilai',
       'nilai-remidial',
@@ -273,7 +272,6 @@ export const HEADER_SUB_MENUS: Array<{
       'perkembangan-hasil',
     ],
     subTabs: [
-      { id: 'asesmen', label: '← Asesmen' },
       { id: 'daftar-nilai', label: 'Leger Nilai', matches: ['daftar-nilai', 'perkembangan-hasil'] },
       { id: 'nilai-remidial', label: 'Remidial' },
       { id: 'nilai-rekap-tp', label: 'Capaian TP' },
@@ -325,7 +323,7 @@ export function getHeaderContext(route: NavRoute): HeaderMenuContext {
     };
   }
   return {
-    sectionLabel: ROUTE_TITLES[route]?.title ?? 'Beranda',
+    sectionLabel: ROUTE_TITLES[route]?.title ?? 'Hari Ini',
     subTabs: [],
   };
 }

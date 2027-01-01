@@ -35,8 +35,8 @@ interface TugasGuruViewProps {
 }
 
 const INPUT_CLASS =
-  'sg-input w-full rounded-[9px] px-3 py-2 text-[15px]';
-const LABEL_CLASS = 'mb-1.5 block text-[14px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]';
+  'sg-input w-full rounded-[9px] px-3 py-2 text-[13px]';
+const LABEL_CLASS = 'mb-1.5 block text-[12px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]';
 
 const CATEGORIES: TeacherDutyCategory[] = [
   'Tugas Tambahan',
@@ -292,7 +292,7 @@ export function TugasGuruView({
               <button
                 type="button"
                 onClick={handleExportSkWord}
-                className="sg-btn-secondary inline-flex h-9 items-center gap-1.5 px-3.5 text-[14px] font-semibold"
+                className="sg-btn-secondary inline-flex h-9 items-center gap-1.5 px-3.5 text-[12.5px] font-semibold"
               >
                 <FileText className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-300" strokeWidth={1.7} />
                 Word
@@ -300,9 +300,9 @@ export function TugasGuruView({
               <button
                 type="button"
                 onClick={handleExportSkPdf}
-                className="sg-btn-secondary inline-flex h-9 items-center gap-1.5 px-3.5 text-[14px] font-semibold"
+                className="sg-btn-secondary inline-flex h-9 items-center gap-1.5 px-3.5 text-[12.5px] font-semibold"
               >
-                <Printer className="h-3.5 w-3.5 text-[#0B5E68] dark:text-[#52C6D2]" strokeWidth={1.7} />
+                <Printer className="h-3.5 w-3.5 text-[var(--acc)] dark:text-[#52C6D2]" strokeWidth={1.7} />
                 PDF
               </button>
             </>
@@ -310,7 +310,7 @@ export function TugasGuruView({
           <button
             type="button"
             onClick={openCreate}
-            className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[14px] font-semibold text-white"
+            className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[12.5px] font-semibold text-white"
           >
             <Plus className="h-4 w-4" strokeWidth={1.75} />
             Catat Tugas
@@ -320,7 +320,7 @@ export function TugasGuruView({
 
       {/* Collapsible Discrepancy Verification Card for SK */}
       {skDoc && skDoc.discrepancyNotes.length > 0 && (
-        <div className="sg-glass-colored overflow-hidden rounded-[13px] bg-indigo-500/14 text-[14px] text-indigo-900 dark:bg-indigo-400/15 dark:text-indigo-200">
+        <div className="sg-glass-colored overflow-hidden rounded-[13px] bg-indigo-500/14 text-[12.5px] text-indigo-900 dark:bg-indigo-400/15 dark:text-indigo-200">
           <button
             type="button"
             onClick={() => setShowNotes((prev) => !prev)}
@@ -338,7 +338,7 @@ export function TugasGuruView({
             )}
           </button>
           {showNotes && (
-            <ul className="ml-8 list-disc space-y-1 border-t border-white/60 px-3.5 py-2.5 pr-4 text-[14px] leading-relaxed dark:border-white/10">
+            <ul className="ml-8 list-disc space-y-1 border-t border-white/60 px-3.5 py-2.5 pr-4 text-[12px] leading-relaxed dark:border-white/10">
               {skDoc.discrepancyNotes.map((note, idx) => (
                 <li key={idx}>{note}</li>
               ))}
@@ -367,10 +367,10 @@ export function TugasGuruView({
 
       {/* SK Header Metadata */}
       {skDoc && activeTab !== 'catatan' && (
-        <div className="sg-glass-card flex flex-wrap items-center justify-between gap-2 rounded-[12px] px-4 py-3 text-[14px] text-[#2B3D4E] dark:text-[#C8DCE2]">
+        <div className="sg-glass-card flex flex-wrap items-center justify-between gap-2 rounded-[12px] px-4 py-3 text-[12px] text-[#2B3D4E] dark:text-[#C8DCE2]">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <span className="inline-flex items-center gap-1.5 font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
-              <FileText className="h-3.5 w-3.5 text-[#0B5E68] dark:text-[#25A4B2]" strokeWidth={1.65} />
+              <FileText className="h-3.5 w-3.5 text-[var(--acc)] dark:text-[var(--acc-dark)]" strokeWidth={1.65} />
               SK Induk: {skDoc.skNumber}
             </span>
             <span className="opacity-45">|</span>
@@ -378,7 +378,7 @@ export function TugasGuruView({
             <span className="opacity-45">|</span>
             <span>Ditetapkan: {formatShortDate(skDoc.dateIssued)}</span>
           </div>
-          <span className="text-[13px] text-[#587078] dark:text-[#98AEB6]">
+          <span className="text-[11.5px] text-[#587078] dark:text-[#98AEB6]">
             {skDoc.semesterLabel}
           </span>
         </div>
@@ -388,8 +388,8 @@ export function TugasGuruView({
       {skDoc && activeTab === 'lampiran1' && (
         <div className="sg-glass overflow-hidden rounded-[16px]">
           <div className="overflow-x-auto">
-            <table className="sg-table-grid w-full min-w-[780px] text-left text-[14px]">
-              <thead className="bg-white/45 text-[13px] font-semibold text-[#587078] dark:bg-white/[0.04] dark:text-[#98AEB6]">
+            <table className="sg-table-grid w-full min-w-[780px] text-left text-[12.5px]">
+              <thead className="bg-white/45 text-[11.5px] font-semibold text-[#587078] dark:bg-white/[0.04] dark:text-[#98AEB6]">
                 <tr>
                   <th className="px-4 py-3">No</th>
                   <th className="px-4 py-3">Nama Guru / NIP</th>
@@ -406,7 +406,7 @@ export function TugasGuruView({
                     <td className="px-4 py-3 tabular-nums text-[#587078] dark:text-[#98AEB6]">{i + 1}</td>
                     <td className="px-4 py-3">
                       <p className="font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">{r.name}</p>
-                      <p className="text-[13px] tabular-nums text-[#587078] dark:text-[#98AEB6]">NIP {r.nip}</p>
+                      <p className="text-[11px] tabular-nums text-[#587078] dark:text-[#98AEB6]">NIP {r.nip}</p>
                     </td>
                     <td className="px-3 py-3 text-[#2B3D4E] dark:text-[#C8DCE2]">{r.golRuang}</td>
                     <td className="px-3 py-3 tabular-nums text-[#587078] dark:text-[#98AEB6]">{r.tmt}</td>
@@ -417,7 +417,7 @@ export function TugasGuruView({
                       </span>
                     </td>
                     <td className="px-4 py-3 text-[#2B3D4E] dark:text-[#C8DCE2]">{r.additionalDuties}</td>
-                    <td className="px-4 py-3 text-right font-bold tabular-nums text-[#0B5E68] dark:text-[#52C6D2]">
+                    <td className="px-4 py-3 text-right font-bold tabular-nums text-[var(--acc)] dark:text-[#52C6D2]">
                       {r.totalJp} JP
                     </td>
                   </tr>
@@ -432,8 +432,8 @@ export function TugasGuruView({
       {skDoc && activeTab === 'lampiran2' && (
         <div className="sg-glass overflow-hidden rounded-[16px]">
           <div className="overflow-x-auto">
-            <table className="sg-table-grid w-full min-w-[620px] text-left text-[14px]">
-              <thead className="bg-white/45 text-[13px] font-semibold text-[#587078] dark:bg-white/[0.04] dark:text-[#98AEB6]">
+            <table className="sg-table-grid w-full min-w-[620px] text-left text-[12.5px]">
+              <thead className="bg-white/45 text-[11.5px] font-semibold text-[#587078] dark:bg-white/[0.04] dark:text-[#98AEB6]">
                 <tr>
                   <th className="px-4 py-3">No</th>
                   <th className="px-4 py-3">Nama Guru / NIP</th>
@@ -448,7 +448,7 @@ export function TugasGuruView({
                     <td className="px-4 py-3 tabular-nums text-[#587078] dark:text-[#98AEB6]">{i + 1}</td>
                     <td className="px-4 py-3">
                       <p className="font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">{r.name}</p>
-                      <p className="text-[13px] tabular-nums text-[#587078] dark:text-[#98AEB6]">NIP {r.nip}</p>
+                      <p className="text-[11px] tabular-nums text-[#587078] dark:text-[#98AEB6]">NIP {r.nip}</p>
                     </td>
                     <td className="px-4 py-3 text-[#2B3D4E] dark:text-[#C8DCE2]">{r.golRuang}</td>
                     <td className="px-4 py-3 text-[#2B3D4E] dark:text-[#C8DCE2]">{r.teachingRole}</td>
@@ -457,7 +457,7 @@ export function TugasGuruView({
                     </td>
                   </tr>
                 ))}
-                <tr className="bg-[#0B5E68]/14 font-bold text-[#0B5E68] backdrop-blur-sm dark:bg-[#25A4B2]/18 dark:text-[#52C6D2]">
+                <tr className="bg-[var(--acc)]/14 font-bold text-[var(--acc)] backdrop-blur-sm dark:bg-[var(--acc-dark)]/18 dark:text-[#52C6D2]">
                   <td colSpan={4} className="px-4 py-3 text-right">
                     TOTAL JUMLAH MURID ASUHAN
                   </td>
@@ -473,8 +473,8 @@ export function TugasGuruView({
       {skDoc && activeTab === 'lampiran3' && (
         <div className="sg-glass overflow-hidden rounded-[16px]">
           <div className="overflow-x-auto">
-            <table className="sg-table-grid w-full min-w-[760px] text-left text-[14px]">
-              <thead className="bg-white/45 text-[13px] font-semibold text-[#587078] dark:bg-white/[0.04] dark:text-[#98AEB6]">
+            <table className="sg-table-grid w-full min-w-[760px] text-left text-[12.5px]">
+              <thead className="bg-white/45 text-[11.5px] font-semibold text-[#587078] dark:bg-white/[0.04] dark:text-[#98AEB6]">
                 <tr>
                   <th className="px-4 py-3">No</th>
                   <th className="px-4 py-3">Nama Guru / NIP</th>
@@ -490,12 +490,12 @@ export function TugasGuruView({
                     <td className="px-4 py-3 tabular-nums text-[#587078] dark:text-[#98AEB6]">{i + 1}</td>
                     <td className="px-4 py-3">
                       <p className="font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">{r.name}</p>
-                      <p className="text-[13px] tabular-nums text-[#587078] dark:text-[#98AEB6]">NIP {r.nip}</p>
+                      <p className="text-[11px] tabular-nums text-[#587078] dark:text-[#98AEB6]">NIP {r.nip}</p>
                     </td>
                     <td className="px-4 py-3 font-medium text-[#1B2B31] dark:text-[#EAF2F4]">{r.roleInActivity}</td>
                     <td className="px-4 py-3 text-[#2B3D4E] dark:text-[#C8DCE2]">{r.coachName}</td>
                     <td className="px-4 py-3 text-[#587078] dark:text-[#98AEB6]">{r.scheduleTime}</td>
-                    <td className="px-4 py-3 font-medium text-[#0B5E68] dark:text-[#52C6D2]">{r.gradeRange}</td>
+                    <td className="px-4 py-3 font-medium text-[var(--acc)] dark:text-[#52C6D2]">{r.gradeRange}</td>
                   </tr>
                 ))}
               </tbody>
@@ -508,8 +508,8 @@ export function TugasGuruView({
       {skDoc && activeTab === 'lampiran4' && (
         <div className="sg-glass overflow-hidden rounded-[16px]">
           <div className="overflow-x-auto">
-            <table className="sg-table-grid w-full min-w-[680px] text-left text-[14px]">
-              <thead className="bg-white/45 text-[13px] font-semibold text-[#587078] dark:bg-white/[0.04] dark:text-[#98AEB6]">
+            <table className="sg-table-grid w-full min-w-[680px] text-left text-[12.5px]">
+              <thead className="bg-white/45 text-[11.5px] font-semibold text-[#587078] dark:bg-white/[0.04] dark:text-[#98AEB6]">
                 <tr>
                   <th className="px-4 py-3">No</th>
                   <th className="px-4 py-3">Nama Guru & Tendik</th>
@@ -524,7 +524,7 @@ export function TugasGuruView({
                     <td className="px-4 py-3 tabular-nums text-[#587078] dark:text-[#98AEB6]">{i + 1}</td>
                     <td className="px-4 py-3">
                       <p className="font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">{r.name}</p>
-                      <p className="text-[13px] tabular-nums text-[#587078] dark:text-[#98AEB6]">NIP {r.nip}</p>
+                      <p className="text-[11px] tabular-nums text-[#587078] dark:text-[#98AEB6]">NIP {r.nip}</p>
                     </td>
                     <td className="px-4 py-3 text-[#2B3D4E] dark:text-[#C8DCE2]">{r.golRuang}</td>
                     <td className="px-4 py-3 text-[#2B3D4E] dark:text-[#C8DCE2]">{r.position}</td>
@@ -541,8 +541,8 @@ export function TugasGuruView({
       {skDoc && activeTab === 'lampiran5' && (
         <div className="sg-glass overflow-hidden rounded-[16px]">
           <div className="overflow-x-auto">
-            <table className="sg-table-grid w-full min-w-[460px] text-left text-[14px]">
-              <thead className="bg-white/45 text-[13px] font-semibold text-[#587078] dark:bg-white/[0.04] dark:text-[#98AEB6]">
+            <table className="sg-table-grid w-full min-w-[460px] text-left text-[12.5px]">
+              <thead className="bg-white/45 text-[11.5px] font-semibold text-[#587078] dark:bg-white/[0.04] dark:text-[#98AEB6]">
                 <tr>
                   <th className="px-4 py-3">No</th>
                   <th className="px-4 py-3">Nama Pembimbing</th>
@@ -576,14 +576,14 @@ export function TugasGuruView({
           />
 
           {filtered.length === 0 ? (
-            <div className="sg-glass overflow-hidden rounded-[16px] px-5 py-12 text-center text-[15px] text-[#587078] dark:text-[#98AEB6]">
+            <div className="sg-glass overflow-hidden rounded-[16px] px-5 py-12 text-center text-[13px] text-[#587078] dark:text-[#98AEB6]">
               Belum ada catatan tugas atau kegiatan pada kategori ini.
             </div>
           ) : (
             <div className="sg-glass overflow-hidden rounded-[16px]">
               <div className="overflow-x-auto">
-                <table className="sg-table-grid w-full min-w-[780px] text-left text-[14px]">
-                  <thead className="bg-white/45 text-[13px] font-semibold text-[#587078] dark:bg-white/[0.04] dark:text-[#98AEB6]">
+                <table className="sg-table-grid w-full min-w-[780px] text-left text-[12.5px]">
+                  <thead className="bg-white/45 text-[11.5px] font-semibold text-[#587078] dark:bg-white/[0.04] dark:text-[#98AEB6]">
                     <tr>
                       <th className="px-4 py-3">Tanggal</th>
                       <th className="px-4 py-3">Tugas / Kegiatan</th>
@@ -599,20 +599,20 @@ export function TugasGuruView({
                         <td className="px-4 py-3 whitespace-nowrap tabular-nums text-[#587078] dark:text-[#98AEB6]">
                           <p>{formatShortDate(d.date)}</p>
                           {d.dueDate && (
-                            <p className="mt-0.5 text-[13px]">Tenggat {formatShortDate(d.dueDate)}</p>
+                            <p className="mt-0.5 text-[11px]">Tenggat {formatShortDate(d.dueDate)}</p>
                           )}
                         </td>
                         <td className="px-4 py-3">
                           <p className="font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">{d.title}</p>
                           {d.documentationNote && (
-                            <p className="mt-1 text-[14px] leading-relaxed text-[#587078] dark:text-[#98AEB6]">
+                            <p className="mt-1 text-[12px] leading-relaxed text-[#587078] dark:text-[#98AEB6]">
                               {d.documentationNote}
                             </p>
                           )}
                         </td>
                         <td className="px-4 py-3 whitespace-nowrap">
                           <p className="font-medium text-emerald-800 dark:text-emerald-300">{d.category}</p>
-                          <p className="mt-0.5 text-[13px] text-[#587078] dark:text-[#98AEB6]">
+                          <p className="mt-0.5 text-[11px] text-[#587078] dark:text-[#98AEB6]">
                             {d.isAssignedBySchool ? 'Penugasan Resmi' : 'Sukarela / Pengembangan'}
                           </p>
                         </td>
@@ -621,11 +621,11 @@ export function TugasGuruView({
                         </td>
                         <td className="px-4 py-3 whitespace-nowrap">
                           <span
-                            className={`inline-flex items-center rounded-[6px] border px-2 py-0.5 text-[13px] font-semibold ${
+                            className={`inline-flex items-center rounded-[6px] border px-2 py-0.5 text-[11.5px] font-semibold ${
                               d.status === 'Selesai'
                                 ? 'border-emerald-200/80 bg-emerald-50 text-emerald-700 dark:border-emerald-400/20 dark:bg-emerald-500/15 dark:text-emerald-300'
                                 : d.status === 'Berjalan'
-                                  ? 'border-cyan-200/80 bg-cyan-50 text-[#0B5E68] dark:border-[#25A4B2]/25 dark:bg-[#25A4B2]/16 dark:text-[#7CE0EA]'
+                                  ? 'border-cyan-200/80 bg-cyan-50 text-[#0B5E68] dark:border-[var(--acc-dark)]/25 dark:bg-[var(--acc-dark)]/16 dark:text-[#7CE0EA]'
                                   : 'border-slate-200/80 bg-slate-50 text-[#587078] dark:border-white/10 dark:bg-white/[0.06] dark:text-[#98AEB6]'
                             }`}
                           >
@@ -638,7 +638,7 @@ export function TugasGuruView({
                               type="button"
                               onClick={() => handleExportDuty(d)}
                               aria-label="Ekspor"
-                              className="flex h-8 w-8 items-center justify-center rounded-full text-[#587078] transition-all hover:bg-white/85 hover:text-[#0B5E68] dark:text-[#98AEB6] dark:hover:bg-white/10 dark:hover:text-[#67D4DF]"
+                              className="flex h-8 w-8 items-center justify-center rounded-full text-[#587078] transition-all hover:bg-white/85 hover:text-[var(--acc)] dark:text-[#98AEB6] dark:hover:bg-white/10 dark:hover:text-[var(--acc-ink-dark)]"
                             >
                               <Download className="h-3.5 w-3.5" strokeWidth={1.65} />
                             </button>
@@ -646,7 +646,7 @@ export function TugasGuruView({
                               type="button"
                               onClick={() => openEdit(d)}
                               aria-label="Edit"
-                              className="flex h-8 w-8 items-center justify-center rounded-full text-[#587078] transition-all hover:bg-white/85 hover:text-[#0B5E68] dark:text-[#98AEB6] dark:hover:bg-white/10 dark:hover:text-[#67D4DF]"
+                              className="flex h-8 w-8 items-center justify-center rounded-full text-[#587078] transition-all hover:bg-white/85 hover:text-[var(--acc)] dark:text-[#98AEB6] dark:hover:bg-white/10 dark:hover:text-[var(--acc-ink-dark)]"
                             >
                               <Pencil className="h-3.5 w-3.5" strokeWidth={1.65} />
                             </button>
@@ -688,7 +688,7 @@ export function TugasGuruView({
                 type="button"
                 onClick={() => setFormOpen(false)}
                 aria-label="Tutup modal"
-                className="flex h-8 w-8 items-center justify-center rounded-full text-[#587078] transition-all hover:bg-white/80 hover:text-[#0B5E68] dark:text-[#98AEB6] dark:hover:bg-white/10 dark:hover:text-[#67D4DF]"
+                className="flex h-8 w-8 items-center justify-center rounded-full text-[#587078] transition-all hover:bg-white/80 hover:text-[var(--acc)] dark:text-[#98AEB6] dark:hover:bg-white/10 dark:hover:text-[var(--acc-ink-dark)]"
               >
                 <X className="h-4 w-4" strokeWidth={1.65} />
               </button>
@@ -770,12 +770,12 @@ export function TugasGuruView({
                   className={INPUT_CLASS}
                 />
               </div>
-              <label className="flex items-center gap-2 text-[14px] text-[#2B3D4E] dark:text-[#C8DCE2]">
+              <label className="flex items-center gap-2 text-[12px] text-[#2B3D4E] dark:text-[#C8DCE2]">
                 <input
                   type="checkbox"
                   checked={fAssigned}
                   onChange={(e) => setFAssigned(e.target.checked)}
-                  className="h-4 w-4 accent-[#0B5E68] dark:accent-[#25A4B2]"
+                  className="h-4 w-4 accent-[var(--acc)] dark:accent-[var(--acc-dark)]"
                 />
                 Merupakan penugasan resmi sekolah (bukan otomatis berlaku bagi semua guru)
               </label>
@@ -784,13 +784,13 @@ export function TugasGuruView({
               <button
                 type="button"
                 onClick={() => setFormOpen(false)}
-                className="sg-btn-secondary h-9 px-4 text-[14px] font-semibold"
+                className="sg-btn-secondary h-9 px-4 text-[12.5px] font-semibold"
               >
                 Batal
               </button>
               <button
                 type="submit"
-                className="sg-glass-teal h-9 rounded-full px-4.5 text-[14px] font-semibold text-white"
+                className="sg-glass-teal h-9 rounded-full px-4.5 text-[12.5px] font-semibold text-white"
               >
                 Simpan
               </button>

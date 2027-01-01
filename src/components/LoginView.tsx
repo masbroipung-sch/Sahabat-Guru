@@ -168,8 +168,8 @@ export function LoginView() {
             autoComplete="email"
             className={
               isWide && isShort
-                ? 'h-8 w-full rounded-full border border-[#D9E2DC] bg-white px-3.5 text-[14px] text-[#17241D] placeholder:text-[#7B8D82] outline-none transition-colors focus:border-[#5BB934] focus:ring-2 focus:ring-[#8CD949]/25'
-                : 'h-10 w-full rounded-full border border-[#D9E2DC] bg-white px-4 text-[15px] text-[#17241D] placeholder:text-[#7B8D82] outline-none transition-colors focus:border-[#5BB934] focus:ring-4 focus:ring-[#8CD949]/25 xl:h-12 xl:px-5 xl:text-[14px]'
+                ? 'h-8 w-full rounded-full border border-[#D9E2DC] bg-white px-3.5 text-[12px] text-[#17241D] placeholder:text-[#7B8D82] outline-none transition-colors focus:border-[#5BB934] focus:ring-2 focus:ring-[#8CD949]/25'
+                : 'h-10 w-full rounded-full border border-[#D9E2DC] bg-white px-4 text-[13.5px] text-[#17241D] placeholder:text-[#7B8D82] outline-none transition-colors focus:border-[#5BB934] focus:ring-4 focus:ring-[#8CD949]/25 xl:h-12 xl:px-5 xl:text-[14px]'
             }
           />
 
@@ -185,8 +185,8 @@ export function LoginView() {
               autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
               className={
                 isWide && isShort
-                  ? 'h-8 w-full rounded-full border border-[#D9E2DC] bg-white pl-3.5 pr-9 text-[14px] text-[#17241D] placeholder:text-[#7B8D82] outline-none transition-colors focus:border-[#5BB934] focus:ring-2 focus:ring-[#8CD949]/25'
-                  : 'h-10 w-full rounded-full border border-[#D9E2DC] bg-white pl-4 pr-11 text-[15px] text-[#17241D] placeholder:text-[#7B8D82] outline-none transition-colors focus:border-[#5BB934] focus:ring-4 focus:ring-[#8CD949]/25 xl:h-12 xl:pl-5 xl:pr-12 xl:text-[14px]'
+                  ? 'h-8 w-full rounded-full border border-[#D9E2DC] bg-white pl-3.5 pr-9 text-[12px] text-[#17241D] placeholder:text-[#7B8D82] outline-none transition-colors focus:border-[#5BB934] focus:ring-2 focus:ring-[#8CD949]/25'
+                  : 'h-10 w-full rounded-full border border-[#D9E2DC] bg-white pl-4 pr-11 text-[13.5px] text-[#17241D] placeholder:text-[#7B8D82] outline-none transition-colors focus:border-[#5BB934] focus:ring-4 focus:ring-[#8CD949]/25 xl:h-12 xl:pl-5 xl:pr-12 xl:text-[14px]'
               }
             />
             <button
@@ -204,7 +204,7 @@ export function LoginView() {
           </div>
 
           {notice && (
-            <div className="flex items-start gap-2 rounded-[10px] border border-emerald-700/15 bg-[#EFFAE4] px-2.5 py-1.5 text-[13px] leading-snug text-[#1F4A2B]">
+            <div className="flex items-start gap-2 rounded-[10px] border border-emerald-700/15 bg-[#EFFAE4] px-2.5 py-1.5 text-[11px] leading-snug text-[#1F4A2B]">
               <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#489A22]" strokeWidth={1.9} />
               <span>{notice}</span>
             </div>
@@ -214,7 +214,7 @@ export function LoginView() {
             type="submit"
             className={
               isWide && isShort
-                ? 'h-8 w-full rounded-full bg-[#8CD949] text-[14px] font-bold text-[#142618] transition-all hover:bg-[#7ECD3B] active:scale-[0.99]'
+                ? 'h-8 w-full rounded-full bg-[#8CD949] text-[12.5px] font-bold text-[#142618] transition-all hover:bg-[#7ECD3B] active:scale-[0.99]'
                 : 'h-10 w-full rounded-full bg-[#8CD949] text-[14px] font-bold text-[#142618] shadow-[0_10px_22px_-12px_rgba(74,158,34,0.75)] transition-all hover:bg-[#7ECD3B] active:scale-[0.99] xl:h-12 xl:text-[14.5px]'
             }
           >
@@ -225,7 +225,7 @@ export function LoginView() {
         {/* Google Sign-In */}
         <div className={isWide && isShort ? 'mt-2 text-center' : 'mt-3.5 text-center xl:mt-5'}>
           {!(isWide && isShort) && (
-            <p className="text-[13px] font-semibold text-[#5A6E63]">
+            <p className="text-[11.5px] font-semibold text-[#5A6E63]">
               atau {mode === 'login' ? 'masuk' : 'daftar'} dengan
             </p>
           )}
@@ -237,8 +237,8 @@ export function LoginView() {
               onClick={() => void handleGoogleLogin()}
               className={
                 isWide && isShort
-                  ? 'flex h-8 w-full items-center justify-center gap-2 rounded-full border border-[#D4E6C4] bg-[#F2FBE9] px-3 text-[14px] font-bold text-[#1A3320] transition-colors hover:bg-[#E5F6D5] disabled:opacity-60'
-                  : 'flex h-10 w-full items-center justify-center gap-2.5 rounded-full border border-[#D4E6C4] bg-[#F2FBE9] px-4 text-[15px] font-bold text-[#1A3320] transition-colors hover:bg-[#E5F6D5] disabled:opacity-60 xl:h-11 xl:text-[15px]'
+                  ? 'flex h-8 w-full items-center justify-center gap-2 rounded-full border border-[#D4E6C4] bg-[#F2FBE9] px-3 text-[12px] font-bold text-[#1A3320] transition-colors hover:bg-[#E5F6D5] disabled:opacity-60'
+                  : 'flex h-10 w-full items-center justify-center gap-2.5 rounded-full border border-[#D4E6C4] bg-[#F2FBE9] px-4 text-[13px] font-bold text-[#1A3320] transition-colors hover:bg-[#E5F6D5] disabled:opacity-60 xl:h-11 xl:text-[13.5px]'
               }
             >
               <GoogleMark />
@@ -252,8 +252,8 @@ export function LoginView() {
       <div
         className={
           isWide && isShort
-            ? 'shrink-0 flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 border-t border-slate-100 pt-1.5 text-center text-[12px] text-[#5A6E63]'
-            : 'shrink-0 space-y-1 border-t border-slate-100 pt-3 text-center text-[13px] text-[#5A6E63] xl:space-y-1.5 xl:pt-4 xl:text-[14px]'
+            ? 'shrink-0 flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 border-t border-slate-100 pt-1.5 text-center text-[10.5px] text-[#5A6E63]'
+            : 'shrink-0 space-y-1 border-t border-slate-100 pt-3 text-center text-[11.5px] text-[#5A6E63] xl:space-y-1.5 xl:pt-4 xl:text-[12px]'
         }
       >
         <p>

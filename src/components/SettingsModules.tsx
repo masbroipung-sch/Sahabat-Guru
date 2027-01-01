@@ -31,7 +31,7 @@ import {
 import { Avatar } from './Avatar';
 import { FontScale } from './TopBar';
 
-const BRAND_COLORS = ['#0B5E68', '#25A4B2', '#4F46E5', '#059669', '#1B2B31'];
+const BRAND_COLORS = ['#0F7682', '#25A4B2', '#4F46E5', '#059669', '#1B2B31'];
 
 const DEFAULT_YEAR_OPTIONS = ['2024/2025', '2025/2026', '2026/2027', '2027/2028'];
 
@@ -44,9 +44,9 @@ const FONT_SCALE_OPTIONS: Array<{ value: FontScale; label: string; sample: strin
 ];
 
 const STUDIO_INPUT =
-  'h-10 w-full rounded-[10px] border-0 bg-[#F4F6F9] px-3.5 text-[15px] text-[#1B2B31] placeholder:text-[#94A3B8] transition-all hover:bg-[#EEF2F6] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0B5E68]/25 disabled:opacity-60 dark:bg-white/[0.06] dark:text-[#EAF2F4] dark:placeholder:text-[#64748B] dark:hover:bg-white/[0.09] dark:focus:bg-[#162228]';
+  'h-10 w-full rounded-[10px] border-0 bg-[#F4F6F9] px-3.5 text-[13px] text-[#1B2B31] placeholder:text-[#94A3B8] transition-all hover:bg-[#EEF2F6] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--acc)]/25 disabled:opacity-60 dark:bg-white/[0.06] dark:text-[#EAF2F4] dark:placeholder:text-[#64748B] dark:hover:bg-white/[0.09] dark:focus:bg-[#162228]';
 
-const STUDIO_LABEL = 'mb-1.5 block text-[14px] font-semibold text-[#1B2B31] dark:text-[#D9E7EC]';
+const STUDIO_LABEL = 'mb-1.5 block text-[12px] font-semibold text-[#1B2B31] dark:text-[#D9E7EC]';
 
 function LogoUploadDropzone({
   label,
@@ -92,15 +92,15 @@ function LogoUploadDropzone({
     <div className="space-y-2">
       <div className="flex items-center justify-between gap-2">
         <div>
-          <p className="text-[14px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">{label}</p>
-          <p className="text-[13px] text-[#8B98A5] dark:text-[#7E959E]">{hint}</p>
+          <p className="text-[12px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">{label}</p>
+          <p className="text-[11px] text-[#8B98A5] dark:text-[#7E959E]">{hint}</p>
         </div>
         {value && !disabled && (
           <button
             type="button"
             onClick={() => onChange(undefined)}
             aria-label={`Hapus ${label}`}
-            className="inline-flex h-7 items-center gap-1 rounded-[8px] px-2 text-[13px] font-semibold text-rose-600 transition-colors hover:bg-rose-500/10 dark:text-rose-300"
+            className="inline-flex h-7 items-center gap-1 rounded-[8px] px-2 text-[11px] font-semibold text-rose-600 transition-colors hover:bg-rose-500/10 dark:text-rose-300"
           >
             <Trash2 className="h-3.5 w-3.5" strokeWidth={1.75} />
             <span>Hapus</span>
@@ -136,8 +136,8 @@ function LogoUploadDropzone({
         }}
         className={`flex w-full items-center gap-3.5 rounded-[14px] border border-dashed px-4 py-3.5 text-left transition-colors disabled:opacity-60 ${
           dragging
-            ? 'border-[#0B5E68] bg-[#0B5E68]/[0.06]'
-            : 'border-slate-300 bg-[#FAFBFC] hover:border-[#0B5E68]/50 hover:bg-[#F4F6F9] dark:border-white/15 dark:bg-white/[0.02] dark:hover:border-[#67D4DF]/45'
+            ? 'border-[var(--acc)] bg-[var(--acc)]/[0.06]'
+            : 'border-slate-300 bg-[#FAFBFC] hover:border-[var(--acc)]/50 hover:bg-[#F4F6F9] dark:border-white/15 dark:bg-white/[0.02] dark:hover:border-[var(--acc-ink-dark)]/45'
         }`}
       >
         <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-white shadow-xs dark:bg-[#162126]">
@@ -148,10 +148,10 @@ function LogoUploadDropzone({
           )}
         </div>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[14px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
+          <p className="truncate text-[12.5px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
             {value ? 'Ganti gambar atau seret ke sini' : 'Pilih gambar atau seret & lepas di sini'}
           </p>
-          <p className="mt-0.5 text-[13px] text-[#8B98A5] dark:text-[#7E959E]">
+          <p className="mt-0.5 text-[11px] text-[#8B98A5] dark:text-[#7E959E]">
             PNG, JPG, WEBP, atau SVG, maks. 2 MB
           </p>
         </div>
@@ -421,7 +421,7 @@ export function ProfilSekolahView({
       {/* Minimal Top Step Navigation Bar (Reference Layout) */}
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 px-5 py-3.5 dark:border-white/[0.07] sm:px-7">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0B5E68] text-white dark:bg-[#25A4B2]">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--acc)] text-white dark:bg-[var(--acc-dark)]">
             {tab === 'akun' ? (
               <UserRound className="h-4 w-4" strokeWidth={1.85} />
             ) : tab === 'tampilan' ? (
@@ -432,7 +432,7 @@ export function ProfilSekolahView({
               <FileImage className="h-4 w-4" strokeWidth={1.85} />
             )}
           </span>
-          <span className="hidden text-[15px] font-bold tracking-[-0.01em] text-[#1B2B31] dark:text-[#EAF2F4] md:inline whitespace-nowrap">
+          <span className="hidden text-[13px] font-bold tracking-[-0.01em] text-[#1B2B31] dark:text-[#EAF2F4] md:inline whitespace-nowrap">
             Pengaturan
           </span>
         </div>
@@ -441,7 +441,7 @@ export function ProfilSekolahView({
         <nav
           role="tablist"
           aria-label="Langkah pengaturan"
-          className="sg-no-scrollbar flex items-center gap-2 overflow-x-auto text-[14px] sm:gap-3"
+          className="sg-no-scrollbar flex items-center gap-2 overflow-x-auto text-[12.5px] sm:gap-3"
         >
           {steps.map((step, idx) => {
             const active = tab === step.id;
@@ -463,9 +463,9 @@ export function ProfilSekolahView({
                   }`}
                 >
                   <span
-                    className={`flex h-5 w-5 items-center justify-center rounded-full text-[13px] font-bold ${
+                    className={`flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold ${
                       active
-                        ? 'bg-[#0B5E68] text-white dark:bg-[#25A4B2]'
+                        ? 'bg-[var(--acc)] text-white dark:bg-[var(--acc-dark)]'
                         : 'bg-[#EEF2F6] text-[#64748B] dark:bg-white/10 dark:text-[#98AEB6]'
                     }`}
                   >
@@ -483,7 +483,7 @@ export function ProfilSekolahView({
 
         <div className="flex shrink-0 items-center gap-2.5">
           {savedNotice && (
-            <span className="inline-flex items-center gap-1 text-[14px] font-semibold text-emerald-700 dark:text-emerald-300">
+            <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-emerald-700 dark:text-emerald-300">
               <Check className="h-3.5 w-3.5" strokeWidth={2.2} />
               Tersimpan
             </span>
@@ -491,7 +491,7 @@ export function ProfilSekolahView({
           <button
             type="button"
             onClick={() => handleSaveActiveTab()}
-            className="sg-glass-teal inline-flex h-9 shrink-0 items-center justify-center rounded-[10px] px-4 text-[14px] font-semibold text-white transition-all hover:brightness-105 whitespace-nowrap"
+            className="sg-glass-teal inline-flex h-9 shrink-0 items-center justify-center rounded-[10px] px-4 text-[12.5px] font-semibold text-white transition-all hover:brightness-105 whitespace-nowrap"
           >
             Simpan
           </button>
@@ -509,7 +509,7 @@ export function ProfilSekolahView({
               <h1 className="text-[21px] font-bold leading-snug tracking-[-0.025em] text-[#1B2B31] dark:text-[#EAF2F4]">
                 {activeStep.heading}
               </h1>
-              <p className="mt-1 text-[15px] leading-relaxed text-[#64748B] dark:text-[#90A6AF]">
+              <p className="mt-1 text-[13px] leading-relaxed text-[#64748B] dark:text-[#90A6AF]">
                 {activeStep.desc}
               </p>
             </div>
@@ -527,17 +527,17 @@ export function ProfilSekolahView({
                     className="hidden"
                   />
                   <div className="min-w-0 flex-1 space-y-1">
-                    <p className="truncate text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+                    <p className="truncate text-[13.5px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                       {previewDisplayName || 'Guru'}
                     </p>
-                    <p className="truncate text-[14px] text-[#64748B] dark:text-[#90A6AF]">
+                    <p className="truncate text-[12px] text-[#64748B] dark:text-[#90A6AF]">
                       {identity.accountEmail}
                     </p>
-                    <div className="flex flex-wrap items-center gap-3 pt-0.5 text-[14px] font-semibold">
+                    <div className="flex flex-wrap items-center gap-3 pt-0.5 text-[12px] font-semibold">
                       <button
                         type="button"
                         onClick={() => avatarInputRef.current?.click()}
-                        className="text-[#0B5E68] hover:underline dark:text-[#67D4DF]"
+                        className="text-[var(--acc)] hover:underline dark:text-[var(--acc-ink-dark)]"
                       >
                         Perbarui Foto
                       </button>
@@ -570,7 +570,7 @@ export function ProfilSekolahView({
                     </div>
                   </div>
                   {avatarError && (
-                    <p className="w-full text-[14px] font-medium text-rose-600 dark:text-rose-300">
+                    <p className="w-full text-[12px] font-medium text-rose-600 dark:text-rose-300">
                       {avatarError}
                     </p>
                   )}
@@ -594,12 +594,12 @@ export function ProfilSekolahView({
                           }}
                           className={`rounded-[9px] px-2 py-2 text-center transition-all ${
                             active
-                              ? 'bg-white text-[#0B5E68] shadow-xs dark:bg-[#1E2E35] dark:text-[#67D4DF]'
+                              ? 'bg-white text-[var(--acc)] shadow-xs dark:bg-[#1E2E35] dark:text-[var(--acc-ink-dark)]'
                               : 'text-[#64748B] hover:text-[#1B2B31] dark:text-[#90A6AF]'
                           }`}
                         >
-                          <span className="block text-[14px] font-semibold">{opt.title}</span>
-                          <span className="block text-[12px] opacity-80">{opt.desc}</span>
+                          <span className="block text-[12px] font-semibold">{opt.title}</span>
+                          <span className="block text-[10.5px] opacity-80">{opt.desc}</span>
                         </button>
                       );
                     })}
@@ -718,13 +718,13 @@ export function ProfilSekolahView({
 
                 {identityPrefs && onResetIdentityPrefs && (
                   <div className="flex items-center justify-between border-t border-slate-100 pt-4 dark:border-white/[0.07]">
-                    <span className="text-[14px] text-[#64748B] dark:text-[#90A6AF]">
+                    <span className="text-[12px] text-[#64748B] dark:text-[#90A6AF]">
                       Sumber aktif: <strong className="text-[#1B2B31] dark:text-[#EAF2F4]">{identity.activeSourceLabel}</strong>
                     </span>
                     <button
                       type="button"
                       onClick={onResetIdentityPrefs}
-                      className="inline-flex h-8 items-center gap-1.5 rounded-[8px] bg-[#F4F6F9] px-3 text-[14px] font-semibold text-[#587078] hover:bg-[#E7ECF2] hover:text-[#1B2B31] dark:bg-white/[0.07] dark:text-[#98AEB6]"
+                      className="inline-flex h-8 items-center gap-1.5 rounded-[8px] bg-[#F4F6F9] px-3 text-[12px] font-semibold text-[#587078] hover:bg-[#E7ECF2] hover:text-[#1B2B31] dark:bg-white/[0.07] dark:text-[#98AEB6]"
                     >
                       <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} />
                       <span>Reset Bawaan</span>
@@ -740,10 +740,10 @@ export function ProfilSekolahView({
                 {onToggleTheme && (
                   <div className="flex items-center justify-between rounded-[14px] bg-[#F4F6F9] px-4 py-3.5 dark:bg-white/[0.05]">
                     <div>
-                      <p className="text-[15px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
+                      <p className="text-[13px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
                         Mode Gelap
                       </p>
-                      <p className="text-[14px] text-[#64748B] dark:text-[#90A6AF]">
+                      <p className="text-[12px] text-[#64748B] dark:text-[#90A6AF]">
                         Lebih nyaman saat digunakan di ruangan redup.
                       </p>
                     </div>
@@ -753,7 +753,7 @@ export function ProfilSekolahView({
                       aria-checked={theme === 'dark'}
                       onClick={onToggleTheme}
                       className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
-                        theme === 'dark' ? 'bg-[#0B5E68] dark:bg-[#25A4B2]' : 'bg-slate-300'
+                        theme === 'dark' ? 'bg-[var(--acc)] dark:bg-[var(--acc-dark)]' : 'bg-slate-300'
                       }`}
                     >
                       <span
@@ -781,9 +781,9 @@ export function ProfilSekolahView({
                             type="button"
                             aria-pressed={active}
                             onClick={() => onChangeFontScale(opt.value)}
-                            className={`flex h-10 items-center justify-center gap-1.5 rounded-[9px] text-[14px] transition-all ${
+                            className={`flex h-10 items-center justify-center gap-1.5 rounded-[9px] text-[12.5px] transition-all ${
                               active
-                                ? 'bg-white font-semibold text-[#0B5E68] shadow-xs dark:bg-[#1E2E35] dark:text-[#67D4DF]'
+                                ? 'bg-white font-semibold text-[var(--acc)] shadow-xs dark:bg-[#1E2E35] dark:text-[var(--acc-ink-dark)]'
                                 : 'font-medium text-[#64748B] hover:text-[#1B2B31] dark:text-[#90A6AF]'
                             }`}
                           >
@@ -810,7 +810,7 @@ export function ProfilSekolahView({
                           aria-label={`Pilih warna aksen ${color}`}
                           className={`flex h-9 w-9 items-center justify-center rounded-full transition-transform hover:scale-105 ${
                             active
-                              ? 'ring-2 ring-[#0B5E68] ring-offset-2 dark:ring-[#67D4DF] dark:ring-offset-[#162126]'
+                              ? 'ring-2 ring-[var(--acc)] ring-offset-2 dark:ring-[var(--acc-ink-dark)] dark:ring-offset-[#162126]'
                               : ''
                           }`}
                           style={{ backgroundColor: color }}
@@ -894,7 +894,7 @@ export function ProfilSekolahView({
                     <button
                       type="button"
                       onClick={handleAddYearOption}
-                      className="sg-glass-teal h-10 shrink-0 rounded-[10px] px-4 text-[14px] font-semibold text-white"
+                      className="sg-glass-teal h-10 shrink-0 rounded-[10px] px-4 text-[12px] font-semibold text-white"
                     >
                       Pakai
                     </button>
@@ -1084,7 +1084,7 @@ export function ProfilSekolahView({
             {tab === 'kop' && (
               <form onSubmit={handleSaveActiveTab} className="space-y-5">
                 {uploadError && (
-                  <p className="rounded-[10px] bg-rose-50 px-3.5 py-2 text-[14px] font-medium text-rose-700 dark:bg-rose-500/15 dark:text-rose-200">
+                  <p className="rounded-[10px] bg-rose-50 px-3.5 py-2 text-[12.5px] font-medium text-rose-700 dark:bg-rose-500/15 dark:text-rose-200">
                     {uploadError}
                   </p>
                 )}
@@ -1210,7 +1210,7 @@ export function ProfilSekolahView({
                         value={form.otherLogoLabel || ''}
                         onChange={(e) => setForm({ ...form, otherLogoLabel: e.target.value })}
                         placeholder="Nama logo tambahan (opsional)"
-                        className="h-9 w-full rounded-[9px] border-0 bg-[#F4F6F9] px-3 text-[14px] text-[#1B2B31] dark:bg-white/[0.06] dark:text-[#EAF2F4]"
+                        className="h-9 w-full rounded-[9px] border-0 bg-[#F4F6F9] px-3 text-[12px] text-[#1B2B31] dark:bg-white/[0.06] dark:text-[#EAF2F4]"
                       />
                     }
                   />
@@ -1223,10 +1223,10 @@ export function ProfilSekolahView({
         {/* Right Sticky Soft-Gray PREVIEW Canvas (Matching Reference) */}
         <aside className="bg-[#F5F7FA] p-5 dark:bg-[#0B1215] sm:p-7 lg:sticky lg:top-0 lg:min-h-[620px]">
           <div className="mb-5">
-            <p className="text-[13px] font-bold tracking-[0.08em] text-[#1B2B31] dark:text-[#EAF2F4]">
+            <p className="text-[11px] font-bold tracking-[0.08em] text-[#1B2B31] dark:text-[#EAF2F4]">
               PREVIEW
             </p>
-            <p className="mt-0.5 text-[14px] text-[#64748B] dark:text-[#8CA3AC]">
+            <p className="mt-0.5 text-[12px] text-[#64748B] dark:text-[#8CA3AC]">
               {activeStep.previewHint}
             </p>
           </div>
@@ -1235,7 +1235,7 @@ export function ProfilSekolahView({
           {tab === 'akun' && identity && (
             <div className="rounded-[18px] bg-white p-6 shadow-[0_14px_38px_-18px_rgba(15,23,42,0.14)] dark:bg-[#141F24] space-y-5">
               <div className="space-y-1">
-                <p className="text-[13px] font-semibold uppercase tracking-[0.06em] text-[#0B5E68] dark:text-[#67D4DF]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--acc)] dark:text-[var(--acc-ink-dark)]">
                   Sapaan Beranda
                 </p>
                 <p className="text-[20px] font-bold tracking-[-0.02em] text-[#1B2B31] dark:text-[#EAF2F4]">
@@ -1249,20 +1249,20 @@ export function ProfilSekolahView({
                   <p className="truncate text-[14.5px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                     {previewDisplayName || 'Guru'}
                   </p>
-                  <p className="truncate text-[14px] text-[#64748B] dark:text-[#90A6AF]">
+                  <p className="truncate text-[12px] text-[#64748B] dark:text-[#90A6AF]">
                     {prefsDraft.assignedClass || 'Belum pilih kelas'}
                   </p>
                   {prefsDraft.customNip && (
-                    <p className="mt-0.5 font-mono text-[13px] tabular-nums text-[#8B98A5] dark:text-[#7E959E]">
+                    <p className="mt-0.5 font-mono text-[11px] tabular-nums text-[#8B98A5] dark:text-[#7E959E]">
                       NIP {prefsDraft.customNip}
                     </p>
                   )}
                 </div>
               </div>
 
-              <div className="flex items-center justify-between border-t border-slate-100 pt-3.5 text-[14px] text-[#64748B] dark:border-white/[0.07] dark:text-[#90A6AF]">
+              <div className="flex items-center justify-between border-t border-slate-100 pt-3.5 text-[12px] text-[#64748B] dark:border-white/[0.07] dark:text-[#90A6AF]">
                 <span>{identity.accountEmail}</span>
-                <span className="font-semibold text-[#0B5E68] dark:text-[#67D4DF]">
+                <span className="font-semibold text-[var(--acc)] dark:text-[var(--acc-ink-dark)]">
                   {identity.activeSourceLabel}
                 </span>
               </div>
@@ -1273,12 +1273,12 @@ export function ProfilSekolahView({
           {tab === 'tampilan' && (
             <div className="rounded-[18px] bg-white p-6 shadow-[0_14px_38px_-18px_rgba(15,23,42,0.14)] dark:bg-[#141F24] space-y-4">
               <div className="flex items-center justify-between">
-                <p className="text-[14px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+                <p className="text-[12px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                   Kartu Contoh
                 </p>
                 <span
                   className="h-3.5 w-3.5 rounded-full"
-                  style={{ backgroundColor: form.accentColor || '#0B5E68' }}
+                  style={{ backgroundColor: form.accentColor || '#0F7682' }}
                 />
               </div>
 
@@ -1286,7 +1286,7 @@ export function ProfilSekolahView({
                 <p className="font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                   {form.name || 'SDN Contoh Nusantara'}
                 </p>
-                <p className="text-[14px] leading-relaxed text-[#64748B] dark:text-[#90A6AF]">
+                <p className="text-[12.5px] leading-relaxed text-[#64748B] dark:text-[#90A6AF]">
                   Tema: <strong>{theme === 'dark' ? 'Gelap' : 'Terang'}</strong> · Skala huruf:{' '}
                   <strong>
                     {fontScale === 'xl' ? 'Sangat Besar' : fontScale === 'lg' ? 'Besar' : 'Normal'}
@@ -1297,8 +1297,8 @@ export function ProfilSekolahView({
               <button
                 type="button"
                 disabled
-                style={{ backgroundColor: form.accentColor || '#0B5E68' }}
-                className="h-10 w-full rounded-[10px] text-[14px] font-semibold text-white opacity-95"
+                style={{ backgroundColor: form.accentColor || '#0F7682' }}
+                className="h-10 w-full rounded-[10px] text-[12.5px] font-semibold text-white opacity-95"
               >
                 Contoh Tombol Utama
               </button>
@@ -1310,19 +1310,19 @@ export function ProfilSekolahView({
             <div className="rounded-[18px] bg-white p-6 shadow-[0_14px_38px_-18px_rgba(15,23,42,0.14)] dark:bg-[#141F24] space-y-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-[13px] font-semibold uppercase tracking-[0.06em] text-[#0B5E68] dark:text-[#67D4DF]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--acc)] dark:text-[var(--acc-ink-dark)]">
                     {form.academicYear} · Semester {form.semester}
                   </p>
                   <p className="mt-1 text-[17px] font-bold leading-snug text-[#1B2B31] dark:text-[#EAF2F4]">
                     {form.name || 'Nama Sekolah'}
                   </p>
                 </div>
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-[#F4F6F9] font-bold text-[#0B5E68] dark:bg-white/[0.08] dark:text-[#67D4DF]">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-[#F4F6F9] font-bold text-[var(--acc)] dark:bg-white/[0.08] dark:text-[var(--acc-ink-dark)]">
                   {form.initials || 'SG'}
                 </div>
               </div>
 
-              <div className="space-y-2 rounded-[14px] bg-[#F5F7FA] p-4 text-[14px] text-[#334A52] dark:bg-white/[0.04] dark:text-[#C8DCE2]">
+              <div className="space-y-2 rounded-[14px] bg-[#F5F7FA] p-4 text-[12.5px] text-[#334A52] dark:bg-white/[0.04] dark:text-[#C8DCE2]">
                 <p className="flex justify-between gap-3">
                   <span className="text-[#8B98A5]">NPSN</span>
                   <span className="font-mono font-semibold tabular-nums">{form.npsn || '—'}</span>
@@ -1341,7 +1341,7 @@ export function ProfilSekolahView({
                 </p>
                 <p className="flex justify-between gap-3">
                   <span className="text-[#8B98A5]">Kontak</span>
-                  <span className="font-mono text-[13px] text-right">{form.phone || form.email || '—'}</span>
+                  <span className="font-mono text-[11.5px] text-right">{form.phone || form.email || '—'}</span>
                 </p>
               </div>
             </div>
@@ -1358,21 +1358,21 @@ export function ProfilSekolahView({
                     className="h-11 w-11 shrink-0 object-contain"
                   />
                 ) : (
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-dashed border-slate-300 text-[12px] text-slate-400">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-dashed border-slate-300 text-[9px] text-slate-400">
                     Kiri
                   </div>
                 )}
                 <div className="min-w-0 flex-1 text-center">
-                  <p className="text-[12px] font-bold tracking-[0.04em]">
+                  <p className="text-[10px] font-bold tracking-[0.04em]">
                     {form.kopHeaderTop || 'PEMERINTAH KOTA / KABUPATEN'}
                   </p>
-                  <p className="text-[12px] font-bold tracking-[0.04em]">
+                  <p className="text-[10px] font-bold tracking-[0.04em]">
                     {form.kopHeaderSub || 'DINAS PENDIDIKAN'}
                   </p>
-                  <p className="mt-0.5 text-[15px] font-extrabold uppercase">
+                  <p className="mt-0.5 text-[13px] font-extrabold uppercase">
                     {form.name || 'NAMA SEKOLAH'}
                   </p>
-                  <p className="mt-0.5 truncate text-[12px] text-[#354E4B]">
+                  <p className="mt-0.5 truncate text-[9px] text-[#354E4B]">
                     {form.address || 'Alamat Sekolah'} · {form.city || 'Kota'}
                   </p>
                 </div>
@@ -1383,30 +1383,30 @@ export function ProfilSekolahView({
                     className="h-11 w-11 shrink-0 object-contain"
                   />
                 ) : (
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-dashed border-slate-300 text-[12px] text-slate-400">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-dashed border-slate-300 text-[9px] text-slate-400">
                     Kanan
                   </div>
                 )}
               </div>
 
-              <div className="space-y-1.5 text-center text-[13px] text-slate-400">
+              <div className="space-y-1.5 text-center text-[11px] text-slate-400">
                 <div className="mx-auto h-2.5 w-36 rounded bg-slate-100" />
                 <div className="mx-auto h-2 w-full rounded bg-slate-100" />
                 <div className="mx-auto h-2 w-5/6 rounded bg-slate-100" />
               </div>
 
-              <div className="grid grid-cols-2 gap-4 pt-2 text-[12px]">
+              <div className="grid grid-cols-2 gap-4 pt-2 text-[10.5px]">
                 <div>
                   <p className="text-slate-500">Kepala Sekolah,</p>
                   <div className="h-10" />
                   <p className="font-bold underline">{form.principalName || '—'}</p>
-                  {form.principalNip && <p className="text-[12px]">NIP {form.principalNip}</p>}
+                  {form.principalNip && <p className="text-[9.5px]">NIP {form.principalNip}</p>}
                 </div>
                 <div>
                   <p className="text-slate-500">Pengawas Pembina,</p>
                   <div className="h-10" />
                   <p className="font-bold underline">{form.supervisorName || '—'}</p>
-                  {form.supervisorNip && <p className="text-[12px]">NIP {form.supervisorNip}</p>}
+                  {form.supervisorNip && <p className="text-[9.5px]">NIP {form.supervisorNip}</p>}
                 </div>
               </div>
             </div>
@@ -1437,7 +1437,7 @@ export function PengaturanModulView({
             <h1 className="text-[21px] font-bold tracking-[-0.025em] text-[#1B2B31] dark:text-[#EAF2F4]">
               Pengaturan Modul
             </h1>
-            <p className="mt-1 text-[15px] text-[#64748B] dark:text-[#90A6AF]">
+            <p className="mt-1 text-[13px] text-[#64748B] dark:text-[#90A6AF]">
               Aktifkan hanya modul yang dibutuhkan oleh{' '}
               <strong className="text-[#1B2B31] dark:text-[#EAF2F4]">{schoolName}</strong>.
             </p>
@@ -1450,15 +1450,15 @@ export function PengaturanModulView({
                 className="flex items-center justify-between gap-4 rounded-[14px] bg-[#F4F6F9] px-4 py-3.5 dark:bg-white/[0.05]"
               >
                 <div>
-                  <p className="text-[15px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
+                  <p className="text-[13.5px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
                     {mod.name}
                     {mod.core && (
-                      <span className="ml-2 text-[13px] font-normal text-[#64748B] dark:text-[#90A6AF]">
+                      <span className="ml-2 text-[11.5px] font-normal text-[#64748B] dark:text-[#90A6AF]">
                         · Inti
                       </span>
                     )}
                   </p>
-                  <p className="mt-0.5 text-[14px] text-[#64748B] dark:text-[#90A6AF]">
+                  <p className="mt-0.5 text-[12px] text-[#64748B] dark:text-[#90A6AF]">
                     {mod.description}
                   </p>
                 </div>
@@ -1469,7 +1469,7 @@ export function PengaturanModulView({
                   disabled={mod.core}
                   onClick={() => onToggleModule(mod.key)}
                   className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors disabled:opacity-50 ${
-                    mod.enabled ? 'bg-[#0B5E68] dark:bg-[#25A4B2]' : 'bg-slate-300 dark:bg-white/15'
+                    mod.enabled ? 'bg-[var(--acc)] dark:bg-[var(--acc-dark)]' : 'bg-slate-300 dark:bg-white/15'
                   }`}
                 >
                   <span
@@ -1484,10 +1484,10 @@ export function PengaturanModulView({
         </div>
 
         <aside className="bg-[#F5F7FA] p-6 dark:bg-[#0B1215] sm:p-7">
-          <p className="text-[13px] font-bold tracking-[0.08em] text-[#1B2B31] dark:text-[#EAF2F4]">
+          <p className="text-[11px] font-bold tracking-[0.08em] text-[#1B2B31] dark:text-[#EAF2F4]">
             PREVIEW
           </p>
-          <p className="mt-0.5 text-[14px] text-[#64748B] dark:text-[#8CA3AC]">
+          <p className="mt-0.5 text-[12px] text-[#64748B] dark:text-[#8CA3AC]">
             Daftar modul aktif di sidebar kiri ({activeCount}/{modules.length}).
           </p>
 
@@ -1497,10 +1497,10 @@ export function PengaturanModulView({
               .map((m) => (
                 <div
                   key={m.key}
-                  className="flex items-center justify-between rounded-[10px] bg-[#F4F6F9] px-3 py-2 text-[14px] font-medium text-[#1B2B31] dark:bg-white/[0.05] dark:text-[#EAF2F4]"
+                  className="flex items-center justify-between rounded-[10px] bg-[#F4F6F9] px-3 py-2 text-[12.5px] font-medium text-[#1B2B31] dark:bg-white/[0.05] dark:text-[#EAF2F4]"
                 >
                   <span>{m.name}</span>
-                  <Check className="h-3.5 w-3.5 text-[#0B5E68] dark:text-[#67D4DF]" strokeWidth={2.2} />
+                  <Check className="h-3.5 w-3.5 text-[var(--acc)] dark:text-[var(--acc-ink-dark)]" strokeWidth={2.2} />
                 </div>
               ))}
           </div>
@@ -1531,7 +1531,7 @@ export function PenggunaAksesView({
             <h1 className="text-[21px] font-bold tracking-[-0.025em] text-[#1B2B31] dark:text-[#EAF2F4]">
               Pengguna dan Hak Akses
             </h1>
-            <p className="mt-1 text-[15px] text-[#64748B] dark:text-[#90A6AF]">
+            <p className="mt-1 text-[13px] text-[#64748B] dark:text-[#90A6AF]">
               Menu dan tindakan menyesuaikan peran masing-masing pengguna.
             </p>
           </div>
@@ -1547,10 +1547,10 @@ export function PenggunaAksesView({
                   <div className="flex items-center gap-3">
                     <Avatar src={u.avatarUrl} name={u.name} size="md" />
                     <div>
-                      <p className="text-[15px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
+                      <p className="text-[13.5px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
                         {u.name}
                       </p>
-                      <p className="text-[14px] text-[#64748B] dark:text-[#90A6AF]">
+                      <p className="text-[12px] text-[#64748B] dark:text-[#90A6AF]">
                         {ROLE_LABELS[u.role]} · {u.email}
                       </p>
                     </div>
@@ -1559,9 +1559,9 @@ export function PenggunaAksesView({
                     type="button"
                     disabled={isCurrent}
                     onClick={() => onSwitchRole(u.role)}
-                    className={`h-8.5 self-start rounded-[9px] px-3.5 text-[14px] font-semibold transition-all sm:self-center whitespace-nowrap ${
+                    className={`h-8.5 self-start rounded-[9px] px-3.5 text-[12px] font-semibold transition-all sm:self-center whitespace-nowrap ${
                       isCurrent
-                        ? 'bg-[#0B5E68] text-white dark:bg-[#25A4B2]'
+                        ? 'bg-[var(--acc)] text-white dark:bg-[var(--acc-dark)]'
                         : 'bg-white text-[#1B2B31] hover:bg-slate-50 dark:bg-white/10 dark:text-[#EAF2F4]'
                     }`}
                   >
@@ -1573,7 +1573,7 @@ export function PenggunaAksesView({
           </div>
 
           <div className="overflow-x-auto rounded-[14px] bg-[#F4F6F9] p-1 dark:bg-white/[0.04]">
-            <table className="w-full min-w-[480px] text-left text-[14px]">
+            <table className="w-full min-w-[480px] text-left text-[12.5px]">
               <thead>
                 <tr className="text-[#64748B] dark:text-[#90A6AF]">
                   <th className="px-4 py-2.5 font-semibold">Grup Menu</th>
@@ -1585,27 +1585,27 @@ export function PenggunaAksesView({
               <tbody className="divide-y divide-slate-200/70 text-[#2B3D4E] dark:divide-white/[0.06] dark:text-[#C8DCE2]">
                 <tr>
                   <td className="px-4 py-2.5 font-medium">Akademik</td>
-                  <td className="px-3 py-2.5 font-semibold text-[#0B5E68] dark:text-[#67D4DF]">Penuh</td>
+                  <td className="px-3 py-2.5 font-semibold text-[var(--acc)] dark:text-[var(--acc-ink-dark)]">Penuh</td>
                   <td className="px-3 py-2.5">Pantau</td>
                   <td className="px-4 py-2.5 text-[#8B98A5]">Jadwal</td>
                 </tr>
                 <tr>
                   <td className="px-4 py-2.5 font-medium">Kalender &amp; To-do</td>
-                  <td className="px-3 py-2.5 font-semibold text-[#0B5E68] dark:text-[#67D4DF]">Penuh</td>
-                  <td className="px-3 py-2.5 font-semibold text-[#0B5E68] dark:text-[#67D4DF]">Penuh</td>
-                  <td className="px-4 py-2.5 font-semibold text-[#0B5E68] dark:text-[#67D4DF]">Penuh</td>
+                  <td className="px-3 py-2.5 font-semibold text-[var(--acc)] dark:text-[var(--acc-ink-dark)]">Penuh</td>
+                  <td className="px-3 py-2.5 font-semibold text-[var(--acc)] dark:text-[var(--acc-ink-dark)]">Penuh</td>
+                  <td className="px-4 py-2.5 font-semibold text-[var(--acc)] dark:text-[var(--acc-ink-dark)]">Penuh</td>
                 </tr>
                 <tr>
                   <td className="px-4 py-2.5 font-medium">Kepegawaian &amp; Surat</td>
                   <td className="px-3 py-2.5 text-[#8B98A5]">Sembunyi</td>
                   <td className="px-3 py-2.5">Monitoring</td>
-                  <td className="px-4 py-2.5 font-semibold text-[#0B5E68] dark:text-[#67D4DF]">Penuh</td>
+                  <td className="px-4 py-2.5 font-semibold text-[var(--acc)] dark:text-[var(--acc-ink-dark)]">Penuh</td>
                 </tr>
                 <tr>
                   <td className="px-4 py-2.5 font-medium">Pengaturan Modul</td>
                   <td className="px-3 py-2.5 text-[#8B98A5]">Sembunyi</td>
                   <td className="px-3 py-2.5 text-[#8B98A5]">Sembunyi</td>
-                  <td className="px-4 py-2.5 font-semibold text-[#0B5E68] dark:text-[#67D4DF]">Penuh</td>
+                  <td className="px-4 py-2.5 font-semibold text-[var(--acc)] dark:text-[var(--acc-ink-dark)]">Penuh</td>
                 </tr>
               </tbody>
             </table>
@@ -1613,10 +1613,10 @@ export function PenggunaAksesView({
         </div>
 
         <aside className="bg-[#F5F7FA] p-6 dark:bg-[#0B1215] sm:p-7">
-          <p className="text-[13px] font-bold tracking-[0.08em] text-[#1B2B31] dark:text-[#EAF2F4]">
+          <p className="text-[11px] font-bold tracking-[0.08em] text-[#1B2B31] dark:text-[#EAF2F4]">
             PREVIEW
           </p>
-          <p className="mt-0.5 text-[14px] text-[#64748B] dark:text-[#8CA3AC]">
+          <p className="mt-0.5 text-[12px] text-[#64748B] dark:text-[#8CA3AC]">
             Peran yang sedang Anda tinjau saat ini.
           </p>
           {currentUser && (
@@ -1627,12 +1627,12 @@ export function PenggunaAksesView({
                   <p className="truncate text-[14px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                     {currentUser.name}
                   </p>
-                  <p className="text-[14px] font-semibold text-[#0B5E68] dark:text-[#67D4DF]">
+                  <p className="text-[12px] font-semibold text-[var(--acc)] dark:text-[var(--acc-ink-dark)]">
                     {ROLE_LABELS[activeRole]}
                   </p>
                 </div>
               </div>
-              <p className="text-[14px] text-[#64748B] dark:text-[#90A6AF]">
+              <p className="text-[12px] text-[#64748B] dark:text-[#90A6AF]">
                 {currentUser.email}
               </p>
             </div>

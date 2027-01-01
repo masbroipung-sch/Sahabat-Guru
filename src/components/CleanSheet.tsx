@@ -36,7 +36,7 @@ interface CleanSheetProps {
 const DOT_TONE: Record<NonNullable<CleanSheetHistoryItem['statusTone']>, string> = {
   emerald: 'bg-emerald-500',
   indigo: 'bg-indigo-500',
-  teal: 'bg-[#0B5E68] dark:bg-[#25A4B2]',
+  teal: 'bg-[var(--acc)] dark:bg-[var(--acc-dark)]',
   rose: 'bg-rose-500',
   slate: 'bg-slate-400',
 };
@@ -84,9 +84,9 @@ export function CleanSheet({
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="sg-btn-secondary inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap px-3 text-[14px] font-semibold sm:gap-2 sm:px-3.5 sm:text-[14px]"
+              className="sg-btn-secondary inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap px-3 text-[12px] font-semibold sm:gap-2 sm:px-3.5 sm:text-[12.5px]"
             >
-              <History className="h-3.5 w-3.5 text-[#0B5E68] dark:text-[#52C6D2]" strokeWidth={1.75} />
+              <History className="h-3.5 w-3.5 text-[var(--acc)] dark:text-[#52C6D2]" strokeWidth={1.75} />
               <span>{historyLabel}</span>
               <span className="tabular-nums text-[#587078] dark:text-[#98AEB6]">({count})</span>
             </button>
@@ -95,7 +95,7 @@ export function CleanSheet({
             <button
               type="button"
               onClick={onCreateNew}
-              className="sg-btn-soft inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap px-3 text-[14px] font-semibold sm:px-3.5 sm:text-[14px]"
+              className="sg-btn-soft inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap px-3 text-[12px] font-semibold sm:px-3.5 sm:text-[12.5px]"
             >
               <Plus className="h-3.5 w-3.5" strokeWidth={2} />
               <span>{createLabel}</span>
@@ -108,7 +108,7 @@ export function CleanSheet({
             <button
               type="button"
               onClick={onPreviewWord}
-              className="sg-btn-secondary inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap px-3 text-[14px] font-semibold sm:px-3.5 sm:text-[14px]"
+              className="sg-btn-secondary inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap px-3 text-[12px] font-semibold sm:px-3.5 sm:text-[12.5px]"
             >
               <FileText className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-300" strokeWidth={1.7} />
               <span>Word</span>
@@ -118,9 +118,9 @@ export function CleanSheet({
             <button
               type="button"
               onClick={onPreviewPdf}
-              className="sg-btn-secondary inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap px-3 text-[14px] font-semibold sm:px-3.5 sm:text-[14px]"
+              className="sg-btn-secondary inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap px-3 text-[12px] font-semibold sm:px-3.5 sm:text-[12.5px]"
             >
-              <Printer className="h-3.5 w-3.5 text-[#0B5E68] dark:text-[#52C6D2]" strokeWidth={1.7} />
+              <Printer className="h-3.5 w-3.5 text-[var(--acc)] dark:text-[#52C6D2]" strokeWidth={1.7} />
               <span>PDF</span>
             </button>
           )}
@@ -143,12 +143,12 @@ export function CleanSheet({
             onClick={() => setDrawerOpen(false)}
           />
           <aside className="sg-glass-drawer relative z-10 flex h-dvh w-full max-w-[360px] flex-col">
-            <div className="flex items-center justify-between border-b border-[#0B5E68]/10 px-5 py-4 dark:border-white/10">
+            <div className="flex items-center justify-between border-b border-[var(--acc)]/10 px-5 py-4 dark:border-white/10">
               <div>
                 <h3 className="text-[15.5px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                   {historyLabel}
                 </h3>
-                <p className="text-[14px] tabular-nums text-[#587078] dark:text-[#98AEB6]">
+                <p className="text-[12px] tabular-nums text-[#587078] dark:text-[#98AEB6]">
                   {count} tersimpan
                 </p>
               </div>
@@ -162,7 +162,7 @@ export function CleanSheet({
               </button>
             </div>
 
-            <div className="space-y-3 border-b border-[#0B5E68]/10 px-5 py-3.5 dark:border-white/10">
+            <div className="space-y-3 border-b border-[var(--acc)]/10 px-5 py-3.5 dark:border-white/10">
               <div className="sg-input flex h-9 items-center gap-2 rounded-full px-3.5">
                 <Search className="h-3.5 w-3.5 shrink-0 text-[#587078] dark:text-[#98AEB6]" strokeWidth={1.7} />
                 <input
@@ -170,7 +170,7 @@ export function CleanSheet({
                   value={drawerSearch}
                   onChange={(e) => setDrawerSearch(e.target.value)}
                   placeholder="Cari..."
-                  className="w-full bg-transparent text-[14px] text-[#1B2B31] placeholder:text-[#587078] focus:outline-none dark:text-[#EAF2F4] dark:placeholder:text-[#7D959E]"
+                  className="w-full bg-transparent text-[12.5px] text-[#1B2B31] placeholder:text-[#587078] focus:outline-none dark:text-[#EAF2F4] dark:placeholder:text-[#7D959E]"
                 />
               </div>
               {historyHeaderSlot}
@@ -181,7 +181,7 @@ export function CleanSheet({
                     onCreateNew();
                     setDrawerOpen(false);
                   }}
-                  className="sg-glass-teal flex h-9 w-full items-center justify-center gap-1.5 rounded-full text-[14px] font-semibold text-white"
+                  className="sg-glass-teal flex h-9 w-full items-center justify-center gap-1.5 rounded-full text-[12.5px] font-semibold text-white"
                 >
                   <Plus className="h-3.5 w-3.5" strokeWidth={2} />
                   <span>{createLabel}</span>
@@ -191,7 +191,7 @@ export function CleanSheet({
 
             <div className="flex-1 overflow-y-auto px-3 py-3">
               {filtered.length === 0 ? (
-                <p className="px-4 py-10 text-center text-[15px] text-[#587078] dark:text-[#98AEB6]">
+                <p className="px-4 py-10 text-center text-[13px] text-[#587078] dark:text-[#98AEB6]">
                   Belum ada data tersimpan.
                 </p>
               ) : (
@@ -208,13 +208,13 @@ export function CleanSheet({
                           }}
                           className={`block w-full rounded-[12px] px-3.5 py-2.5 text-left transition-colors ${
                             active
-                              ? 'bg-[#0B5E68]/[0.10] dark:bg-[#25A4B2]/[0.16]'
+                              ? 'bg-[var(--acc)]/[0.10] dark:bg-[var(--acc-dark)]/[0.16]'
                               : 'hover:bg-slate-50 dark:hover:bg-white/[0.05]'
                           }`}
                         >
                           <div className="flex items-start justify-between gap-2">
                             <p
-                              className={`text-[15px] leading-snug break-words ${
+                              className={`text-[13px] leading-snug break-words ${
                                 active
                                   ? 'font-bold text-[#0B5E68] dark:text-[#EAF2F4]'
                                   : 'font-semibold text-[#1B2B31] dark:text-[#EAF2F4]'
@@ -231,7 +231,7 @@ export function CleanSheet({
                               />
                             )}
                           </div>
-                          <p className="mt-1 break-words text-[13px] leading-relaxed tabular-nums text-[#587078] dark:text-[#98AEB6]">
+                          <p className="mt-1 break-words text-[11.5px] leading-relaxed tabular-nums text-[#587078] dark:text-[#98AEB6]">
                             {item.meta}
                           </p>
                         </button>
@@ -266,7 +266,7 @@ export function StepBar({
   return (
     <nav
       aria-label="Langkah pengisian"
-      className="mb-5 min-w-0 border-b border-[#0B5E68]/[0.09] pb-3.5 dark:border-white/[0.08]"
+      className="mb-5 min-w-0 border-b border-[var(--acc)]/[0.09] pb-3.5 dark:border-white/[0.08]"
     >
       {/* Mobile / Narrow WebView: equal-width compact stepper so all steps fit cleanly without clipping */}
       <div
@@ -284,24 +284,24 @@ export function StepBar({
               aria-current={isActive ? 'step' : undefined}
               className={`flex min-w-0 flex-col items-center justify-start gap-1 rounded-[12px] px-1.5 py-2 text-center transition-colors ${
                 isActive
-                  ? 'bg-[#0B5E68]/[0.11] font-bold text-[#0B5E68] dark:bg-[#25A4B2]/20 dark:text-[#EAF2F4]'
+                  ? 'bg-[var(--acc)]/[0.11] font-bold text-[#0B5E68] dark:bg-[var(--acc-dark)]/20 dark:text-[#EAF2F4]'
                   : isDone
-                    ? 'font-semibold text-[#334A52] hover:bg-[#0B5E68]/[0.06] dark:text-[#C8DCE2] dark:hover:bg-white/[0.06]'
-                    : 'font-medium text-[#587078] hover:bg-[#0B5E68]/[0.05] dark:text-[#98AEB6] dark:hover:bg-white/[0.05]'
+                    ? 'font-semibold text-[#334A52] hover:bg-[var(--acc)]/[0.06] dark:text-[#C8DCE2] dark:hover:bg-white/[0.06]'
+                    : 'font-medium text-[#587078] hover:bg-[var(--acc)]/[0.05] dark:text-[#98AEB6] dark:hover:bg-white/[0.05]'
               }`}
             >
               <span
-                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[13px] font-bold tabular-nums transition-colors ${
+                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold tabular-nums transition-colors ${
                   isActive
-                    ? 'bg-[#0B5E68] text-white dark:bg-[#25A4B2] dark:text-[#0E1619]'
+                    ? 'bg-[var(--acc)] text-white dark:bg-[var(--acc-dark)] dark:text-[#0E1619]'
                     : isDone
                       ? 'bg-emerald-600/15 text-emerald-700 dark:bg-emerald-400/20 dark:text-emerald-300'
-                      : 'bg-[#0B5E68]/[0.08] text-[#587078] dark:bg-white/[0.08] dark:text-[#98AEB6]'
+                      : 'bg-[var(--acc)]/[0.08] text-[#587078] dark:bg-white/[0.08] dark:text-[#98AEB6]'
                 }`}
               >
                 {step.id}
               </span>
-              <span className="w-full break-words text-[12px] leading-tight">
+              <span className="w-full break-words text-[10.5px] leading-tight">
                 {step.label}
               </span>
             </button>
@@ -320,21 +320,21 @@ export function StepBar({
                 type="button"
                 onClick={() => onStepChange(step.id)}
                 aria-current={isActive ? 'step' : undefined}
-                className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full py-1 pl-1 pr-3 text-[14px] transition-colors ${
+                className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full py-1 pl-1 pr-3 text-[12.5px] transition-colors ${
                   isActive
-                    ? 'bg-[#0B5E68]/[0.11] font-bold text-[#0B5E68] dark:bg-[#25A4B2]/20 dark:text-[#EAF2F4]'
+                    ? 'bg-[var(--acc)]/[0.11] font-bold text-[#0B5E68] dark:bg-[var(--acc-dark)]/20 dark:text-[#EAF2F4]'
                     : isDone
-                      ? 'font-semibold text-[#334A52] hover:bg-[#0B5E68]/[0.06] dark:text-[#C8DCE2] dark:hover:bg-white/[0.06]'
-                      : 'font-medium text-[#587078] hover:bg-[#0B5E68]/[0.05] hover:text-[#1B2B31] dark:text-[#98AEB6] dark:hover:bg-white/[0.05]'
+                      ? 'font-semibold text-[#334A52] hover:bg-[var(--acc)]/[0.06] dark:text-[#C8DCE2] dark:hover:bg-white/[0.06]'
+                      : 'font-medium text-[#587078] hover:bg-[var(--acc)]/[0.05] hover:text-[#1B2B31] dark:text-[#98AEB6] dark:hover:bg-white/[0.05]'
                 }`}
               >
                 <span
-                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[13px] font-bold tabular-nums transition-colors ${
+                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11.5px] font-bold tabular-nums transition-colors ${
                     isActive
-                      ? 'bg-[#0B5E68] text-white dark:bg-[#25A4B2] dark:text-[#0E1619]'
+                      ? 'bg-[var(--acc)] text-white dark:bg-[var(--acc-dark)] dark:text-[#0E1619]'
                       : isDone
                         ? 'bg-emerald-600/15 text-emerald-700 dark:bg-emerald-400/20 dark:text-emerald-300'
-                        : 'bg-[#0B5E68]/[0.08] text-[#587078] dark:bg-white/[0.08] dark:text-[#98AEB6]'
+                        : 'bg-[var(--acc)]/[0.08] text-[#587078] dark:bg-white/[0.08] dark:text-[#98AEB6]'
                   }`}
                 >
                   {step.id}
@@ -346,8 +346,8 @@ export function StepBar({
                   aria-hidden="true"
                   className={`h-px w-6 ${
                     isDone
-                      ? 'bg-[#0B5E68]/45 dark:bg-[#25A4B2]/45'
-                      : 'bg-[#0B5E68]/[0.12] dark:bg-white/[0.12]'
+                      ? 'bg-[var(--acc)]/45 dark:bg-[var(--acc-dark)]/45'
+                      : 'bg-[var(--acc)]/[0.12] dark:bg-white/[0.12]'
                   }`}
                 />
               )}
@@ -368,7 +368,7 @@ export function StepFooter({
   right?: ReactNode;
 }) {
   return (
-    <div className="mt-6 flex min-w-0 flex-wrap items-center justify-between gap-2.5 border-t border-[#0B5E68]/[0.09] pt-4 dark:border-white/[0.08]">
+    <div className="mt-6 flex min-w-0 flex-wrap items-center justify-between gap-2.5 border-t border-[var(--acc)]/[0.09] pt-4 dark:border-white/[0.08]">
       <div className="flex min-w-0 flex-wrap items-center gap-2">{left}</div>
       <div className="flex min-w-0 flex-wrap items-center gap-2">{right}</div>
     </div>
@@ -388,14 +388,14 @@ export function SheetSection({
   children: ReactNode;
 }) {
   return (
-    <section className="border-t border-[#0B5E68]/[0.09] py-4 first:border-t-0 first:pt-1 dark:border-white/[0.08]">
+    <section className="border-t border-[var(--acc)]/[0.09] py-4 first:border-t-0 first:pt-1 dark:border-white/[0.08]">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="text-[15px] font-bold tracking-[-0.01em] text-[#1B2B31] dark:text-[#EAF2F4]">
+          <h3 className="text-[13.5px] font-bold tracking-[-0.01em] text-[#1B2B31] dark:text-[#EAF2F4]">
             {title}
           </h3>
           {hint && (
-            <p className="mt-0.5 text-[14px] text-[#587078] dark:text-[#98AEB6]">{hint}</p>
+            <p className="mt-0.5 text-[12px] text-[#587078] dark:text-[#98AEB6]">{hint}</p>
           )}
         </div>
         {action}
@@ -406,10 +406,10 @@ export function SheetSection({
 }
 
 export const SHEET_FIELD_CLASS =
-  'min-w-0 max-w-full w-full rounded-[12px] border border-transparent bg-[#0B5E68]/[0.045] px-3.5 py-2.5 text-[15px] leading-relaxed text-[#1B2B31] placeholder:text-[#587078]/70 transition-colors hover:bg-[#0B5E68]/[0.065] focus:border-[#0B5E68]/35 focus:bg-white/90 focus:outline-none dark:bg-white/[0.045] dark:text-[#EAF2F4] dark:placeholder:text-[#7D959E] dark:hover:bg-white/[0.07] dark:focus:border-[#25A4B2]/45 dark:focus:bg-[#162126]/90';
+  'min-w-0 max-w-full w-full rounded-[12px] border border-transparent bg-[var(--acc)]/[0.045] px-3.5 py-2.5 text-[13.5px] leading-relaxed text-[#1B2B31] placeholder:text-[#587078]/70 transition-colors hover:bg-[var(--acc)]/[0.065] focus:border-[var(--acc)]/35 focus:bg-white/90 focus:outline-none dark:bg-white/[0.045] dark:text-[#EAF2F4] dark:placeholder:text-[#7D959E] dark:hover:bg-white/[0.07] dark:focus:border-[var(--acc-dark)]/45 dark:focus:bg-[#162126]/90';
 
 export const SHEET_TITLE_AREA_CLASS =
-  'min-w-0 max-w-full w-full resize-none rounded-[14px] border border-[#0B5E68]/[0.12] bg-[#0B5E68]/[0.03] px-4 py-2.5 text-[15.5px] font-semibold leading-snug tracking-[-0.01em] text-[#1B2B31] placeholder:font-medium placeholder:text-[#587078]/55 transition-colors focus:border-[#0B5E68]/40 focus:bg-white/90 focus:outline-none dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-[#EAF2F4] dark:placeholder:text-[#7D959E]/70 dark:focus:border-[#25A4B2]/50 dark:focus:bg-[#162126]/90 sm:text-[16.5px]';
+  'min-w-0 max-w-full w-full resize-none rounded-[14px] border border-[var(--acc)]/[0.12] bg-[var(--acc)]/[0.03] px-4 py-2.5 text-[15.5px] font-semibold leading-snug tracking-[-0.01em] text-[#1B2B31] placeholder:font-medium placeholder:text-[#587078]/55 transition-colors focus:border-[var(--acc)]/40 focus:bg-white/90 focus:outline-none dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-[#EAF2F4] dark:placeholder:text-[#7D959E]/70 dark:focus:border-[var(--acc-dark)]/50 dark:focus:bg-[#162126]/90 sm:text-[16.5px]';
 
 export const SHEET_META_SELECT_CLASS =
-  'h-9 min-w-0 max-w-full rounded-[10px] border border-[#0B5E68]/14 bg-white/80 px-3 text-[15px] font-medium text-[#1B2B31] transition-colors focus:border-[#0B5E68]/45 focus:outline-none dark:border-white/12 dark:bg-white/[0.06] dark:text-[#EAF2F4]';
+  'h-9 min-w-0 max-w-full rounded-[10px] border border-[var(--acc)]/14 bg-white/80 px-3 text-[13px] font-medium text-[#1B2B31] transition-colors focus:border-[var(--acc)]/45 focus:outline-none dark:border-white/12 dark:bg-white/[0.06] dark:text-[#EAF2F4]';
