@@ -808,7 +808,7 @@ export function RaporPreviewPanel({
     <>
       {/* Clean Non-Sticky Student List for Pratinjau & Cetak Rapor */}
       <section className="sg-glass-card overflow-hidden rounded-[20px]">
-        <div className="flex flex-col gap-3 border-b border-[#0B5E68]/10 p-4 dark:border-white/[0.08] sm:px-5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-3 border-b border-[var(--acc)]/10 p-4 dark:border-white/[0.08] sm:px-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap items-center gap-3">
             <div>
               <h3 className="text-[15px] font-bold tracking-[-0.015em] text-[#1B2B31] dark:text-[#EAF2F4]">
@@ -828,7 +828,7 @@ export function RaporPreviewPanel({
                 onClick={() => updatePrefs((p) => ({ ...p, mode: 'semester' }))}
                 className={`rounded-[7px] px-3 py-1.5 text-[11.5px] font-semibold transition-all whitespace-nowrap ${
                   prefs.mode === 'semester'
-                    ? 'bg-white text-[#0B5E68] shadow-xs dark:bg-[#1E2E35] dark:text-[#67D4DF]'
+                    ? 'bg-white text-[var(--acc)] shadow-xs dark:bg-[#1E2E35] dark:text-[var(--acc-ink-dark)]'
                     : 'text-[#64748B] dark:text-[#90A6AF]'
                 }`}
               >
@@ -839,7 +839,7 @@ export function RaporPreviewPanel({
                 onClick={() => updatePrefs((p) => ({ ...p, mode: 'tengah-semester' }))}
                 className={`rounded-[7px] px-3 py-1.5 text-[11.5px] font-semibold transition-all whitespace-nowrap ${
                   prefs.mode === 'tengah-semester'
-                    ? 'bg-white text-[#0B5E68] shadow-xs dark:bg-[#1E2E35] dark:text-[#67D4DF]'
+                    ? 'bg-white text-[var(--acc)] shadow-xs dark:bg-[#1E2E35] dark:text-[var(--acc-ink-dark)]'
                     : 'text-[#64748B] dark:text-[#90A6AF]'
                 }`}
               >
@@ -881,7 +881,7 @@ export function RaporPreviewPanel({
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-[13px]">
               <thead>
-                <tr className="border-b border-[#0B5E68]/10 bg-[#F7FAFB] text-[11.5px] font-semibold uppercase tracking-[0.04em] text-[#587078] dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-[#98AEB6]">
+                <tr className="border-b border-[var(--acc)]/10 bg-[#F7FAFB] text-[11.5px] font-semibold uppercase tracking-[0.04em] text-[#587078] dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-[#98AEB6]">
                   <th className="w-12 px-4 py-3 text-center">No</th>
                   <th className="px-4 py-3">Nama Murid</th>
                   <th className="px-4 py-3 text-center">
@@ -892,7 +892,7 @@ export function RaporPreviewPanel({
                   <th className="w-36 px-4 py-3 text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#0B5E68]/[0.07] dark:divide-white/[0.06]">
+              <tbody className="divide-y divide-[var(--acc)]/[0.07] dark:divide-white/[0.06]">
                 {filteredStudentRows.map((row, idx) => {
                   const key = makeExtrasKey(classNameLabel, semesterLabel, row.student.id);
                   const note = notesMap[row.student.id];
@@ -938,7 +938,7 @@ export function RaporPreviewPanel({
                         setSelectedId(row.student.id);
                         setPreviewOpen(true);
                       }}
-                      className="cursor-pointer transition-colors hover:bg-[#0B5E68]/[0.04] dark:hover:bg-white/[0.04]"
+                      className="cursor-pointer transition-colors hover:bg-[var(--acc)]/[0.04] dark:hover:bg-white/[0.04]"
                     >
                       <td className="px-4 py-3 text-center font-mono text-[12px] text-[#587078] tabular-nums dark:text-[#98AEB6]">
                         {idx + 1}
@@ -951,7 +951,7 @@ export function RaporPreviewPanel({
                           NIS {row.student.nis || '—'}
                         </p>
                       </td>
-                      <td className="px-4 py-3 text-center font-mono text-[13px] font-bold tabular-nums text-[#0B5962] dark:text-[#67D4DF]">
+                      <td className="px-4 py-3 text-center font-mono text-[13px] font-bold tabular-nums text-[#0B5962] dark:text-[var(--acc-ink-dark)]">
                         {score !== null ? score : '—'}
                       </td>
                       <td className="px-4 py-3 text-center font-mono text-[12px] tabular-nums text-[#334A52] dark:text-[#C8DCE2]">
@@ -1009,7 +1009,7 @@ export function RaporPreviewPanel({
             {/* Minimal Studio Top Bar with Numbered Mode Steps & Close */}
             <header className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-3.5 dark:border-white/[0.07] sm:px-6">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0B5E68] text-white dark:bg-[#25A4B2]">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--acc)] text-white dark:bg-[var(--acc-dark)]">
                   <Printer className="h-4 w-4" strokeWidth={1.85} />
                 </span>
                 <span className="hidden text-[13px] font-bold tracking-[-0.01em] text-[#1B2B31] dark:text-[#EAF2F4] sm:inline whitespace-nowrap">
@@ -1030,7 +1030,7 @@ export function RaporPreviewPanel({
                   <span
                     className={`flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold ${
                       prefs.mode === 'semester'
-                        ? 'bg-[#0B5E68] text-white dark:bg-[#25A4B2]'
+                        ? 'bg-[var(--acc)] text-white dark:bg-[var(--acc-dark)]'
                         : 'bg-[#EEF2F6] text-[#64748B] dark:bg-white/10 dark:text-[#98AEB6]'
                     }`}
                   >
@@ -1053,7 +1053,7 @@ export function RaporPreviewPanel({
                   <span
                     className={`flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold ${
                       prefs.mode === 'tengah-semester'
-                        ? 'bg-[#0B5E68] text-white dark:bg-[#25A4B2]'
+                        ? 'bg-[var(--acc)] text-white dark:bg-[var(--acc-dark)]'
                         : 'bg-[#EEF2F6] text-[#64748B] dark:bg-white/10 dark:text-[#98AEB6]'
                     }`}
                   >
@@ -1126,7 +1126,7 @@ export function RaporPreviewPanel({
                   id="rapor-student-select"
                   value={selectedId}
                   onChange={(e) => setSelectedId(e.target.value)}
-                  className="h-10 min-w-0 flex-1 rounded-[10px] border-0 bg-[#F4F6F9] px-3 text-[12.5px] font-semibold text-[#1B2B31] transition-all hover:bg-[#EEF2F6] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0B5E68]/25 dark:bg-white/[0.06] dark:text-[#EAF2F4]"
+                  className="h-10 min-w-0 flex-1 rounded-[10px] border-0 bg-[#F4F6F9] px-3 text-[12.5px] font-semibold text-[#1B2B31] transition-all hover:bg-[#EEF2F6] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--acc)]/25 dark:bg-white/[0.06] dark:text-[#EAF2F4]"
                 >
                   {computedRows.map((row, idx) => {
                     const previewVal =
@@ -1175,7 +1175,7 @@ export function RaporPreviewPanel({
                     onClick={() => updatePrefs((p) => ({ ...p, scope: 'all' }))}
                     className={`rounded-[7px] py-1.5 text-[11px] font-semibold transition-all whitespace-nowrap ${
                       prefs.scope === 'all'
-                        ? 'bg-white text-[#0B5E68] shadow-xs dark:bg-[#1E2E35] dark:text-[#67D4DF]'
+                        ? 'bg-white text-[var(--acc)] shadow-xs dark:bg-[#1E2E35] dark:text-[var(--acc-ink-dark)]'
                         : 'text-[#64748B] dark:text-[#90A6AF]'
                     }`}
                   >
@@ -1186,7 +1186,7 @@ export function RaporPreviewPanel({
                     onClick={() => updatePrefs((p) => ({ ...p, scope: 'active' }))}
                     className={`rounded-[7px] py-1.5 text-[11px] font-semibold transition-all whitespace-nowrap ${
                       prefs.scope === 'active'
-                        ? 'bg-white text-[#0B5E68] shadow-xs dark:bg-[#1E2E35] dark:text-[#67D4DF]'
+                        ? 'bg-white text-[var(--acc)] shadow-xs dark:bg-[#1E2E35] dark:text-[var(--acc-ink-dark)]'
                         : 'text-[#64748B] dark:text-[#90A6AF]'
                     }`}
                   >
@@ -1207,7 +1207,7 @@ export function RaporPreviewPanel({
                   type="text"
                   value={printDateLabel}
                   onChange={(e) => setPrintDateLabel(e.target.value)}
-                  className="h-[38px] w-full rounded-[10px] border-0 bg-[#F4F6F9] px-3 text-[12px] font-medium text-[#1B2B31] transition-all hover:bg-[#EEF2F6] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0B5E68]/25 dark:bg-white/[0.06] dark:text-[#EAF2F4]"
+                  className="h-[38px] w-full rounded-[10px] border-0 bg-[#F4F6F9] px-3 text-[12px] font-medium text-[#1B2B31] transition-all hover:bg-[#EEF2F6] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--acc)]/25 dark:bg-white/[0.06] dark:text-[#EAF2F4]"
                 />
               </div>
             </div>
@@ -1307,7 +1307,7 @@ export function RaporPreviewPanel({
                 <span className="font-semibold text-[#1B2B31] dark:text-[#D9E7EC]">
                   Opasitas Watermark
                 </span>
-                <span className="font-mono font-semibold tabular-nums text-[#0B5E68] dark:text-[#67D4DF]">
+                <span className="font-mono font-semibold tabular-nums text-[var(--acc)] dark:text-[var(--acc-ink-dark)]">
                   {Math.round(prefs.watermarkOpacity * 100)}%
                 </span>
               </div>
@@ -1325,7 +1325,7 @@ export function RaporPreviewPanel({
                       watermarkOpacity: Number(e.target.value) / 100,
                     }))
                   }
-                  className="w-full accent-[#0B5E68]"
+                  className="w-full accent-[var(--acc)]"
                 />
               </div>
             </div>
@@ -1344,7 +1344,7 @@ export function RaporPreviewPanel({
                     onChange={(e) =>
                       updatePrefs((p) => ({ ...p, showHeaderLogo: e.target.checked }))
                     }
-                    className="h-3.5 w-3.5 accent-[#0B5E68]"
+                    className="h-3.5 w-3.5 accent-[var(--acc)]"
                   />
                 </label>
                 <label className="flex cursor-pointer items-center justify-between rounded-[10px] bg-[#F4F6F9] px-3 py-2 text-[12px] font-medium text-[#1B2B31] hover:bg-[#EEF2F6] dark:bg-white/[0.06] dark:text-[#EAF2F4]">
@@ -1355,7 +1355,7 @@ export function RaporPreviewPanel({
                     onChange={(e) =>
                       updatePrefs((p) => ({ ...p, showWatermark: e.target.checked }))
                     }
-                    className="h-3.5 w-3.5 accent-[#0B5E68]"
+                    className="h-3.5 w-3.5 accent-[var(--acc)]"
                   />
                 </label>
                 <label className="flex cursor-pointer items-center justify-between rounded-[10px] bg-[#F4F6F9] px-3 py-2 text-[12px] font-medium text-[#1B2B31] hover:bg-[#EEF2F6] dark:bg-white/[0.06] dark:text-[#EAF2F4]">
@@ -1366,7 +1366,7 @@ export function RaporPreviewPanel({
                     onChange={(e) =>
                       updatePrefs((p) => ({ ...p, showKokurikuler: e.target.checked }))
                     }
-                    className="h-3.5 w-3.5 accent-[#0B5E68]"
+                    className="h-3.5 w-3.5 accent-[var(--acc)]"
                   />
                 </label>
                 <label className="flex cursor-pointer items-center justify-between rounded-[10px] bg-[#F4F6F9] px-3 py-2 text-[12px] font-medium text-[#1B2B31] hover:bg-[#EEF2F6] dark:bg-white/[0.06] dark:text-[#EAF2F4]">
@@ -1377,7 +1377,7 @@ export function RaporPreviewPanel({
                     onChange={(e) =>
                       updatePrefs((p) => ({ ...p, showEkskul: e.target.checked }))
                     }
-                    className="h-3.5 w-3.5 accent-[#0B5E68]"
+                    className="h-3.5 w-3.5 accent-[var(--acc)]"
                   />
                 </label>
               </div>
@@ -1408,8 +1408,8 @@ export function RaporPreviewPanel({
                   }}
                   className={`flex w-full flex-col items-center justify-center rounded-[14px] border border-dashed px-4 py-4 text-center transition-colors ${
                     isDraggingLogo
-                      ? 'border-[#0B5E68] bg-[#0B5E68]/[0.06]'
-                      : 'border-slate-300 bg-[#FAFBFC] hover:border-[#0B5E68]/50 hover:bg-[#F4F6F9] dark:border-white/15 dark:bg-white/[0.02] dark:hover:border-[#67D4DF]/45'
+                      ? 'border-[var(--acc)] bg-[var(--acc)]/[0.06]'
+                      : 'border-slate-300 bg-[#FAFBFC] hover:border-[var(--acc)]/50 hover:bg-[#F4F6F9] dark:border-white/15 dark:bg-white/[0.02] dark:hover:border-[var(--acc-ink-dark)]/45'
                   }`}
                 >
                   <UploadCloud
@@ -1443,7 +1443,7 @@ export function RaporPreviewPanel({
               <button
                 type="button"
                 onClick={onGoToCatatanRapor}
-                className="inline-flex w-full items-center justify-between rounded-[10px] bg-[#F4F6F9] px-3 py-2 text-[12px] font-semibold text-[#0B5E68] transition-colors hover:bg-[#E8EFF2] dark:bg-white/[0.06] dark:text-[#67D4DF] dark:hover:bg-white/10"
+                className="inline-flex w-full items-center justify-between rounded-[10px] bg-[#F4F6F9] px-3 py-2 text-[12px] font-semibold text-[var(--acc)] transition-colors hover:bg-[#E8EFF2] dark:bg-white/[0.06] dark:text-[var(--acc-ink-dark)] dark:hover:bg-white/10"
               >
                 <span>Kelola Catatan, Kokurikuler &amp; Ekskul</span>
                 <ExternalLink className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />

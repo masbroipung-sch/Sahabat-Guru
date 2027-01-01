@@ -420,12 +420,12 @@ export function PdfQuestionImportModal({
         onClick={() => !extracting && !saving && onClose()}
       />
       <div className="sg-glass-modal relative z-10 flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-[22px]">
-        <div className="flex items-center justify-between border-b border-[#0B5E68]/12 px-5 py-4 dark:border-white/10">
+        <div className="flex items-center justify-between border-b border-[var(--acc)]/12 px-5 py-4 dark:border-white/10">
           <div>
             <h3 className="text-[16px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
               Impor PDF Naskah &amp; Kartu Soal
             </h3>
-            <p className="text-[14px] text-[#587078] dark:text-[#98AEB6]">
+            <p className="text-[12px] text-[#587078] dark:text-[#98AEB6]">
               Otomatis mengenali identitas mapel/kelas, Indikator/TP, level kognitif L1–L3 (C1–C6), kunci jawaban, dan bobot poin.
             </p>
           </div>
@@ -443,14 +443,14 @@ export function PdfQuestionImportModal({
         <div className="flex-1 space-y-4 overflow-y-auto px-5 py-4">
           {/* Format Mode Switcher */}
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-[13px] font-semibold text-[#587078] dark:text-[#98AEB6]">
+            <span className="text-[11.5px] font-semibold text-[#587078] dark:text-[#98AEB6]">
               Jenis Dokumen PDF
             </span>
             <div className="inline-flex rounded-full bg-slate-200/70 p-0.5 dark:bg-white/[0.08]">
               <button
                 type="button"
                 onClick={() => setFormatMode('auto')}
-                className={`rounded-full px-3 py-1 text-[13px] font-semibold transition-all ${
+                className={`rounded-full px-3 py-1 text-[11.5px] font-semibold transition-all ${
                   formatMode === 'auto'
                     ? 'bg-white text-[#1B2B31] shadow-xs dark:bg-[#1E2E35] dark:text-[#EAF2F4]'
                     : 'text-[#587078] hover:text-[#1B2B31] dark:text-[#98AEB6]'
@@ -461,9 +461,9 @@ export function PdfQuestionImportModal({
               <button
                 type="button"
                 onClick={() => setFormatMode('kartu-soal')}
-                className={`rounded-full px-3 py-1 text-[13px] font-semibold transition-all ${
+                className={`rounded-full px-3 py-1 text-[11.5px] font-semibold transition-all ${
                   formatMode === 'kartu-soal'
-                    ? 'bg-white text-[#0B5E68] shadow-xs dark:bg-[#1E2E35] dark:text-[#67D4DF]'
+                    ? 'bg-white text-[var(--acc)] shadow-xs dark:bg-[#1E2E35] dark:text-[var(--acc-ink-dark)]'
                     : 'text-[#587078] hover:text-[#1B2B31] dark:text-[#98AEB6]'
                 }`}
               >
@@ -473,15 +473,15 @@ export function PdfQuestionImportModal({
           </div>
 
           {/* Upload & Target Config */}
-          <div className="grid gap-3 rounded-[16px] border border-[#0B5E68]/18 bg-white/80 p-4 dark:border-white/12 dark:bg-[#162730] sm:grid-cols-4">
+          <div className="grid gap-3 rounded-[16px] border border-[var(--acc)]/18 bg-white/80 p-4 dark:border-white/12 dark:bg-[#162730] sm:grid-cols-4">
             <div className="space-y-1">
-              <label className="text-[13px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
+              <label className="text-[11.5px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
                 Mata Pelajaran
               </label>
               <select
                 value={targetSubject}
                 onChange={(e) => setTargetSubject(e.target.value)}
-                className="sg-input h-9 w-full rounded-[9px] px-2.5 text-[14px]"
+                className="sg-input h-9 w-full rounded-[9px] px-2.5 text-[12.5px]"
               >
                 {subjects.map((s) => (
                   <option key={s.id} value={s.name}>
@@ -491,13 +491,13 @@ export function PdfQuestionImportModal({
               </select>
             </div>
             <div className="space-y-1">
-              <label className="text-[13px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
+              <label className="text-[11.5px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
                 Kelas
               </label>
               <select
                 value={targetClass}
                 onChange={(e) => setTargetClass(e.target.value)}
-                className="sg-input h-9 w-full rounded-[9px] px-2.5 text-[14px]"
+                className="sg-input h-9 w-full rounded-[9px] px-2.5 text-[12.5px]"
               >
                 {classes.map((c) => (
                   <option key={c.id} value={c.name}>
@@ -507,7 +507,7 @@ export function PdfQuestionImportModal({
               </select>
             </div>
             <div className="space-y-1">
-              <label className="text-[13px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
+              <label className="text-[11.5px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
                 Poin Default / Soal
               </label>
               <input
@@ -518,7 +518,7 @@ export function PdfQuestionImportModal({
                 onChange={(e) =>
                   setDefaultPoints(Math.max(1, Math.min(100, Number(e.target.value) || 10)))
                 }
-                className="sg-input h-9 w-full rounded-[9px] px-2.5 font-mono text-[14px] font-semibold"
+                className="sg-input h-9 w-full rounded-[9px] px-2.5 font-mono text-[12.5px] font-semibold"
               />
             </div>
             <div className="flex flex-col justify-end">
@@ -537,7 +537,7 @@ export function PdfQuestionImportModal({
                 type="button"
                 disabled={extracting}
                 onClick={() => fileInputRef.current?.click()}
-                className="sg-btn-import inline-flex h-9 w-full items-center justify-center gap-1.5 px-3.5 text-[14px] font-semibold whitespace-nowrap shrink-0 disabled:opacity-60"
+                className="sg-btn-import inline-flex h-9 w-full items-center justify-center gap-1.5 px-3.5 text-[12px] font-semibold whitespace-nowrap shrink-0 disabled:opacity-60"
               >
                 {extracting ? (
                   <>
@@ -555,12 +555,12 @@ export function PdfQuestionImportModal({
           </div>
 
           {/* Collapsible Optional Manual TP Reference */}
-          <div className="rounded-[14px] border border-[#0B5E68]/16 bg-white/70 px-3.5 py-2.5 dark:border-white/10 dark:bg-white/[0.03]">
+          <div className="rounded-[14px] border border-[var(--acc)]/16 bg-white/70 px-3.5 py-2.5 dark:border-white/10 dark:bg-white/[0.03]">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <button
                 type="button"
                 onClick={() => setShowTpSection((v) => !v)}
-                className="inline-flex items-center gap-2 text-left text-[14px] font-semibold text-[#0B5962] dark:text-[#8DE2EB]"
+                className="inline-flex items-center gap-2 text-left text-[12px] font-semibold text-[#0B5962] dark:text-[#8DE2EB]"
               >
                 <FileText className="h-3.5 w-3.5 shrink-0" strokeWidth={1.85} />
                 <span>
@@ -577,7 +577,7 @@ export function PdfQuestionImportModal({
                 <button
                   type="button"
                   onClick={handleApplyPrimaryTpToEmpty}
-                  className="sg-btn-secondary inline-flex h-7 items-center gap-1 px-2.5 text-[13px] font-semibold whitespace-nowrap shrink-0"
+                  className="sg-btn-secondary inline-flex h-7 items-center gap-1 px-2.5 text-[11px] font-semibold whitespace-nowrap shrink-0"
                 >
                   <span>Cocokkan TP ke Soal Kosong</span>
                 </button>
@@ -585,7 +585,7 @@ export function PdfQuestionImportModal({
             </div>
 
             {showTpSection && (
-              <div className="mt-2.5 space-y-2 border-t border-[#0B5E68]/10 pt-2.5 dark:border-white/10">
+              <div className="mt-2.5 space-y-2 border-t border-[var(--acc)]/10 pt-2.5 dark:border-white/10">
                 <div className="flex flex-wrap items-center gap-2">
                   <input
                     ref={tpFileInputRef}
@@ -602,7 +602,7 @@ export function PdfQuestionImportModal({
                     type="button"
                     disabled={extracting}
                     onClick={() => tpFileInputRef.current?.click()}
-                    className="sg-btn-soft inline-flex h-7 items-center gap-1.5 px-2.5 text-[13px] font-semibold whitespace-nowrap shrink-0 disabled:opacity-50"
+                    className="sg-btn-soft inline-flex h-7 items-center gap-1.5 px-2.5 text-[11px] font-semibold whitespace-nowrap shrink-0 disabled:opacity-50"
                   >
                     <FileUp className="h-3 w-3" strokeWidth={1.85} />
                     <span>{tpFileName ? 'Ganti PDF Daftar TP' : 'Unggah PDF Daftar TP (Opsional)'}</span>
@@ -614,7 +614,7 @@ export function PdfQuestionImportModal({
                         setTpFileName('');
                         setTpPdfBase64('');
                       }}
-                      className="sg-btn-secondary inline-flex h-7 items-center gap-1 px-2.5 text-[13px] font-semibold whitespace-nowrap shrink-0"
+                      className="sg-btn-secondary inline-flex h-7 items-center gap-1 px-2.5 text-[11px] font-semibold whitespace-nowrap shrink-0"
                     >
                       <X className="h-3 w-3" strokeWidth={2} />
                       <span>Hapus {tpFileName}</span>
@@ -626,21 +626,21 @@ export function PdfQuestionImportModal({
                   value={tpText}
                   onChange={(e) => handleTpTextChange(e.target.value)}
                   placeholder={'Opsional: tulis/tempel daftar TP manual (1 baris = 1 TP). Jika dikosongkan, sistem membaca TP langsung dari kartu soal pada PDF.'}
-                  className="sg-input w-full rounded-[10px] px-3 py-2 text-[14px] leading-relaxed"
+                  className="sg-input w-full rounded-[10px] px-3 py-2 text-[12px] leading-relaxed"
                 />
               </div>
             )}
           </div>
 
           {selectedFileName && !extracting && (
-            <p className="text-[14px] text-[#587078] dark:text-[#98AEB6]">
+            <p className="text-[12px] text-[#587078] dark:text-[#98AEB6]">
               Berkas aktif:{' '}
               <strong className="text-[#1B2B31] dark:text-[#EAF2F4]">{selectedFileName}</strong>
               {detectedMetaLabel && (
                 <>
                   {' '}
                   <span aria-hidden="true">·</span> Terdeteksi:{' '}
-                  <span className="font-semibold text-[#0B5E68] dark:text-[#67D4DF]">
+                  <span className="font-semibold text-[var(--acc)] dark:text-[var(--acc-ink-dark)]">
                     {detectedMetaLabel}
                   </span>
                 </>
@@ -649,22 +649,22 @@ export function PdfQuestionImportModal({
           )}
 
           {detectedNote && (
-            <div className="flex items-start gap-2 rounded-[12px] border border-sky-500/25 bg-sky-50 px-3.5 py-2.5 text-[14px] font-medium text-sky-900 dark:border-sky-400/30 dark:bg-sky-500/16 dark:text-sky-100">
+            <div className="flex items-start gap-2 rounded-[12px] border border-sky-500/25 bg-sky-50 px-3.5 py-2.5 text-[12px] font-medium text-sky-900 dark:border-sky-400/30 dark:bg-sky-500/16 dark:text-sky-100">
               <Wand2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-700 dark:text-sky-300" />
               <span>{detectedNote}</span>
             </div>
           )}
 
           {errorMsg && (
-            <div className="rounded-[12px] border border-rose-500/25 bg-rose-50 px-3.5 py-2.5 text-[14px] font-semibold text-rose-700 dark:border-rose-400/30 dark:bg-rose-500/16 dark:text-rose-200">
+            <div className="rounded-[12px] border border-rose-500/25 bg-rose-50 px-3.5 py-2.5 text-[12px] font-semibold text-rose-700 dark:border-rose-400/30 dark:bg-rose-500/16 dark:text-rose-200">
               {errorMsg}
             </div>
           )}
 
           {/* Extracted Editor Header */}
           {drafts.length > 0 && (
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-[12px] bg-[#0B5E68]/10 px-3.5 py-2.5 dark:bg-[#25A4B2]/16">
-              <div className="flex flex-wrap items-center gap-3 text-[14px] font-semibold text-[#0B5962] dark:text-[#8DE2EB] tabular-nums">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-[12px] bg-[var(--acc)]/10 px-3.5 py-2.5 dark:bg-[var(--acc-dark)]/16">
+              <div className="flex flex-wrap items-center gap-3 text-[12px] font-semibold text-[#0B5962] dark:text-[#8DE2EB] tabular-nums">
                 <span>{drafts.length} butir soal siap diedit</span>
                 <span aria-hidden="true">·</span>
                 <span>Total Poin Maksimal: {totalPoints} poin</span>
@@ -673,7 +673,7 @@ export function PdfQuestionImportModal({
                 <button
                   type="button"
                   onClick={handleBalance100}
-                  className="sg-btn-soft inline-flex h-8 items-center gap-1 px-3 text-[13px] font-semibold whitespace-nowrap shrink-0"
+                  className="sg-btn-soft inline-flex h-8 items-center gap-1 px-3 text-[11.5px] font-semibold whitespace-nowrap shrink-0"
                 >
                   <Scale className="h-3 w-3" strokeWidth={1.9} />
                   <span>Seimbangkan Total 100 Poin</span>
@@ -681,7 +681,7 @@ export function PdfQuestionImportModal({
                 <button
                   type="button"
                   onClick={handleAddBlank}
-                  className="sg-btn-soft inline-flex h-8 items-center gap-1 px-3 text-[13px] font-semibold whitespace-nowrap shrink-0"
+                  className="sg-btn-soft inline-flex h-8 items-center gap-1 px-3 text-[11.5px] font-semibold whitespace-nowrap shrink-0"
                 >
                   <Plus className="h-3 w-3" strokeWidth={2} />
                   <span>Tambah Manual</span>
@@ -692,12 +692,12 @@ export function PdfQuestionImportModal({
 
           {/* Editable Question List */}
           {drafts.length === 0 && !extracting ? (
-            <div className="rounded-[16px] border border-dashed border-[#0B5E68]/30 bg-white/55 px-6 py-10 text-center dark:border-white/15 dark:bg-white/[0.03]">
-              <FileUp className="mx-auto h-9 w-9 text-[#0B5E68] dark:text-[#67D4DF]" strokeWidth={1.6} />
+            <div className="rounded-[16px] border border-dashed border-[var(--acc)]/30 bg-white/55 px-6 py-10 text-center dark:border-white/15 dark:bg-white/[0.03]">
+              <FileUp className="mx-auto h-9 w-9 text-[var(--acc)] dark:text-[var(--acc-ink-dark)]" strokeWidth={1.6} />
               <p className="mt-2.5 text-[14px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                 Siap Mengimpor Naskah atau Kartu Soal PDF
               </p>
-              <p className="mx-auto mt-1 max-w-md text-[14px] text-[#587078] dark:text-[#98AEB6]">
+              <p className="mx-auto mt-1 max-w-md text-[12.5px] text-[#587078] dark:text-[#98AEB6]">
                 Klik &ldquo;Pilih PDF Soal&rdquo; — sistem otomatis membaca tabel Kartu Soal (mapel, kelas, indikator/TP, level kognitif L1–L3, kunci jawaban, dan skor) agar siap diedit sebelum masuk Bank Soal.
               </p>
             </div>
@@ -710,7 +710,7 @@ export function PdfQuestionImportModal({
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex h-6 items-center rounded-md bg-[#0B5E68]/12 px-2 font-mono text-[13px] font-bold text-[#0B5962] dark:bg-[#25A4B2]/20 dark:text-[#7CE0EA]">
+                      <span className="inline-flex h-6 items-center rounded-md bg-[var(--acc)]/12 px-2 font-mono text-[11.5px] font-bold text-[#0B5962] dark:bg-[var(--acc-dark)]/20 dark:text-[#7CE0EA]">
                         Soal {idx + 1}
                       </span>
                       <select
@@ -724,7 +724,7 @@ export function PdfQuestionImportModal({
                             )
                           )
                         }
-                        className="sg-input h-7 rounded-md px-2 text-[13px]"
+                        className="sg-input h-7 rounded-md px-2 text-[11.5px]"
                       >
                         <option value="Mudah">Mudah</option>
                         <option value="Sedang">Sedang</option>
@@ -733,7 +733,7 @@ export function PdfQuestionImportModal({
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <label className="flex items-center gap-1.5 text-[13px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
+                      <label className="flex items-center gap-1.5 text-[11.5px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
                         <span>Poin:</span>
                         <input
                           type="number"
@@ -755,7 +755,7 @@ export function PdfQuestionImportModal({
                               )
                             )
                           }
-                          className="sg-input h-7 w-16 rounded-md px-2 text-center font-mono text-[14px] font-bold"
+                          className="sg-input h-7 w-16 rounded-md px-2 text-center font-mono text-[12px] font-bold"
                         />
                       </label>
                       <button
@@ -773,7 +773,7 @@ export function PdfQuestionImportModal({
 
                   {/* Pemetaan TP */}
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[13px] font-semibold text-[#587078] dark:text-[#98AEB6]">
+                    <span className="text-[11px] font-semibold text-[#587078] dark:text-[#98AEB6]">
                       TP Soal:
                     </span>
                     {tpCatalog.length > 0 && (
@@ -789,7 +789,7 @@ export function PdfQuestionImportModal({
                             );
                           }
                         }}
-                        className="sg-input h-7 max-w-[260px] rounded-md px-2 text-[13px]"
+                        className="sg-input h-7 max-w-[260px] rounded-md px-2 text-[11.5px]"
                       >
                         <option value="__custom__">Pilih dari Daftar TP...</option>
                         {tpCatalog.map((tpItem, tpIdx) => (
@@ -810,7 +810,7 @@ export function PdfQuestionImportModal({
                         )
                       }
                       placeholder="Redaksi Tujuan Pembelajaran (TP)"
-                      className="sg-input h-7 min-w-[220px] flex-1 rounded-md px-2.5 text-[13px]"
+                      className="sg-input h-7 min-w-[220px] flex-1 rounded-md px-2.5 text-[11.5px]"
                     />
                   </div>
 
@@ -825,7 +825,7 @@ export function PdfQuestionImportModal({
                       )
                     }
                     placeholder="Tulis pertanyaan..."
-                    className="sg-input w-full rounded-[9px] px-3 py-2 text-[14px]"
+                    className="sg-input w-full rounded-[9px] px-3 py-2 text-[12.5px]"
                   />
 
                   <div className="grid gap-2 sm:grid-cols-2">
@@ -851,7 +851,7 @@ export function PdfQuestionImportModal({
                           }
                           className="accent-emerald-600"
                         />
-                        <span className="font-mono text-[13px] font-bold">
+                        <span className="font-mono text-[11.5px] font-bold">
                           {OPTION_LETTERS[oIdx]}
                         </span>
                         <input
@@ -873,7 +873,7 @@ export function PdfQuestionImportModal({
                             )
                           }
                           placeholder={`Opsi ${OPTION_LETTERS[oIdx]}`}
-                          className="sg-bare-input h-7 flex-1 bg-transparent text-[14px]"
+                          className="sg-bare-input h-7 flex-1 bg-transparent text-[12px]"
                         />
                       </label>
                     ))}
@@ -884,8 +884,8 @@ export function PdfQuestionImportModal({
           )}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#0B5E68]/12 px-5 py-3.5 dark:border-white/10">
-          <span className="text-[13px] text-[#587078] dark:text-[#98AEB6]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--acc)]/12 px-5 py-3.5 dark:border-white/10">
+          <span className="text-[11.5px] text-[#587078] dark:text-[#98AEB6]">
             Kunci hijau menandakan jawaban benar. Daftar TP &amp; bobot poin tersinkron otomatis ke asesmen dan rapor.
           </span>
           <div className="flex flex-wrap items-center gap-2">
@@ -893,7 +893,7 @@ export function PdfQuestionImportModal({
               type="button"
               disabled={extracting || saving}
               onClick={onClose}
-              className="sg-btn-secondary h-9 px-4 text-[14px] font-semibold"
+              className="sg-btn-secondary h-9 px-4 text-[12.5px] font-semibold"
             >
               Batal
             </button>
@@ -902,7 +902,7 @@ export function PdfQuestionImportModal({
                 type="button"
                 disabled={extracting || saving || drafts.length === 0}
                 onClick={() => void runAction(true)}
-                className="sg-btn-soft inline-flex h-9 items-center gap-1.5 px-4 text-[14px] font-semibold whitespace-nowrap shrink-0 disabled:opacity-45"
+                className="sg-btn-soft inline-flex h-9 items-center gap-1.5 px-4 text-[12.5px] font-semibold whitespace-nowrap shrink-0 disabled:opacity-45"
               >
                 <span>{secondaryActionLabel}</span>
               </button>
@@ -911,7 +911,7 @@ export function PdfQuestionImportModal({
               type="button"
               disabled={extracting || saving || drafts.length === 0}
               onClick={() => void runAction(false)}
-              className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-5 text-[14px] font-bold text-white whitespace-nowrap shrink-0 disabled:opacity-45"
+              className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-5 text-[12.5px] font-bold text-white whitespace-nowrap shrink-0 disabled:opacity-45"
             >
               <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2} />
               <span>{saving ? 'Menyimpan...' : primaryActionLabel}</span>

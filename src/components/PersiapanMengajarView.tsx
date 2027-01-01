@@ -534,7 +534,7 @@ export function PersiapanMengajarView({
   return (
     <div className="space-y-3">
       {savedToast && (
-        <div className="flex items-center justify-end gap-2 px-0.5 text-[14px] text-[#587078] dark:text-[#98AEB6]">
+        <div className="flex items-center justify-end gap-2 px-0.5 text-[12px] text-[#587078] dark:text-[#98AEB6]">
           <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-700 dark:text-emerald-300">
             <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2} />
             {savedToast}
@@ -582,7 +582,7 @@ export function PersiapanMengajarView({
           <div className="space-y-5">
             <div className="grid min-w-0 gap-3 sm:grid-cols-3">
               <div className="min-w-0">
-                <label className="mb-1.5 block text-[14px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
+                <label className="mb-1.5 block text-[12px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
                   Kelas
                 </label>
                 <select
@@ -601,7 +601,7 @@ export function PersiapanMengajarView({
                 </select>
               </div>
               <div className="min-w-0">
-                <label className="mb-1.5 block text-[14px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
+                <label className="mb-1.5 block text-[12px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
                   Mata Pelajaran
                 </label>
                 <select
@@ -620,7 +620,7 @@ export function PersiapanMengajarView({
                 </select>
               </div>
               <div className="min-w-0">
-                <label className="mb-1.5 block text-[14px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
+                <label className="mb-1.5 block text-[12px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
                   Alokasi Waktu
                 </label>
                 <input
@@ -637,7 +637,7 @@ export function PersiapanMengajarView({
             </div>
 
             <div>
-              <label className="mb-1.5 block text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+              <label className="mb-1.5 block text-[13px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                 Materi apa yang akan diajarkan?
               </label>
               <textarea
@@ -655,7 +655,7 @@ export function PersiapanMengajarView({
             {aiError && (
               <div
                 role="alert"
-                className="flex items-center gap-2 rounded-[12px] bg-rose-50 px-3.5 py-2.5 text-[14px] text-rose-700 dark:bg-rose-500/15 dark:text-rose-200"
+                className="flex items-center gap-2 rounded-[12px] bg-rose-50 px-3.5 py-2.5 text-[12.5px] text-rose-700 dark:bg-rose-500/15 dark:text-rose-200"
               >
                 <AlertCircle className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                 <span>{aiError}</span>
@@ -675,7 +675,7 @@ export function PersiapanMengajarView({
                       setStep(2);
                     }
                   }}
-                  className="sg-btn-soft inline-flex h-9 items-center gap-1.5 px-4 text-[14px] font-semibold"
+                  className="sg-btn-soft inline-flex h-9 items-center gap-1.5 px-4 text-[12.5px] font-semibold"
                 >
                   <span>{activePrep ? 'Lanjut Edit' : 'Tulis Manual'}</span>
                   <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
@@ -686,7 +686,7 @@ export function PersiapanMengajarView({
                   type="button"
                   disabled={aiLoading}
                   onClick={() => void handleGenerateDeepLearningPlan()}
-                  className="sg-btn-ai inline-flex h-9 items-center gap-1.5 px-4 text-[14px] font-semibold disabled:opacity-60"
+                  className="sg-btn-ai inline-flex h-9 items-center gap-1.5 px-4 text-[12.5px] font-semibold disabled:opacity-60"
                 >
                   <Wand2 className="h-3.5 w-3.5" strokeWidth={1.75} />
                   <span>
@@ -705,9 +705,9 @@ export function PersiapanMengajarView({
         {/* STEP 2: TUJUAN & KEGIATAN */}
         {step === 2 && (
           <div className="space-y-4">
-            <div className="flex flex-wrap items-start justify-between gap-3 rounded-[14px] bg-[#0B5E68]/[0.045] px-4 py-3 dark:bg-white/[0.045]">
+            <div className="flex flex-wrap items-start justify-between gap-3 rounded-[14px] bg-[var(--acc)]/[0.045] px-4 py-3 dark:bg-white/[0.045]">
               <div className="min-w-0 flex-1">
-                <p className="text-[13px] font-semibold text-[#0B5E68] dark:text-[#67D4DF]">
+                <p className="text-[11.5px] font-semibold text-[var(--acc)] dark:text-[var(--acc-ink-dark)]">
                   {currentClass} · {currentSubject} · {currentTime}
                 </p>
                 <p className="mt-0.5 break-words text-[16px] font-bold leading-snug text-[#1B2B31] dark:text-[#EAF2F4]">
@@ -718,7 +718,7 @@ export function PersiapanMengajarView({
                 type="button"
                 disabled={aiLoading}
                 onClick={() => void handleGenerateDeepLearningPlan()}
-                className="sg-btn-ai inline-flex h-9 shrink-0 items-center gap-1.5 px-3.5 text-[14px] font-semibold disabled:opacity-60"
+                className="sg-btn-ai inline-flex h-9 shrink-0 items-center gap-1.5 px-3.5 text-[12.5px] font-semibold disabled:opacity-60"
               >
                 <Wand2 className="h-3.5 w-3.5" strokeWidth={1.75} />
                 {aiLoading ? 'Menyusun...' : 'Susun Ulang AI'}
@@ -728,7 +728,7 @@ export function PersiapanMengajarView({
             {aiError && (
               <div
                 role="alert"
-                className="flex items-center gap-2 rounded-[12px] bg-rose-50 px-3.5 py-2 text-[14px] text-rose-700 dark:bg-rose-500/15 dark:text-rose-200"
+                className="flex items-center gap-2 rounded-[12px] bg-rose-50 px-3.5 py-2 text-[12.5px] text-rose-700 dark:bg-rose-500/15 dark:text-rose-200"
               >
                 <AlertCircle className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                 <span>{aiError}</span>
@@ -736,7 +736,7 @@ export function PersiapanMengajarView({
             )}
 
             <div>
-              <label className="mb-1.5 block text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+              <label className="mb-1.5 block text-[13px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                 Tujuan Pembelajaran
               </label>
               <textarea
@@ -752,7 +752,7 @@ export function PersiapanMengajarView({
             </div>
 
             <div>
-              <label className="mb-1.5 block text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+              <label className="mb-1.5 block text-[13px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                 Alur Kegiatan Pembelajaran
               </label>
               <textarea
@@ -772,7 +772,7 @@ export function PersiapanMengajarView({
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="sg-btn-secondary inline-flex h-9 items-center gap-1.5 px-3.5 text-[14px] font-semibold"
+                  className="sg-btn-secondary inline-flex h-9 items-center gap-1.5 px-3.5 text-[12.5px] font-semibold"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.9} />
                   <span>Ubah Materi</span>
@@ -783,7 +783,7 @@ export function PersiapanMengajarView({
                   <button
                     type="button"
                     onClick={() => setStep(3)}
-                    className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[14px] font-semibold text-white"
+                    className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[12.5px] font-semibold text-white"
                   >
                     <span>Lanjut: Kesiapan</span>
                     <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
@@ -793,7 +793,7 @@ export function PersiapanMengajarView({
                     type="button"
                     disabled={!aiMateri.trim()}
                     onClick={handleSaveManual}
-                    className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[14px] font-semibold text-white disabled:opacity-50"
+                    className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[12.5px] font-semibold text-white disabled:opacity-50"
                   >
                     <span>Simpan &amp; Lanjut</span>
                     <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
@@ -809,9 +809,9 @@ export function PersiapanMengajarView({
           <div className="space-y-5">
             {activePrep ? (
               <>
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] bg-[#0B5E68]/[0.045] px-4 py-3 dark:bg-white/[0.045]">
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] bg-[var(--acc)]/[0.045] px-4 py-3 dark:bg-white/[0.045]">
                   <div className="min-w-0 flex-1">
-                    <p className="text-[13px] font-semibold text-[#0B5E68] dark:text-[#67D4DF]">
+                    <p className="text-[11.5px] font-semibold text-[var(--acc)] dark:text-[var(--acc-ink-dark)]">
                       {activePrep.className} · {activePrep.subject} · {activePrep.timeSlot}
                     </p>
                     <p className="mt-0.5 break-words text-[16px] font-bold leading-snug text-[#1B2B31] dark:text-[#EAF2F4]">
@@ -832,13 +832,13 @@ export function PersiapanMengajarView({
 
                 <div>
                   <div className="mb-2 flex items-center justify-between gap-2">
-                    <h3 className="text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+                    <h3 className="text-[13.5px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                       Daftar Kesiapan Media ({doneCheckCount}/{activePrep.mediaChecklist.length})
                     </h3>
                     <button
                       type="button"
                       onClick={() => onNavigate('daftar-hadir')}
-                      className="text-[14px] font-semibold text-[#0B5E68] hover:underline dark:text-[#67D4DF]"
+                      className="text-[12px] font-semibold text-[var(--acc)] hover:underline dark:text-[var(--acc-ink-dark)]"
                     >
                       Buka Daftar Hadir →
                     </button>
@@ -850,11 +850,11 @@ export function PersiapanMengajarView({
                         <button
                           type="button"
                           onClick={() => toggleChecklist(item.id)}
-                          className="flex w-full items-start gap-2.5 rounded-[10px] px-2.5 py-1.5 text-left text-[15px] transition-colors hover:bg-[#0B5E68]/[0.05] dark:hover:bg-white/[0.05]"
+                          className="flex w-full items-start gap-2.5 rounded-[10px] px-2.5 py-1.5 text-left text-[13px] transition-colors hover:bg-[var(--acc)]/[0.05] dark:hover:bg-white/[0.05]"
                         >
                           {item.done ? (
                             <CheckSquare
-                              className="mt-0.5 h-4 w-4 shrink-0 text-[#0B5E68] dark:text-[#25A4B2]"
+                              className="mt-0.5 h-4 w-4 shrink-0 text-[var(--acc)] dark:text-[var(--acc-dark)]"
                               strokeWidth={1.85}
                             />
                           ) : (
@@ -889,12 +889,12 @@ export function PersiapanMengajarView({
                         }
                       }}
                       placeholder="Tambah item kesiapan lain..."
-                      className={`${SHEET_FIELD_CLASS} min-w-0 flex-1 py-2 text-[15px]`}
+                      className={`${SHEET_FIELD_CLASS} min-w-0 flex-1 py-2 text-[13px]`}
                     />
                     <button
                       type="button"
                       onClick={addChecklistItem}
-                      className="inline-flex h-9 shrink-0 items-center gap-1 rounded-full bg-[#0B5E68]/12 px-3.5 text-[14px] font-semibold text-[#0B5E68] hover:bg-[#0B5E68]/20 dark:bg-[#25A4B2]/20 dark:text-[#67D4DF]"
+                      className="inline-flex h-9 shrink-0 items-center gap-1 rounded-full bg-[var(--acc)]/12 px-3.5 text-[12px] font-semibold text-[var(--acc)] hover:bg-[var(--acc)]/20 dark:bg-[var(--acc-dark)]/20 dark:text-[var(--acc-ink-dark)]"
                     >
                       <Plus className="h-3.5 w-3.5" strokeWidth={2} />
                       Tambah
@@ -903,27 +903,27 @@ export function PersiapanMengajarView({
                 </div>
 
                 {activePrep.deepLearningPlan && (
-                  <div className="border-t border-[#0B5E68]/[0.09] pt-4 dark:border-white/[0.08]">
+                  <div className="border-t border-[var(--acc)]/[0.09] pt-4 dark:border-white/[0.08]">
                     <div className="mb-2 flex items-center justify-between gap-2">
-                      <h3 className="text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+                      <h3 className="text-[13.5px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                         Ringkasan RPM
                       </h3>
                       <button
                         type="button"
                         onClick={() => handleOpenPreview('pdf')}
-                        className="inline-flex items-center gap-1 text-[14px] font-semibold text-[#0B5E68] hover:underline dark:text-[#67D4DF]"
+                        className="inline-flex items-center gap-1 text-[12px] font-semibold text-[var(--acc)] hover:underline dark:text-[var(--acc-ink-dark)]"
                       >
                         <Eye className="h-3.5 w-3.5" strokeWidth={1.75} />
                         Pratinjau A4
                       </button>
                     </div>
-                    <div className="space-y-3 rounded-[14px] bg-[#0B5E68]/[0.04] p-4 text-[15px] leading-relaxed text-[#2B3D4E] dark:bg-white/[0.04] dark:text-[#C8DCE2]">
+                    <div className="space-y-3 rounded-[14px] bg-[var(--acc)]/[0.04] p-4 text-[13px] leading-relaxed text-[#2B3D4E] dark:bg-white/[0.04] dark:text-[#C8DCE2]">
                       {activePrep.deepLearningPlan.dimensiProfilLulusan?.length > 0 && (
                         <div className="flex flex-wrap gap-1.5">
                           {activePrep.deepLearningPlan.dimensiProfilLulusan.map((dim) => (
                             <span
                               key={dim}
-                              className="rounded-full bg-[#0B5E68]/[0.09] px-2.5 py-0.5 text-[13px] font-medium text-[#0B5E68] dark:bg-[#25A4B2]/[0.16] dark:text-[#7CE0EA]"
+                              className="rounded-full bg-[var(--acc)]/[0.09] px-2.5 py-0.5 text-[11.5px] font-medium text-[#0B5E68] dark:bg-[var(--acc-dark)]/[0.16] dark:text-[#7CE0EA]"
                             >
                               {dim}
                             </span>
@@ -931,7 +931,7 @@ export function PersiapanMengajarView({
                         </div>
                       )}
                       <div>
-                        <p className="text-[13px] font-semibold uppercase tracking-[0.04em] text-[#587078] dark:text-[#98AEB6]">
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#587078] dark:text-[#98AEB6]">
                           Prinsip Pembelajaran
                         </p>
                         <p className="mt-0.5 break-words">
@@ -939,7 +939,7 @@ export function PersiapanMengajarView({
                         </p>
                       </div>
                       <div>
-                        <p className="text-[13px] font-semibold uppercase tracking-[0.04em] text-[#587078] dark:text-[#98AEB6]">
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#587078] dark:text-[#98AEB6]">
                           Asesmen Formatif
                         </p>
                         <p className="mt-0.5 whitespace-pre-line break-words">
@@ -957,7 +957,7 @@ export function PersiapanMengajarView({
                     <button
                       type="button"
                       onClick={() => setStep(2)}
-                      className="sg-btn-secondary inline-flex h-9 items-center gap-1.5 px-3.5 text-[14px] font-semibold"
+                      className="sg-btn-secondary inline-flex h-9 items-center gap-1.5 px-3.5 text-[12.5px] font-semibold"
                     >
                       <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.9} />
                       <span>Kembali</span>
@@ -967,7 +967,7 @@ export function PersiapanMengajarView({
                     <button
                       type="button"
                       onClick={() => onStartJournalFromPrep(activePrep)}
-                      className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[14px] font-semibold text-white"
+                      className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[12.5px] font-semibold text-white"
                     >
                       <BookOpenCheck className="h-3.5 w-3.5" strokeWidth={1.75} />
                       <span>{activePrep.linkedJournalId ? 'Lihat Jurnal' : 'Isi Jurnal Mengajar'}</span>
@@ -983,7 +983,7 @@ export function PersiapanMengajarView({
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="sg-glass-teal mt-4 inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[14px] font-semibold text-white"
+                  className="sg-glass-teal mt-4 inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[12.5px] font-semibold text-white"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.9} />
                   <span>Kembali ke Langkah 1</span>

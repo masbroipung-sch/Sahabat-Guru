@@ -4,8 +4,8 @@ import { RpmRubricTable, RpmStructure } from '../types';
 import { UnderlineTabs } from './ScheduleShared';
 
 const INPUT_CLASS =
-  'sg-input w-full rounded-[10px] px-3 py-2 text-[14px]';
-const LABEL_CLASS = 'mb-1 block text-[14px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]';
+  'sg-input w-full rounded-[10px] px-3 py-2 text-[12.5px]';
+const LABEL_CLASS = 'mb-1 block text-[12px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]';
 
 export function computeRubricRangeLabel(table: RpmRubricTable): string {
   const aspectCount = table.rows.length;
@@ -159,9 +159,9 @@ export function RpmEditorSection({
   };
 
   return (
-    <div className="sg-glass-colored space-y-3 rounded-[14px] bg-[#0B5E68]/10 p-3.5 dark:bg-[#25A4B2]/12">
+    <div className="sg-glass-colored space-y-3 rounded-[14px] bg-[var(--acc)]/10 p-3.5 dark:bg-[var(--acc-dark)]/12">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-[14px] font-bold text-[#0B5E68] dark:text-[#52C6D2]">
+        <p className="text-[12.5px] font-bold text-[var(--acc)] dark:text-[#52C6D2]">
           Struktur RPM (4 Bagian Inti + 4 Lampiran)
         </p>
         <div className="w-36">
@@ -170,7 +170,7 @@ export function RpmEditorSection({
             value={rpm.allocation}
             onChange={(e) => onChange({ ...rpm, allocation: e.target.value })}
             placeholder="2 x 35 menit"
-            className="sg-input w-full rounded-[8px] px-2.5 py-1 text-[14px]"
+            className="sg-input w-full rounded-[8px] px-2.5 py-1 text-[12px]"
           />
         </div>
       </div>
@@ -287,7 +287,7 @@ export function RpmEditorSection({
 
       {tab === 'asesmen' && (
         <div className="space-y-3">
-          <div className="sg-glass-colored rounded-[10px] bg-indigo-500/14 px-3 py-2 text-[13px] text-indigo-800 dark:bg-indigo-400/16 dark:text-indigo-200">
+          <div className="sg-glass-colored rounded-[10px] bg-indigo-500/14 px-3 py-2 text-[11.5px] text-indigo-800 dark:bg-indigo-400/16 dark:text-indigo-200">
             Sesuai Permendikbudristek 21/2022: <strong>Asesmen Awal & Proses (AfL/AaL)</strong> tidak dimasukkan ke pengolahan nilai rapor; hanya <strong>Asesmen Akhir (AoL / Sumatif)</strong> yang menjadi bukti capaian rapor.
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -337,16 +337,16 @@ export function RpmEditorSection({
           {rpm.lampiran.rubrikTables.map((tb) => (
             <div key={tb.id} className="sg-glass rounded-[14px] p-3">
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[14px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">{tb.title}</span>
+                <span className="text-[12px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">{tb.title}</span>
                 <button
                   type="button"
                   onClick={() => addRubricRow(tb.id)}
-                  className="sg-btn-soft inline-flex h-7 items-center gap-1 px-2.5 text-[13px] font-semibold"
+                  className="sg-btn-soft inline-flex h-7 items-center gap-1 px-2.5 text-[11px] font-semibold"
                 >
                   <Plus className="h-3 w-3" strokeWidth={1.65} /> Tambah Aspek
                 </button>
               </div>
-              <p className="sg-glass-colored mb-2 rounded-[8px] bg-emerald-500/12 px-2.5 py-1.5 text-[13px] font-medium text-emerald-800 dark:bg-emerald-400/14 dark:text-emerald-200">
+              <p className="sg-glass-colored mb-2 rounded-[8px] bg-emerald-500/12 px-2.5 py-1.5 text-[11px] font-medium text-emerald-800 dark:bg-emerald-400/14 dark:text-emerald-200">
                 Otomatis: {computeRubricRangeLabel(tb)}
               </p>
               <div className="space-y-2">

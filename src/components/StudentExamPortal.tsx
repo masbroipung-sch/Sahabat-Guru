@@ -227,7 +227,7 @@ export function StudentExamPortal() {
               <p className="text-[14px] font-bold tracking-[-0.01em] text-[#1B2B31] dark:text-[#EAF2F4]">
                 Ruang Ujian Siswa
               </p>
-              <p className="text-[13px] text-[#587078] dark:text-[#98AEB6]">
+              <p className="text-[11.5px] text-[#587078] dark:text-[#98AEB6]">
                 Sahabat Guru · Asesmen Sumatif Online
               </p>
             </div>
@@ -235,10 +235,10 @@ export function StudentExamPortal() {
 
           {stage === 'exam' && session && (
             <div
-              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[15px] font-bold shadow-sm ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[13px] font-bold shadow-sm ${
                 secondsLeft <= 120
                   ? 'bg-rose-600 text-white'
-                  : 'bg-white text-[#0B5962] border border-[#0B5E68]/20 dark:bg-[#172830] dark:text-[#7CE0EA] dark:border-white/15'
+                  : 'bg-white text-[#0B5962] border border-[var(--acc)]/20 dark:bg-[#172830] dark:text-[#7CE0EA] dark:border-white/15'
               }`}
             >
               <Clock className="h-3.5 w-3.5" strokeWidth={2} />
@@ -254,7 +254,7 @@ export function StudentExamPortal() {
               <h1 className="text-[20px] font-bold tracking-[-0.02em] text-[#1B2B31] dark:text-[#EAF2F4]">
                 Masuk Sesi Ujian
               </h1>
-              <p className="text-[15px] text-[#587078] dark:text-[#98AEB6]">
+              <p className="text-[13px] text-[#587078] dark:text-[#98AEB6]">
                 Masukkan token ujian dari gurumu, lalu pilih namamu untuk mulai mengerjakan.
               </p>
             </div>
@@ -263,14 +263,14 @@ export function StudentExamPortal() {
               <div className="space-y-1.5">
                 <label
                   htmlFor="student-token-input"
-                  className="block text-[14px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]"
+                  className="block text-[12.5px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]"
                 >
                   Token Ujian
                 </label>
                 <div className="flex flex-col gap-2 sm:flex-row">
                   <div className="relative flex-1">
                     <KeyRound
-                      className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#0B5E68] dark:text-[#67D4DF]"
+                      className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--acc)] dark:text-[var(--acc-ink-dark)]"
                       strokeWidth={1.85}
                     />
                     <input
@@ -293,7 +293,7 @@ export function StudentExamPortal() {
                     type="button"
                     disabled={loadingToken}
                     onClick={() => void handleLookupToken()}
-                    className="sg-glass-teal h-12 shrink-0 rounded-full px-5 text-[15px] font-semibold text-white disabled:opacity-55"
+                    className="sg-glass-teal h-12 shrink-0 rounded-full px-5 text-[13.5px] font-semibold text-white disabled:opacity-55"
                   >
                     {loadingToken ? 'Mencari...' : 'Cek Token'}
                   </button>
@@ -301,30 +301,30 @@ export function StudentExamPortal() {
               </div>
 
               {errorMsg && (
-                <div className="flex items-start gap-2 rounded-[12px] border border-rose-500/25 bg-rose-500/10 px-3.5 py-2.5 text-[14px] font-medium text-rose-700 dark:text-rose-300">
+                <div className="flex items-start gap-2 rounded-[12px] border border-rose-500/25 bg-rose-500/10 px-3.5 py-2.5 text-[12.5px] font-medium text-rose-700 dark:text-rose-300">
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.85} />
                   <span>{errorMsg}</span>
                 </div>
               )}
 
               {session && (
-                <div className="space-y-4 rounded-[18px] border border-[#0B5E68]/20 bg-sky-50/90 p-4 dark:border-[#25A4B2]/30 dark:bg-[#162B34]">
+                <div className="space-y-4 rounded-[18px] border border-[var(--acc)]/20 bg-sky-50/90 p-4 dark:border-[var(--acc-dark)]/30 dark:bg-[#162B34]">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-md bg-[#0B5E68] px-2 py-0.5 text-[13px] font-bold text-white">
+                      <span className="rounded-md bg-[var(--acc)] px-2 py-0.5 text-[11px] font-bold text-white">
                         {session.kind === 'SAS' ? 'SAS' : session.shLabel || 'SH'}
                       </span>
-                      <span className="rounded-md bg-white px-2 py-0.5 text-[13px] font-semibold text-[#334A52] dark:bg-white/10 dark:text-[#C8DCE2]">
+                      <span className="rounded-md bg-white px-2 py-0.5 text-[11px] font-semibold text-[#334A52] dark:bg-white/10 dark:text-[#C8DCE2]">
                         {session.className}
                       </span>
-                      <span className="rounded-md bg-white px-2 py-0.5 text-[13px] font-semibold text-[#334A52] dark:bg-white/10 dark:text-[#C8DCE2]">
+                      <span className="rounded-md bg-white px-2 py-0.5 text-[11px] font-semibold text-[#334A52] dark:bg-white/10 dark:text-[#C8DCE2]">
                         {session.subject}
                       </span>
                     </div>
                     <h2 className="pt-1 text-[16px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                       {session.title}
                     </h2>
-                    <p className="text-[14px] text-[#4B636B] dark:text-[#A4B9C1]">
+                    <p className="text-[12px] text-[#4B636B] dark:text-[#A4B9C1]">
                       {session.questions.length} soal pilihan ganda · Durasi {session.durationMinutes} menit
                       {session.tpLabel ? ` · ${session.tpLabel}` : ''}
                     </p>
@@ -333,9 +333,9 @@ export function StudentExamPortal() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="student-name-select"
-                      className="flex items-center gap-1.5 text-[14px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]"
+                      className="flex items-center gap-1.5 text-[12.5px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]"
                     >
-                      <UserCheck className="h-4 w-4 text-[#0B5E68] dark:text-[#67D4DF]" strokeWidth={1.8} />
+                      <UserCheck className="h-4 w-4 text-[var(--acc)] dark:text-[var(--acc-ink-dark)]" strokeWidth={1.8} />
                       <span>Pilih Namamu</span>
                     </label>
                     <select
@@ -378,17 +378,17 @@ export function StudentExamPortal() {
           <main className="space-y-4">
             {/* Progress & Student Strip */}
             <div className="sg-glass-card rounded-[18px] px-4 py-3">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-[14px]">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[12px]">
                 <span className="font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
                   {selectedStudent?.name} · {session.className}
                 </span>
-                <span className="font-mono font-bold text-[#0B5E68] dark:text-[#67D4DF]">
+                <span className="font-mono font-bold text-[var(--acc)] dark:text-[var(--acc-ink-dark)]">
                   Terjawab {answeredCount}/{session.questions.length}
                 </span>
               </div>
               <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
                 <div
-                  className="h-full rounded-full bg-[#0B5E68] transition-all duration-300 dark:bg-[#4FD5F4]"
+                  className="h-full rounded-full bg-[var(--acc)] transition-all duration-300 dark:bg-[#4FD5F4]"
                   style={{
                     width: `${Math.round((answeredCount / session.questions.length) * 100)}%`,
                   }}
@@ -397,7 +397,7 @@ export function StudentExamPortal() {
             </div>
 
             {errorMsg && (
-              <div className="flex items-start gap-2 rounded-[12px] border border-rose-500/25 bg-rose-500/10 px-3.5 py-2.5 text-[14px] font-medium text-rose-700 dark:text-rose-300">
+              <div className="flex items-start gap-2 rounded-[12px] border border-rose-500/25 bg-rose-500/10 px-3.5 py-2.5 text-[12.5px] font-medium text-rose-700 dark:text-rose-300">
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.85} />
                 <span>{errorMsg}</span>
               </div>
@@ -405,7 +405,7 @@ export function StudentExamPortal() {
 
             {/* Question Card */}
             <div className="sg-glass-card rounded-[22px] p-5 sm:p-6">
-              <p className="text-[14px] font-bold uppercase tracking-[0.06em] text-[#0B5E68] dark:text-[#67D4DF]">
+              <p className="text-[12px] font-bold uppercase tracking-[0.06em] text-[var(--acc)] dark:text-[var(--acc-ink-dark)]">
                 Soal {currentIdx + 1} dari {session.questions.length}
               </p>
               <h2 className="mt-2 text-[17px] font-semibold leading-relaxed text-[#1B2B31] dark:text-[#EAF2F4] sm:text-[18px]">
@@ -422,12 +422,12 @@ export function StudentExamPortal() {
                       onClick={() => handleSelectOption(optIdx)}
                       className={`flex w-full items-center gap-3.5 rounded-[14px] border px-4 py-3.5 text-left transition-all ${
                         isSelected
-                          ? 'border-[#0B5E68] bg-[#0B5E68] text-white shadow-sm dark:border-[#4FD5F4] dark:bg-[#1E6A85]'
-                          : 'border-slate-200 bg-white text-[#1B2B31] hover:border-[#0B5E68]/45 hover:bg-sky-50/60 dark:border-white/12 dark:bg-[#1A2A32] dark:text-[#EAF2F4] dark:hover:border-[#4FD5F4]/45'
+                          ? 'border-[var(--acc)] bg-[var(--acc)] text-white shadow-sm dark:border-[#4FD5F4] dark:bg-[#1E6A85]'
+                          : 'border-slate-200 bg-white text-[#1B2B31] hover:border-[var(--acc)]/45 hover:bg-sky-50/60 dark:border-white/12 dark:bg-[#1A2A32] dark:text-[#EAF2F4] dark:hover:border-[#4FD5F4]/45'
                       }`}
                     >
                       <span
-                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-mono text-[15px] font-bold ${
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-mono text-[13px] font-bold ${
                           isSelected
                             ? 'bg-white/20 text-white'
                             : 'bg-slate-100 text-[#0B5962] dark:bg-white/10 dark:text-[#7CE0EA]'
@@ -442,12 +442,12 @@ export function StudentExamPortal() {
               </div>
 
               {/* Navigation Buttons */}
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-2.5 border-t border-[#0B5E68]/10 pt-4 dark:border-white/10">
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-2.5 border-t border-[var(--acc)]/10 pt-4 dark:border-white/10">
                 <button
                   type="button"
                   disabled={currentIdx === 0}
                   onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
-                  className="sg-btn-secondary inline-flex h-10 items-center gap-1.5 px-4 text-[15px] font-semibold disabled:opacity-40"
+                  className="sg-btn-secondary inline-flex h-10 items-center gap-1.5 px-4 text-[13px] font-semibold disabled:opacity-40"
                 >
                   <ArrowLeft className="h-4 w-4" strokeWidth={1.85} />
                   <span>Sebelumnya</span>
@@ -456,7 +456,7 @@ export function StudentExamPortal() {
                 <button
                   type="button"
                   onClick={handleToggleFlag}
-                  className={`inline-flex h-10 items-center gap-1.5 rounded-full border px-4 text-[14px] font-semibold transition-colors ${
+                  className={`inline-flex h-10 items-center gap-1.5 rounded-full border px-4 text-[12.5px] font-semibold transition-colors ${
                     flagged.includes(currentIdx)
                       ? 'border-indigo-600 bg-indigo-600 text-white'
                       : 'border-indigo-500/35 bg-indigo-50 text-indigo-800 hover:bg-indigo-100 dark:border-indigo-400/35 dark:bg-indigo-500/18 dark:text-indigo-200'
@@ -472,7 +472,7 @@ export function StudentExamPortal() {
                     onClick={() =>
                       setCurrentIdx((i) => Math.min(session.questions.length - 1, i + 1))
                     }
-                    className="sg-glass-teal inline-flex h-10 items-center gap-1.5 rounded-full px-5 text-[15px] font-semibold text-white"
+                    className="sg-glass-teal inline-flex h-10 items-center gap-1.5 rounded-full px-5 text-[13px] font-semibold text-white"
                   >
                     <span>Berikutnya</span>
                     <ArrowRight className="h-4 w-4" strokeWidth={1.85} />
@@ -481,7 +481,7 @@ export function StudentExamPortal() {
                   <button
                     type="button"
                     onClick={() => setConfirmOpen(true)}
-                    className="inline-flex h-10 items-center gap-1.5 rounded-full bg-emerald-600 px-5 text-[15px] font-bold text-white transition-colors hover:bg-emerald-700"
+                    className="inline-flex h-10 items-center gap-1.5 rounded-full bg-emerald-600 px-5 text-[13px] font-bold text-white transition-colors hover:bg-emerald-700"
                   >
                     <Send className="h-4 w-4" strokeWidth={1.85} />
                     <span>Kirim Jawaban</span>
@@ -493,10 +493,10 @@ export function StudentExamPortal() {
             {/* Question Number Navigator */}
             <div className="sg-glass-card rounded-[18px] p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-[13px] font-semibold text-[#587078] dark:text-[#98AEB6]">
+                <p className="text-[11.5px] font-semibold text-[#587078] dark:text-[#98AEB6]">
                   Navigasi Nomor Soal
                 </p>
-                <div className="flex flex-wrap items-center gap-3 text-[12px] text-[#587078] dark:text-[#98AEB6]">
+                <div className="flex flex-wrap items-center gap-3 text-[10.5px] text-[#587078] dark:text-[#98AEB6]">
                   <span className="inline-flex items-center gap-1">
                     <span className="h-2.5 w-2.5 rounded-sm bg-emerald-600" /> Dijawab
                   </span>
@@ -518,9 +518,9 @@ export function StudentExamPortal() {
                       key={q.id}
                       type="button"
                       onClick={() => setCurrentIdx(idx)}
-                      className={`h-9 w-9 rounded-[10px] font-mono text-[14px] font-bold transition-all tabular-nums ${
+                      className={`h-9 w-9 rounded-[10px] font-mono text-[12.5px] font-bold transition-all tabular-nums ${
                         isCurrent
-                          ? 'bg-[#0B5E68] text-white ring-2 ring-[#0B5E68]/35 dark:bg-[#4FD5F4] dark:text-[#0E1619]'
+                          ? 'bg-[var(--acc)] text-white ring-2 ring-[var(--acc)]/35 dark:bg-[#4FD5F4] dark:text-[#0E1619]'
                           : isFlagged
                             ? 'bg-indigo-600 text-white'
                             : isAnswered
@@ -537,7 +537,7 @@ export function StudentExamPortal() {
                 <button
                   type="button"
                   onClick={() => setConfirmOpen(true)}
-                  className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-emerald-600 text-[15px] font-bold text-white transition-colors hover:bg-emerald-700"
+                  className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-emerald-600 text-[13.5px] font-bold text-white transition-colors hover:bg-emerald-700"
                 >
                   <Send className="h-4 w-4" strokeWidth={1.85} />
                   <span>Semua Soal Terjawab — Kirim Sekarang</span>
@@ -556,13 +556,13 @@ export function StudentExamPortal() {
             <h1 className="mt-4 text-[21px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
               Jawaban Berhasil Terkirim!
             </h1>
-            <p className="mt-1.5 text-[15px] text-[#587078] dark:text-[#98AEB6]">
+            <p className="mt-1.5 text-[13.5px] text-[#587078] dark:text-[#98AEB6]">
               Terima kasih, <strong className="text-[#1B2B31] dark:text-[#EAF2F4]">{selectedStudent.name}</strong>.
               Jawabanmu untuk <strong className="text-[#1B2B31] dark:text-[#EAF2F4]">{session.title}</strong> sudah diterima secara langsung oleh gurumu.
             </p>
             <div className="mx-auto mt-5 grid max-w-sm grid-cols-2 gap-3 rounded-[16px] bg-slate-100 p-4 text-left dark:bg-white/[0.06]">
               <div>
-                <p className="text-[13px] font-medium text-[#587078] dark:text-[#98AEB6]">
+                <p className="text-[11px] font-medium text-[#587078] dark:text-[#98AEB6]">
                   Soal Terjawab
                 </p>
                 <p className="font-mono text-[16px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
@@ -570,7 +570,7 @@ export function StudentExamPortal() {
                 </p>
               </div>
               <div>
-                <p className="text-[13px] font-medium text-[#587078] dark:text-[#98AEB6]">
+                <p className="text-[11px] font-medium text-[#587078] dark:text-[#98AEB6]">
                   Waktu Kirim
                 </p>
                 <p className="font-mono text-[16px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
@@ -578,7 +578,7 @@ export function StudentExamPortal() {
                 </p>
               </div>
             </div>
-            <p className="mt-4 text-[14px] text-[#587078] dark:text-[#98AEB6]">
+            <p className="mt-4 text-[12px] text-[#587078] dark:text-[#98AEB6]">
               Kamu boleh menutup halaman ini sekarang. Nilai akan diumumkan oleh guru.
             </p>
           </main>
@@ -596,7 +596,7 @@ export function StudentExamPortal() {
             <h3 className="text-[16px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
               Kirim Jawaban Sekarang?
             </h3>
-            <p className="mt-1.5 text-[15px] leading-relaxed text-[#587078] dark:text-[#98AEB6]">
+            <p className="mt-1.5 text-[13px] leading-relaxed text-[#587078] dark:text-[#98AEB6]">
               Kamu sudah menjawab{' '}
               <strong className="text-[#1B2B31] dark:text-[#EAF2F4]">
                 {answeredCount} dari {session.questions.length} soal
@@ -608,7 +608,7 @@ export function StudentExamPortal() {
                 type="button"
                 disabled={submitting}
                 onClick={() => setConfirmOpen(false)}
-                className="sg-btn-secondary h-9 px-4 text-[14px] font-semibold"
+                className="sg-btn-secondary h-9 px-4 text-[12.5px] font-semibold"
               >
                 Periksa Lagi
               </button>
@@ -616,7 +616,7 @@ export function StudentExamPortal() {
                 type="button"
                 disabled={submitting}
                 onClick={() => void handleSubmitExam()}
-                className="h-9 rounded-full bg-emerald-600 px-5 text-[14px] font-bold text-white transition-colors hover:bg-emerald-700 disabled:opacity-50"
+                className="h-9 rounded-full bg-emerald-600 px-5 text-[12.5px] font-bold text-white transition-colors hover:bg-emerald-700 disabled:opacity-50"
               >
                 {submitting ? 'Mengirim...' : 'Ya, Kirim'}
               </button>

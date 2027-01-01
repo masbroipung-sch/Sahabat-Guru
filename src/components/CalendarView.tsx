@@ -84,7 +84,7 @@ const MINI_DAYS_MON_FIRST = ['S', 'S', 'R', 'K', 'J', 'S', 'M'];
 /** Harmonious solid event-bar colors matching the app's Oceanic Teal theme (zero orange/amber/yellow). */
 const CATEGORY_BAR: Record<EventCategory, string> = {
   'agenda-sekolah': 'bg-emerald-600 text-white hover:bg-emerald-700 dark:bg-emerald-500/90 dark:hover:bg-emerald-500',
-  'jadwal-mengajar': 'bg-[#0B5E68] text-white hover:bg-[#0B606B] dark:bg-[#25A4B2] dark:text-[#081A1D] dark:hover:bg-[#37B7C5]',
+  'jadwal-mengajar': 'bg-[var(--acc)] text-white hover:bg-[var(--acc-strong)] dark:bg-[var(--acc-dark)] dark:text-[#081A1D] dark:hover:bg-[#37B7C5]',
   'tugas-pribadi': 'bg-indigo-600 text-white hover:bg-indigo-700 dark:bg-indigo-500/90 dark:hover:bg-indigo-500',
   'tenggat-administrasi': 'bg-sky-600 text-white hover:bg-sky-700 dark:bg-sky-500/90 dark:hover:bg-sky-500',
   'hari-libur': 'bg-rose-600 text-white hover:bg-rose-700 dark:bg-rose-500/90 dark:hover:bg-rose-500',
@@ -95,24 +95,24 @@ const HOLIDAY_PILL: Record<EducationCalendarEntry['type'], string> = {
   nasional: 'bg-rose-600 text-white dark:bg-rose-500/90',
   cuti: 'bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-200',
   'libur-sekolah': 'bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-200/80 dark:bg-rose-500/12 dark:text-rose-300 dark:ring-rose-400/25',
-  akademik: 'bg-[#E0F2F4] text-[#0B5E68] dark:bg-[#25A4B2]/20 dark:text-[#7CE0EA]',
+  akademik: 'bg-[#E0F2F4] text-[#0B5E68] dark:bg-[var(--acc-dark)]/20 dark:text-[#7CE0EA]',
 };
 
 const HOLIDAY_DOT_COLOR: Record<EducationCalendarEntry['type'], string> = {
   nasional: '#E11D48',
   cuti: '#F43F5E',
   'libur-sekolah': '#FB7185',
-  akademik: '#0B5E68',
+  akademik: '#0F7682',
 };
 
 const STATUS_BADGE: Record<CalendarEvent['status'], string> = {
   Terjadwal: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/18 dark:text-indigo-200',
-  Berlangsung: 'bg-cyan-50 text-[#0B5E68] dark:bg-[#25A4B2]/20 dark:text-[#7CE0EA]',
+  Berlangsung: 'bg-cyan-50 text-[#0B5E68] dark:bg-[var(--acc-dark)]/20 dark:text-[#7CE0EA]',
   Selesai: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/18 dark:text-emerald-200',
   Dibatalkan: 'bg-rose-50 text-rose-700 dark:bg-rose-500/18 dark:text-rose-200',
 };
 
-const INPUT_CLASS = 'sg-input w-full rounded-[10px] px-3.5 py-2 text-[15px]';
+const INPUT_CLASS = 'sg-input w-full rounded-[10px] px-3.5 py-2 text-[13px]';
 
 function formatTimeRange(start: string, end: string) {
   if (start === '00:00' && end === '23:59') return 'Seharian';
@@ -417,7 +417,7 @@ export function CalendarView({
                     type="button"
                     onClick={handlePrevPeriod}
                     aria-label="Periode sebelumnya"
-                    className="flex h-7 w-7 items-center justify-center rounded-full text-[#587078] transition-colors hover:bg-slate-200/75 hover:text-[#0B5E68] dark:text-[#98AEB6] dark:hover:bg-white/[0.1] dark:hover:text-[#67D4DF]"
+                    className="flex h-7 w-7 items-center justify-center rounded-full text-[#587078] transition-colors hover:bg-slate-200/75 hover:text-[var(--acc)] dark:text-[#98AEB6] dark:hover:bg-white/[0.1] dark:hover:text-[var(--acc-ink-dark)]"
                   >
                     <ChevronLeft className="h-4 w-4" strokeWidth={2} />
                   </button>
@@ -425,7 +425,7 @@ export function CalendarView({
                     type="button"
                     onClick={handleNextPeriod}
                     aria-label="Periode berikutnya"
-                    className="flex h-7 w-7 items-center justify-center rounded-full text-[#587078] transition-colors hover:bg-slate-200/75 hover:text-[#0B5E68] dark:text-[#98AEB6] dark:hover:bg-white/[0.1] dark:hover:text-[#67D4DF]"
+                    className="flex h-7 w-7 items-center justify-center rounded-full text-[#587078] transition-colors hover:bg-slate-200/75 hover:text-[var(--acc)] dark:text-[#98AEB6] dark:hover:bg-white/[0.1] dark:hover:text-[var(--acc-ink-dark)]"
                   >
                     <ChevronRight className="h-4 w-4" strokeWidth={2} />
                   </button>
@@ -437,7 +437,7 @@ export function CalendarView({
                   <button
                     type="button"
                     onClick={() => handleSelectDate(TODAY_ISO)}
-                    className="sg-btn-soft h-8 px-3 text-[13px] font-semibold whitespace-nowrap shrink-0"
+                    className="sg-btn-soft h-8 px-3 text-[11.5px] font-semibold whitespace-nowrap shrink-0"
                   >
                     Hari Ini
                   </button>
@@ -458,7 +458,7 @@ export function CalendarView({
                         key={m.id}
                         type="button"
                         onClick={() => setViewMode(m.id)}
-                        className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-[13px] font-semibold transition-all ${
+                        className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-[11.5px] font-semibold transition-all ${
                           active
                             ? 'sg-glass-teal text-white'
                             : 'text-[#587078] hover:text-[#1B2B31] dark:text-[#98AEB6] dark:hover:text-[#EAF2F4]'
@@ -483,11 +483,11 @@ export function CalendarView({
                     return (
                       <div
                         key={day}
-                        className={`py-2 text-center text-[13px] font-semibold ${
+                        className={`py-2 text-center text-[11.5px] font-semibold ${
                           isSundayCol
                             ? 'text-rose-600 dark:text-rose-400'
                             : isSelectedCol
-                              ? 'text-[#0B5E68] dark:text-[#67D4DF]'
+                              ? 'text-[var(--acc)] dark:text-[var(--acc-ink-dark)]'
                               : 'text-[#587078] dark:text-[#98AEB6]'
                         }`}
                       >
@@ -531,13 +531,13 @@ export function CalendarView({
                         }}
                         className={`relative flex min-h-[72px] cursor-pointer flex-col items-center border-b border-r border-slate-200/70 px-1 py-2 transition-colors sm:min-h-[88px] sm:px-1.5 sm:py-2.5 dark:border-white/[0.07] ${
                           isSelected
-                            ? 'bg-[#0B5E68]/[0.05] shadow-[inset_0_2.5px_0_0_#0B5E68] dark:bg-[#25A4B2]/[0.1] dark:shadow-[inset_0_2.5px_0_0_#25A4B2]'
+                            ? 'bg-[var(--acc)]/[0.05] shadow-[inset_0_2.5px_0_0_#0F7682] dark:bg-[var(--acc-dark)]/[0.1] dark:shadow-[inset_0_2.5px_0_0_#25A4B2]'
                             : holidayInfo.isRedDate && d.inCurrentMonth && !holidayInfo.isSunday
                               ? 'bg-rose-50/70 hover:bg-rose-50 dark:bg-rose-500/[0.08] dark:hover:bg-rose-500/[0.12]'
                               : holidayInfo.isHoliday && d.inCurrentMonth
                                 ? 'bg-rose-50/40 hover:bg-rose-50/75 dark:bg-rose-500/[0.045] dark:hover:bg-rose-500/[0.08]'
                                 : isToday
-                                  ? 'bg-[#0B5E68]/[0.03] hover:bg-[#0B5E68]/[0.06] dark:bg-[#25A4B2]/[0.05]'
+                                  ? 'bg-[var(--acc)]/[0.03] hover:bg-[var(--acc)]/[0.06] dark:bg-[var(--acc-dark)]/[0.05]'
                                   : d.inCurrentMonth
                                     ? 'bg-white/35 hover:bg-slate-50/90 dark:bg-transparent dark:hover:bg-white/[0.03]'
                                     : 'bg-slate-50/50 hover:bg-slate-100/60 dark:bg-white/[0.015]'
@@ -552,7 +552,7 @@ export function CalendarView({
                               : holidayInfo.isRedDate
                                 ? 'font-bold text-rose-600 dark:text-rose-400'
                                 : isSelected || isToday
-                                  ? 'font-bold text-[#0B5E68] dark:text-[#67D4DF]'
+                                  ? 'font-bold text-[var(--acc)] dark:text-[var(--acc-ink-dark)]'
                                   : 'font-semibold text-[#1B2B31] dark:text-[#EAF2F4]'
                           }`}
                         >
@@ -564,7 +564,7 @@ export function CalendarView({
                           <div className="mt-1.5 hidden w-full space-y-1 sm:block">
                             {primaryHoliday && (
                               <span
-                                className={`block w-full truncate rounded-[4px] px-1 py-0.5 text-center text-[12px] font-semibold leading-tight ${HOLIDAY_PILL[primaryHoliday.type]}`}
+                                className={`block w-full truncate rounded-[4px] px-1 py-0.5 text-center text-[9.5px] font-semibold leading-tight ${HOLIDAY_PILL[primaryHoliday.type]}`}
                               >
                                 {primaryHoliday.shortLabel || primaryHoliday.label}
                               </span>
@@ -578,7 +578,7 @@ export function CalendarView({
                                   handleSelectDate(item.date);
                                   setDetailItem(item);
                                 }}
-                                className={`block w-full truncate rounded-[4px] px-1 py-0.5 text-center text-[12px] font-semibold leading-tight transition-colors ${CATEGORY_BAR[item.category]}`}
+                                className={`block w-full truncate rounded-[4px] px-1 py-0.5 text-center text-[9.5px] font-semibold leading-tight transition-colors ${CATEGORY_BAR[item.category]}`}
                               >
                                 {item.title}
                               </button>
@@ -591,7 +591,7 @@ export function CalendarView({
                                   handleSelectDate(d.iso);
                                   setViewMode('day');
                                 }}
-                                className="block w-full text-center text-[12px] font-semibold text-[#0B5E68] hover:underline dark:text-[#67D4DF]"
+                                className="block w-full text-center text-[9.5px] font-semibold text-[var(--acc)] hover:underline dark:text-[var(--acc-ink-dark)]"
                               >
                                 +{overflowCount} lagi
                               </button>
@@ -624,11 +624,11 @@ export function CalendarView({
 
                 {/* Keterangan Libur & Kalender Pendidikan Bulan Ini */}
                 <div className="mt-4 border-t border-slate-900/[0.06] pt-3.5 dark:border-white/[0.08]">
-                  <p className="text-[13px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+                  <p className="text-[11.5px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                     Keterangan Libur & Kalender Pendidikan — {INDONESIAN_MONTHS[viewMonth]} {viewYear}
                   </p>
                   {monthEduEntries.length === 0 ? (
-                    <p className="mt-1.5 text-[14px] text-[#6B838B] dark:text-[#7D959E]">
+                    <p className="mt-1.5 text-[12px] text-[#6B838B] dark:text-[#7D959E]">
                       Tidak ada hari libur nasional atau agenda libur sekolah pada bulan ini (hari Minggu ditandai merah).
                     </p>
                   ) : (
@@ -636,14 +636,14 @@ export function CalendarView({
                       {monthEduEntries.map((entry) => (
                         <li
                           key={`${entry.startDate}-${entry.label}`}
-                          className="flex items-baseline gap-2 text-[14px] leading-snug"
+                          className="flex items-baseline gap-2 text-[12px] leading-snug"
                         >
                           <span
                             className={`shrink-0 font-semibold tabular-nums ${
                               entry.type === 'nasional'
                                 ? 'text-rose-600 dark:text-rose-400'
                                 : entry.type === 'akademik'
-                                  ? 'text-[#0B5E68] dark:text-[#67D4DF]'
+                                  ? 'text-[var(--acc)] dark:text-[var(--acc-ink-dark)]'
                                   : 'text-rose-500 dark:text-rose-300'
                             }`}
                           >
@@ -672,7 +672,7 @@ export function CalendarView({
                         key={wd.iso}
                         className={`group flex min-h-[300px] flex-col border-b border-r border-slate-200/75 dark:border-white/[0.08] ${
                           isSelected
-                            ? 'bg-[#0B5E68]/[0.045] shadow-[inset_0_2.5px_0_0_#0B5E68] dark:bg-[#25A4B2]/[0.08] dark:shadow-[inset_0_2.5px_0_0_#25A4B2]'
+                            ? 'bg-[var(--acc)]/[0.045] shadow-[inset_0_2.5px_0_0_#0F7682] dark:bg-[var(--acc-dark)]/[0.08] dark:shadow-[inset_0_2.5px_0_0_#25A4B2]'
                             : holidayInfo.isRedDate && !holidayInfo.isSunday
                               ? 'bg-rose-50/55 dark:bg-rose-500/[0.07]'
                               : holidayInfo.isHoliday
@@ -686,7 +686,7 @@ export function CalendarView({
                           className="flex flex-col items-center gap-1 border-b border-slate-200/60 py-2.5 transition-colors hover:bg-slate-100/60 dark:border-white/[0.06] dark:hover:bg-white/[0.04]"
                         >
                           <span
-                            className={`text-[13px] font-semibold ${
+                            className={`text-[11px] font-semibold ${
                               holidayInfo.isRedDate
                                 ? 'text-rose-600 dark:text-rose-400'
                                 : 'text-[#587078] dark:text-[#98AEB6]'
@@ -699,7 +699,7 @@ export function CalendarView({
                               holidayInfo.isRedDate
                                 ? 'font-bold text-rose-600 dark:text-rose-400'
                                 : isSelected || isToday
-                                  ? 'font-bold text-[#0B5E68] dark:text-[#67D4DF]'
+                                  ? 'font-bold text-[var(--acc)] dark:text-[var(--acc-ink-dark)]'
                                   : 'font-semibold text-[#1B2B31] dark:text-[#EAF2F4]'
                             }`}
                           >
@@ -712,7 +712,7 @@ export function CalendarView({
                             <div
                               key={`${wd.iso}-${entry.label}`}
                               title={entry.label}
-                              className={`rounded-[5px] px-1.5 py-1 text-[12px] font-semibold leading-tight ${HOLIDAY_PILL[entry.type]}`}
+                              className={`rounded-[5px] px-1.5 py-1 text-[10px] font-semibold leading-tight ${HOLIDAY_PILL[entry.type]}`}
                             >
                               {entry.shortLabel || entry.label}
                             </div>
@@ -728,10 +728,10 @@ export function CalendarView({
                               }}
                               className={`block w-full rounded-[6px] px-1.5 py-1.5 text-left transition-colors ${CATEGORY_BAR[item.category]}`}
                             >
-                              <p className="text-[12px] font-medium tabular-nums opacity-90">
+                              <p className="text-[10px] font-medium tabular-nums opacity-90">
                                 {item.startTime === '00:00' ? 'Seharian' : item.startTime}
                               </p>
-                              <p className="mt-0.5 line-clamp-2 text-[13px] font-semibold leading-snug">
+                              <p className="mt-0.5 line-clamp-2 text-[11px] font-semibold leading-snug">
                                 {item.title}
                               </p>
                             </button>
@@ -740,7 +740,7 @@ export function CalendarView({
                           <button
                             type="button"
                             onClick={() => openCreateModal(wd.iso)}
-                            className="mt-auto flex h-7 items-center justify-center rounded-[6px] text-[12px] font-medium text-[#7B949D] opacity-0 transition-opacity hover:bg-slate-100 hover:text-[#0B5E68] focus:opacity-100 group-hover:opacity-100 dark:hover:bg-white/[0.06] dark:hover:text-[#67D4DF]"
+                            className="mt-auto flex h-7 items-center justify-center rounded-[6px] text-[10.5px] font-medium text-[#7B949D] opacity-0 transition-opacity hover:bg-slate-100 hover:text-[var(--acc)] focus:opacity-100 group-hover:opacity-100 dark:hover:bg-white/[0.06] dark:hover:text-[var(--acc-ink-dark)]"
                           >
                             + Tambah
                           </button>
@@ -770,13 +770,13 @@ export function CalendarView({
                           isSelected
                             ? hInfo.isRedDate
                               ? 'bg-rose-600 text-white dark:bg-rose-500'
-                              : 'bg-[#0B5E68] text-white dark:bg-[#25A4B2] dark:text-[#081A1D]'
+                              : 'bg-[var(--acc)] text-white dark:bg-[var(--acc-dark)] dark:text-[#081A1D]'
                             : hInfo.isRedDate
                               ? 'text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-500/10'
                               : 'text-[#587078] hover:bg-slate-100/80 dark:text-[#98AEB6] dark:hover:bg-white/[0.05]'
                         }`}
                       >
-                        <span className="text-[12px] font-semibold">
+                        <span className="text-[10.5px] font-semibold">
                           {INDONESIAN_DAYS_MON_FIRST[idx]}
                         </span>
                         <span className="text-[14.5px] font-bold leading-none tabular-nums">
@@ -789,7 +789,7 @@ export function CalendarView({
                                 ? 'bg-white'
                                 : hInfo.primaryEntry
                                   ? 'bg-rose-500'
-                                  : 'bg-[#0B5E68] dark:bg-[#67D4DF]'
+                                  : 'bg-[var(--acc)] dark:bg-[var(--acc-ink-dark)]'
                             }`}
                           />
                         )}
@@ -804,14 +804,14 @@ export function CalendarView({
                     {selectedDayHoliday.entries.map((entry) => (
                       <div
                         key={`day-hol-${entry.label}`}
-                        className={`flex flex-wrap items-center justify-between gap-2 rounded-[10px] px-3.5 py-2.5 text-[14px] font-semibold ${
+                        className={`flex flex-wrap items-center justify-between gap-2 rounded-[10px] px-3.5 py-2.5 text-[12.5px] font-semibold ${
                           entry.type === 'akademik'
-                            ? 'bg-[#E0F2F4]/80 text-[#0B5E68] dark:bg-[#25A4B2]/16 dark:text-[#7CE0EA]'
+                            ? 'bg-[#E0F2F4]/80 text-[#0B5E68] dark:bg-[var(--acc-dark)]/16 dark:text-[#7CE0EA]'
                             : 'bg-rose-50/90 text-rose-700 dark:bg-rose-500/14 dark:text-rose-300'
                         }`}
                       >
                         <span>{entry.label}</span>
-                        <span className="text-[13px] font-medium opacity-85">
+                        <span className="text-[11px] font-medium opacity-85">
                           {ENTRY_TYPE_LABEL[entry.type]}
                         </span>
                       </div>
@@ -822,13 +822,13 @@ export function CalendarView({
                 {/* Day Agenda Timeline */}
                 {selectedDayItems.length === 0 ? (
                   <div className="py-12 text-center">
-                    <p className="text-[15px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
+                    <p className="text-[13.5px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
                       Belum ada agenda pada tanggal ini
                     </p>
                     <button
                       type="button"
                       onClick={() => openCreateModal(selectedDate)}
-                      className="sg-glass-teal mt-3.5 inline-flex h-8.5 items-center gap-1.5 rounded-full px-4 text-[14px] font-semibold text-white"
+                      className="sg-glass-teal mt-3.5 inline-flex h-8.5 items-center gap-1.5 rounded-full px-4 text-[12px] font-semibold text-white"
                     >
                       <Plus className="h-3.5 w-3.5" strokeWidth={2.2} />
                       <span>Tambah Agenda</span>
@@ -846,11 +846,11 @@ export function CalendarView({
                           className="group flex w-full items-start gap-3.5 px-1 py-3.5 text-left transition-colors hover:bg-slate-50/80 dark:hover:bg-white/[0.03]"
                         >
                           <div className="w-15 shrink-0 tabular-nums">
-                            <p className="text-[14px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+                            <p className="text-[12.5px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                               {item.startTime === '00:00' ? 'Seharian' : item.startTime}
                             </p>
                             {item.startTime !== '00:00' && (
-                              <p className="mt-0.5 text-[13px] text-[#6B838B] dark:text-[#7B949D]">
+                              <p className="mt-0.5 text-[11px] text-[#6B838B] dark:text-[#7B949D]">
                                 {item.endTime}
                               </p>
                             )}
@@ -860,16 +860,16 @@ export function CalendarView({
                             style={{ backgroundColor: cat.color }}
                           />
                           <div className="min-w-0 flex-1">
-                            <p className="truncate text-[15px] font-bold text-[#1B2B31] group-hover:text-[#0B5E68] dark:text-[#EAF2F4] dark:group-hover:text-[#67D4DF]">
+                            <p className="truncate text-[13.5px] font-bold text-[#1B2B31] group-hover:text-[var(--acc)] dark:text-[#EAF2F4] dark:group-hover:text-[var(--acc-ink-dark)]">
                               {item.title}
                             </p>
-                            <p className="mt-0.5 text-[13px] text-[#587078] dark:text-[#98AEB6]">
+                            <p className="mt-0.5 text-[11.5px] text-[#587078] dark:text-[#98AEB6]">
                               {cat.label}
                               {item.location ? ` · ${item.location}` : ''}
                             </p>
                           </div>
                           <span
-                            className={`shrink-0 rounded-[6px] px-2 py-0.5 text-[12px] font-semibold ${STATUS_BADGE[item.status]}`}
+                            className={`shrink-0 rounded-[6px] px-2 py-0.5 text-[10.5px] font-semibold ${STATUS_BADGE[item.status]}`}
                           >
                             {item.status}
                           </span>
@@ -897,9 +897,9 @@ export function CalendarView({
                           setViewMonth(mIdx);
                           setViewMode('month');
                         }}
-                        className="mb-2 flex w-full items-baseline justify-between gap-1 text-left transition-colors hover:text-[#0B5E68] dark:hover:text-[#67D4DF]"
+                        className="mb-2 flex w-full items-baseline justify-between gap-1 text-left transition-colors hover:text-[var(--acc)] dark:hover:text-[var(--acc-ink-dark)]"
                       >
-                        <span className="text-[14px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+                        <span className="text-[12.5px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                           {mName}
                         </span>
                         {hasHoliday && (
@@ -911,7 +911,7 @@ export function CalendarView({
                         {MINI_DAYS_MON_FIRST.map((day, idx) => (
                           <span
                             key={`${mName}-${day}-${idx}`}
-                            className={`pb-0.5 text-[12px] font-semibold ${
+                            className={`pb-0.5 text-[9.5px] font-semibold ${
                               idx === 6
                                 ? 'text-rose-600 dark:text-rose-400'
                                 : 'text-[#7B949D] dark:text-[#6E868F]'
@@ -942,9 +942,9 @@ export function CalendarView({
                                 handleSelectDate(d.iso);
                                 setViewMode('month');
                               }}
-                              className={`relative mx-auto flex h-5.5 w-5.5 items-center justify-center rounded-full text-[12px] tabular-nums transition-colors ${
+                              className={`relative mx-auto flex h-5.5 w-5.5 items-center justify-center rounded-full text-[10.5px] tabular-nums transition-colors ${
                                 isSelected
-                                  ? 'bg-[#0B5E68] font-bold text-white dark:bg-[#25A4B2] dark:text-[#081A1D]'
+                                  ? 'bg-[var(--acc)] font-bold text-white dark:bg-[var(--acc-dark)] dark:text-[#081A1D]'
                                   : hInfo.isRedDate
                                     ? hInfo.entries.some((e) => e.type === 'nasional')
                                       ? 'bg-rose-100/90 font-bold text-rose-600 dark:bg-rose-500/20 dark:text-rose-300'
@@ -952,13 +952,13 @@ export function CalendarView({
                                     : hInfo.isHoliday
                                       ? 'bg-rose-50/90 font-medium text-rose-600 dark:bg-rose-500/12 dark:text-rose-300'
                                       : isToday
-                                        ? 'bg-[#0B5E68]/14 font-bold text-[#0B5E68] dark:bg-[#25A4B2]/22 dark:text-[#67D4DF]'
+                                        ? 'bg-[var(--acc)]/14 font-bold text-[var(--acc)] dark:bg-[var(--acc-dark)]/22 dark:text-[var(--acc-ink-dark)]'
                                         : 'font-medium text-[#2A3F47] hover:bg-slate-100 dark:text-[#C8DCE2] dark:hover:bg-white/[0.08]'
                               }`}
                             >
                               {d.date.getDate()}
                               {hasItems && !isSelected && (
-                                <span className="absolute -bottom-0.5 h-1 w-1 rounded-full bg-[#0B5E68] dark:bg-[#67D4DF]" />
+                                <span className="absolute -bottom-0.5 h-1 w-1 rounded-full bg-[var(--acc)] dark:bg-[var(--acc-ink-dark)]" />
                               )}
                             </button>
                           );
@@ -979,7 +979,7 @@ export function CalendarView({
                     key={cat.id}
                     type="button"
                     onClick={() => toggleCategory(cat.id)}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[13px] font-medium transition-colors ${
+                    className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors ${
                       checked
                         ? 'bg-slate-100/90 text-[#1B2B31] dark:bg-white/[0.08] dark:text-[#EAF2F4]'
                         : 'text-[#9FB2BA] opacity-60 hover:opacity-100 dark:text-[#556D75]'
@@ -997,9 +997,9 @@ export function CalendarView({
               {customCategories.map((c) => (
                 <span
                   key={c}
-                  className="inline-flex items-center gap-1 rounded-full bg-slate-100/90 px-2.5 py-1 text-[13px] font-medium text-[#334A52] dark:bg-white/[0.08] dark:text-[#C8DCE2]"
+                  className="inline-flex items-center gap-1 rounded-full bg-slate-100/90 px-2.5 py-1 text-[11px] font-medium text-[#334A52] dark:bg-white/[0.08] dark:text-[#C8DCE2]"
                 >
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#0B5E68] dark:bg-[#25A4B2]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--acc)] dark:bg-[var(--acc-dark)]" />
                   {c}
                 </span>
               ))}
@@ -1007,9 +1007,9 @@ export function CalendarView({
               <button
                 type="button"
                 onClick={() => setIncludeTodos((prev) => !prev)}
-                className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[13px] font-semibold transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                   includeTodos
-                    ? 'bg-[#0B5E68]/14 text-[#0B5E68] dark:bg-[#25A4B2]/20 dark:text-[#7CE0EA]'
+                    ? 'bg-[var(--acc)]/14 text-[#0B5E68] dark:bg-[var(--acc-dark)]/20 dark:text-[#7CE0EA]'
                     : 'text-[#6B838B] hover:bg-slate-100 dark:text-[#7D959E] dark:hover:bg-white/[0.06]'
                 }`}
               >
@@ -1020,7 +1020,7 @@ export function CalendarView({
                 <button
                   type="button"
                   onClick={() => setShowCustomForm(true)}
-                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[13px] font-semibold text-[#0B5E68] transition-colors hover:bg-[#0B5E68]/10 dark:text-[#67D4DF] dark:hover:bg-[#25A4B2]/15"
+                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold text-[var(--acc)] transition-colors hover:bg-[var(--acc)]/10 dark:text-[var(--acc-ink-dark)] dark:hover:bg-[var(--acc-dark)]/15"
                 >
                   <Plus className="h-3 w-3" strokeWidth={2} />
                   Grup
@@ -1033,11 +1033,11 @@ export function CalendarView({
                     value={newCategoryInput}
                     onChange={(e) => setNewCategoryInput(e.target.value)}
                     placeholder="Nama grup..."
-                    className="sg-input h-6 w-28 rounded-full px-2.5 text-[13px]"
+                    className="sg-input h-6 w-28 rounded-full px-2.5 text-[11px]"
                   />
                   <button
                     type="submit"
-                    className="sg-glass-teal h-6 rounded-full px-2.5 text-[13px] font-semibold text-white"
+                    className="sg-glass-teal h-6 rounded-full px-2.5 text-[11px] font-semibold text-white"
                   >
                     Simpan
                   </button>
@@ -1061,7 +1061,7 @@ export function CalendarView({
                 <h3 className="text-[19px] font-bold tracking-[-0.02em] text-[#1B2B31] dark:text-[#EAF2F4]">
                   Agenda Kegiatan
                 </h3>
-                <p className="mt-0.5 text-[14px] font-medium text-[#587078] dark:text-[#98AEB6]">
+                <p className="mt-0.5 text-[12px] font-medium text-[#587078] dark:text-[#98AEB6]">
                   {listScope === 'selected'
                     ? formatLongDate(selectedDate)
                     : listScope === 'upcoming'
@@ -1075,7 +1075,7 @@ export function CalendarView({
                   value={listScope}
                   onChange={(e) => setListScope(e.target.value as EventListScope)}
                   aria-label="Filter tampilan kegiatan"
-                  className="sg-input h-9 rounded-full px-3 text-[14px] font-semibold focus:outline-none"
+                  className="sg-input h-9 rounded-full px-3 text-[12px] font-semibold focus:outline-none"
                 >
                   <option value="upcoming">Mendatang</option>
                   <option value="selected">Tanggal Dipilih</option>
@@ -1087,7 +1087,7 @@ export function CalendarView({
                     type="button"
                     onClick={onOpenScheduleImport}
                     title="Impor jadwal dari foto atau teks WA"
-                    className="sg-btn-import inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap px-3.5 text-[14px] font-semibold"
+                    className="sg-btn-import inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap px-3.5 text-[12.5px] font-semibold"
                   >
                     <UploadCloud className="h-3.5 w-3.5" strokeWidth={1.9} />
                     <span>Impor</span>
@@ -1097,7 +1097,7 @@ export function CalendarView({
                 <button
                   type="button"
                   onClick={() => openCreateModal(selectedDate)}
-                  className="sg-glass-teal inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[14px] font-semibold text-white"
+                  className="sg-glass-teal inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[12.5px] font-semibold text-white"
                 >
                   <Plus className="h-3.5 w-3.5" strokeWidth={2.2} />
                   <span>Tambah</span>
@@ -1114,7 +1114,7 @@ export function CalendarView({
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Cari agenda, lokasi, atau catatan..."
-                className="sg-bare-input w-full bg-transparent text-[14px] text-[#1B2B31] placeholder:text-[#6B838B] focus:outline-none dark:text-[#EAF2F4] dark:placeholder:text-[#7D959E]"
+                className="sg-bare-input w-full bg-transparent text-[12.5px] text-[#1B2B31] placeholder:text-[#6B838B] focus:outline-none dark:text-[#EAF2F4] dark:placeholder:text-[#7D959E]"
               />
               {search && (
                 <button
@@ -1134,15 +1134,15 @@ export function CalendarView({
                 {selectedDayHoliday.entries.map((entry) => (
                   <div
                     key={`side-hol-${entry.label}`}
-                    className={`flex items-center justify-between gap-2 rounded-[12px] px-3.5 py-2.5 text-[14px] ${
+                    className={`flex items-center justify-between gap-2 rounded-[12px] px-3.5 py-2.5 text-[12px] ${
                       entry.type === 'akademik'
-                        ? 'bg-[#E0F2F4]/70 text-[#0B5E68] dark:bg-[#25A4B2]/15 dark:text-[#7CE0EA]'
+                        ? 'bg-[#E0F2F4]/70 text-[#0B5E68] dark:bg-[var(--acc-dark)]/15 dark:text-[#7CE0EA]'
                         : 'bg-rose-50/90 text-rose-700 dark:bg-rose-500/14 dark:text-rose-300'
                     }`}
                   >
                     <div className="min-w-0">
                       <p className="font-bold leading-snug">{entry.label}</p>
-                      <p className="mt-0.5 text-[13px] opacity-85">
+                      <p className="mt-0.5 text-[11px] opacity-85">
                         {formatLongDate(selectedDate)} · {ENTRY_TYPE_LABEL[entry.type]}
                       </p>
                     </div>
@@ -1155,16 +1155,16 @@ export function CalendarView({
             <div className="mt-4 max-h-[430px] divide-y divide-slate-200/70 overflow-y-auto pr-0.5 dark:divide-white/[0.08]">
               {rightPanelItems.length === 0 ? (
                 <div className="rounded-[16px] border border-dashed border-slate-300/80 bg-slate-50/60 px-5 py-11 text-center dark:border-white/15 dark:bg-white/[0.025]">
-                  <p className="text-[15px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
+                  <p className="text-[13.5px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
                     Belum ada agenda
                   </p>
-                  <p className="mt-1 text-[14px] text-[#6B838B] dark:text-[#7D959E]">
+                  <p className="mt-1 text-[12px] text-[#6B838B] dark:text-[#7D959E]">
                     Agenda masih kosong. Klik tombol di bawah untuk mengisi jadwal Anda sendiri.
                   </p>
                   <button
                     type="button"
                     onClick={() => openCreateModal(selectedDate)}
-                    className="sg-btn-soft mt-3.5 inline-flex h-8.5 items-center gap-1.5 px-3.5 text-[14px] font-semibold"
+                    className="sg-btn-soft mt-3.5 inline-flex h-8.5 items-center gap-1.5 px-3.5 text-[12px] font-semibold"
                   >
                     <Plus className="h-3.5 w-3.5" strokeWidth={2} />
                     Tambah Agenda
@@ -1198,14 +1198,14 @@ export function CalendarView({
                         <span className="text-[16px] font-bold leading-none tabular-nums">
                           {dayNum}
                         </span>
-                        <span className="mt-1 text-[12px] font-semibold tracking-wider opacity-75">
+                        <span className="mt-1 text-[9.5px] font-semibold tracking-wider opacity-75">
                           {dayShort}
                         </span>
                       </div>
 
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2">
-                          <p className="truncate text-[15px] font-bold text-[#1B2B31] group-hover:text-[#0B5E68] dark:text-[#EAF2F4] dark:group-hover:text-[#67D4DF]">
+                          <p className="truncate text-[13.5px] font-bold text-[#1B2B31] group-hover:text-[var(--acc)] dark:text-[#EAF2F4] dark:group-hover:text-[var(--acc-ink-dark)]">
                             {item.title}
                           </p>
                           <span
@@ -1215,9 +1215,9 @@ export function CalendarView({
                           />
                         </div>
 
-                        <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] text-[#587078] dark:text-[#98AEB6]">
+                        <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11.5px] text-[#587078] dark:text-[#98AEB6]">
                           <span
-                            className={`rounded-[5px] px-1.5 py-0.5 text-[12px] font-semibold ${STATUS_BADGE[item.status]}`}
+                            className={`rounded-[5px] px-1.5 py-0.5 text-[10.5px] font-semibold ${STATUS_BADGE[item.status]}`}
                           >
                             {item.status}
                           </span>
@@ -1247,7 +1247,7 @@ export function CalendarView({
           <div className="sg-glass-modal relative z-10 max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-[20px] p-5 sm:p-6">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="flex items-center gap-2 text-[14px] font-semibold text-[#587078] dark:text-[#98AEB6]">
+                <p className="flex items-center gap-2 text-[12px] font-semibold text-[#587078] dark:text-[#98AEB6]">
                   <span
                     className="h-2 w-2 rounded-full"
                     style={{ backgroundColor: EVENT_CATEGORIES[detailItem.category].color }}
@@ -1264,13 +1264,13 @@ export function CalendarView({
                 type="button"
                 onClick={() => setDetailItem(null)}
                 aria-label="Tutup detail"
-                className="flex h-8 w-8 items-center justify-center rounded-full text-[#587078] transition-all hover:bg-slate-100 hover:text-[#0B5E68] dark:text-[#98AEB6] dark:hover:bg-white/10 dark:hover:text-[#67D4DF]"
+                className="flex h-8 w-8 items-center justify-center rounded-full text-[#587078] transition-all hover:bg-slate-100 hover:text-[var(--acc)] dark:text-[#98AEB6] dark:hover:bg-white/10 dark:hover:text-[var(--acc-ink-dark)]"
               >
                 <X className="h-4 w-4" strokeWidth={1.65} />
               </button>
             </div>
 
-            <div className="mt-4 space-y-2.5 border-y border-slate-900/[0.08] py-4 text-[15px] text-[#2B3D4E] dark:border-white/10 dark:text-[#C8DCE2]">
+            <div className="mt-4 space-y-2.5 border-y border-slate-900/[0.08] py-4 text-[13px] text-[#2B3D4E] dark:border-white/10 dark:text-[#C8DCE2]">
               <p className="flex items-center gap-2.5 tabular-nums">
                 <Clock className="h-4 w-4 shrink-0 text-[#587078] dark:text-[#98AEB6]" strokeWidth={1.65} />
                 <span>
@@ -1295,7 +1295,7 @@ export function CalendarView({
             </div>
 
             {detailItem.description && (
-              <p className="mt-4 text-[15px] leading-relaxed text-[#587078] dark:text-[#98AEB6]">
+              <p className="mt-4 text-[13px] leading-relaxed text-[#587078] dark:text-[#98AEB6]">
                 {detailItem.description}
               </p>
             )}
@@ -1308,7 +1308,7 @@ export function CalendarView({
                     setDetailItem(null);
                     onNavigateToTodo();
                   }}
-                  className="sg-glass-teal h-9 rounded-full px-4.5 text-[15px] font-semibold text-white"
+                  className="sg-glass-teal h-9 rounded-full px-4.5 text-[13px] font-semibold text-white"
                 >
                   Buka To-do
                 </button>
@@ -1321,7 +1321,7 @@ export function CalendarView({
                         onDeleteEvent(detailItem.sourceEvent!.id);
                         setDetailItem(null);
                       }}
-                      className="sg-btn-danger inline-flex h-9 items-center gap-1.5 px-3.5 text-[15px] font-semibold"
+                      className="sg-btn-danger inline-flex h-9 items-center gap-1.5 px-3.5 text-[13px] font-semibold"
                     >
                       <Trash2 className="h-3.5 w-3.5" strokeWidth={1.65} />
                       Hapus
@@ -1329,7 +1329,7 @@ export function CalendarView({
                     <button
                       type="button"
                       onClick={() => openEditModal(detailItem.sourceEvent!)}
-                      className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4.5 text-[15px] font-semibold text-white"
+                      className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4.5 text-[13px] font-semibold text-white"
                     >
                       <Pencil className="h-3.5 w-3.5" strokeWidth={1.65} />
                       Edit
@@ -1361,13 +1361,13 @@ export function CalendarView({
                 type="button"
                 onClick={() => setFormOpen(false)}
                 aria-label="Tutup form"
-                className="flex h-8 w-8 items-center justify-center rounded-full text-[#587078] transition-all hover:bg-slate-100 hover:text-[#0B5E68] dark:text-[#98AEB6] dark:hover:bg-white/10 dark:hover:text-[#67D4DF]"
+                className="flex h-8 w-8 items-center justify-center rounded-full text-[#587078] transition-all hover:bg-slate-100 hover:text-[var(--acc)] dark:text-[#98AEB6] dark:hover:bg-white/10 dark:hover:text-[var(--acc-ink-dark)]"
               >
                 <X className="h-4 w-4" strokeWidth={1.65} />
               </button>
             </div>
 
-            <div className="space-y-4 text-[15px]">
+            <div className="space-y-4 text-[13px]">
               <div>
                 <label className="mb-1.5 block font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
                   Judul
@@ -1515,13 +1515,13 @@ export function CalendarView({
               <button
                 type="button"
                 onClick={() => setFormOpen(false)}
-                className="sg-btn-secondary h-9 px-4 text-[15px] font-semibold"
+                className="sg-btn-secondary h-9 px-4 text-[13px] font-semibold"
               >
                 Batal
               </button>
               <button
                 type="submit"
-                className="sg-glass-teal h-9 rounded-full px-5 text-[15px] font-semibold text-white"
+                className="sg-glass-teal h-9 rounded-full px-5 text-[13px] font-semibold text-white"
               >
                 Simpan
               </button>

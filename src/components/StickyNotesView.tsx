@@ -41,9 +41,9 @@ const COLOR_OPTIONS: Array<{
     label: 'Teal',
     swatch: 'bg-[#5CBCC6]',
     cardBg: 'bg-[#E6F6F7]/90 dark:bg-[#113137]/80',
-    cardBorder: 'border-[#0B5E68]/18 dark:border-[#25A4B2]/28',
+    cardBorder: 'border-[var(--acc)]/18 dark:border-[var(--acc-dark)]/28',
     accentText: 'text-[#0B5E68] dark:text-[#7CE0EA]',
-    divider: 'border-[#0B5E68]/12 dark:border-[#25A4B2]/20',
+    divider: 'border-[var(--acc)]/12 dark:border-[var(--acc-dark)]/20',
   },
   {
     id: 'cyan',
@@ -270,14 +270,14 @@ export function StickyNotesView({
         {/* Top Meta & Pin */}
         <div className="mb-2 flex items-start justify-between gap-2">
           <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
-            <span className={`truncate text-[13px] font-bold tracking-[0.02em] ${theme.accentText}`}>
+            <span className={`truncate text-[11px] font-bold tracking-[0.02em] ${theme.accentText}`}>
               {note.tag || 'Umum'}
             </span>
             {note.dueDate && (
               <button
                 type="button"
                 onClick={() => onOpenCalendarDate(note.dueDate!)}
-                className="inline-flex items-center gap-1 text-[13px] font-medium text-[#587078] transition-colors hover:text-[#0B5E68] dark:text-[#98AEB6] dark:hover:text-[#67D4DF]"
+                className="inline-flex items-center gap-1 text-[11px] font-medium text-[#587078] transition-colors hover:text-[var(--acc)] dark:text-[#98AEB6] dark:hover:text-[var(--acc-ink-dark)]"
                 title="Lihat tanggal di Kalender"
               >
                 <Calendar className="h-3 w-3" strokeWidth={1.8} />
@@ -293,7 +293,7 @@ export function StickyNotesView({
             title={note.pinned ? 'Lepas sematan' : 'Sematkan catatan'}
             className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors ${
               note.pinned
-                ? 'bg-[#0B5E68]/15 text-[#0B5E68] dark:bg-[#25A4B2]/25 dark:text-[#7CE0EA]'
+                ? 'bg-[var(--acc)]/15 text-[var(--acc)] dark:bg-[var(--acc-dark)]/25 dark:text-[#7CE0EA]'
                 : 'text-[#587078]/75 hover:bg-black/[0.06] hover:text-[#1B2B31] dark:text-[#98AEB6] dark:hover:bg-white/[0.1] dark:hover:text-[#EAF2F4]'
             }`}
           >
@@ -318,7 +318,7 @@ export function StickyNotesView({
           )}
           {note.content && (
             <p
-              className={`whitespace-pre-line text-[15px] leading-relaxed text-[#334A52] dark:text-[#C8DCE2] ${
+              className={`whitespace-pre-line text-[13px] leading-relaxed text-[#334A52] dark:text-[#C8DCE2] ${
                 note.title ? 'mt-1.5' : ''
               }`}
             >
@@ -340,14 +340,14 @@ export function StickyNotesView({
                 <span
                   className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-[5px] border transition-colors ${
                     item.done
-                      ? 'border-[#0B5E68] bg-[#0B5E68] text-white dark:border-[#25A4B2] dark:bg-[#25A4B2] dark:text-[#0E1619]'
+                      ? 'border-[var(--acc)] bg-[var(--acc)] text-white dark:border-[var(--acc-dark)] dark:bg-[var(--acc-dark)] dark:text-[#0E1619]'
                       : 'border-[#587078]/45 bg-white/70 dark:border-white/25 dark:bg-black/20'
                   }`}
                 >
                   {item.done && <Check className="h-3 w-3" strokeWidth={2.5} />}
                 </span>
                 <span
-                  className={`text-[14px] leading-snug ${
+                  className={`text-[12.5px] leading-snug ${
                     item.done
                       ? 'text-[#587078] line-through dark:text-[#7D959E]'
                       : 'text-[#1B2B31] dark:text-[#EAF2F4]'
@@ -357,7 +357,7 @@ export function StickyNotesView({
                 </span>
               </button>
             ))}
-            <p className="pt-0.5 text-[13px] font-medium tabular-nums text-[#587078] dark:text-[#98AEB6]">
+            <p className="pt-0.5 text-[11px] font-medium tabular-nums text-[#587078] dark:text-[#98AEB6]">
               {doneCount}/{checklist.length} selesai
             </p>
           </div>
@@ -391,7 +391,7 @@ export function StickyNotesView({
               onClick={() => onConvertToTodo(note)}
               title="Salin ke To-do & Pengingat"
               aria-label="Salin ke To-do & Pengingat"
-              className="flex h-7 w-7 items-center justify-center rounded-full text-[#587078] transition-colors hover:bg-black/[0.06] hover:text-[#0B5E68] dark:text-[#98AEB6] dark:hover:bg-white/[0.1] dark:hover:text-[#67D4DF]"
+              className="flex h-7 w-7 items-center justify-center rounded-full text-[#587078] transition-colors hover:bg-black/[0.06] hover:text-[var(--acc)] dark:text-[#98AEB6] dark:hover:bg-white/[0.1] dark:hover:text-[var(--acc-ink-dark)]"
             >
               <ListTodo className="h-3.5 w-3.5" strokeWidth={1.85} />
             </button>
@@ -428,7 +428,7 @@ export function StickyNotesView({
             <h2 className="text-[19px] font-bold tracking-[-0.02em] text-[#1B2B31] dark:text-[#EAF2F4]">
               Catatan Tempel
             </h2>
-            <p className="mt-0.5 text-[14px] font-medium tabular-nums text-[#587078] dark:text-[#98AEB6]">
+            <p className="mt-0.5 text-[12.5px] font-medium tabular-nums text-[#587078] dark:text-[#98AEB6]">
               {notes.length} catatan · {pinnedCount} disematkan
             </p>
           </div>
@@ -441,7 +441,7 @@ export function StickyNotesView({
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Cari catatan..."
-                className="w-full bg-transparent text-[14px] text-[#1B2B31] placeholder:text-[#587078] focus:outline-none dark:text-[#EAF2F4] dark:placeholder:text-[#7D959E]"
+                className="w-full bg-transparent text-[12.5px] text-[#1B2B31] placeholder:text-[#587078] focus:outline-none dark:text-[#EAF2F4] dark:placeholder:text-[#7D959E]"
               />
             </div>
 
@@ -450,7 +450,7 @@ export function StickyNotesView({
                 type="button"
                 onClick={onOpenScheduleImport}
                 title="Impor catatan dari foto edaran atau teks WA"
-                className="sg-btn-import inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap px-3.5 text-[14px] font-semibold"
+                className="sg-btn-import inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap px-3.5 text-[12.5px] font-semibold"
               >
                 <UploadCloud className="h-3.5 w-3.5" strokeWidth={1.9} />
                 <span>Impor</span>
@@ -460,7 +460,7 @@ export function StickyNotesView({
             <button
               type="button"
               onClick={openCreateModal}
-              className="sg-glass-teal inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[14px] font-semibold text-white"
+              className="sg-glass-teal inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[12.5px] font-semibold text-white"
             >
               <Plus className="h-3.5 w-3.5" strokeWidth={2.2} />
               <span>Baru</span>
@@ -474,9 +474,9 @@ export function StickyNotesView({
             <button
               type="button"
               onClick={() => setFilterMode('all')}
-              className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-[14px] font-semibold transition-all ${
+              className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-[12px] font-semibold transition-all ${
                 filterMode === 'all'
-                  ? 'bg-white text-[#0B5E68] shadow-xs dark:bg-[#1E2E35] dark:text-[#67D4DF]'
+                  ? 'bg-white text-[var(--acc)] shadow-xs dark:bg-[#1E2E35] dark:text-[var(--acc-ink-dark)]'
                   : 'text-[#587078] hover:text-[#1B2B31] dark:text-[#98AEB6] dark:hover:text-[#EAF2F4]'
               }`}
             >
@@ -485,9 +485,9 @@ export function StickyNotesView({
             <button
               type="button"
               onClick={() => setFilterMode('pinned')}
-              className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-[14px] font-semibold transition-all ${
+              className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-[12px] font-semibold transition-all ${
                 filterMode === 'pinned'
-                  ? 'bg-white text-[#0B5E68] shadow-xs dark:bg-[#1E2E35] dark:text-[#67D4DF]'
+                  ? 'bg-white text-[var(--acc)] shadow-xs dark:bg-[#1E2E35] dark:text-[var(--acc-ink-dark)]'
                   : 'text-[#587078] hover:text-[#1B2B31] dark:text-[#98AEB6] dark:hover:text-[#EAF2F4]'
               }`}
             >
@@ -503,9 +503,9 @@ export function StickyNotesView({
                   key={c.id}
                   type="button"
                   onClick={() => setFilterMode(active ? 'all' : c.id)}
-                  className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[13px] font-semibold transition-all ${
+                  className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11.5px] font-semibold transition-all ${
                     active
-                      ? 'border-[#0B5E68]/35 bg-[#0B5E68]/[0.12] text-[#0B5E68] dark:border-[#25A4B2]/45 dark:bg-[#25A4B2]/20 dark:text-[#7CE0EA]'
+                      ? 'border-[var(--acc)]/35 bg-[var(--acc)]/[0.12] text-[#0B5E68] dark:border-[var(--acc-dark)]/45 dark:bg-[var(--acc-dark)]/20 dark:text-[#7CE0EA]'
                       : 'border-white/80 bg-white/65 text-[#587078] hover:bg-white dark:border-white/10 dark:bg-white/[0.05] dark:text-[#98AEB6] dark:hover:bg-white/10'
                   }`}
                 >
@@ -529,7 +529,7 @@ export function StickyNotesView({
               value={quickTitle}
               onChange={(e) => setQuickTitle(e.target.value)}
               placeholder="Judul singkat (opsional)..."
-              className="mb-1.5 w-full bg-transparent px-1 text-[15px] font-bold text-[#1B2B31] placeholder:text-[#587078]/70 focus:outline-none dark:text-[#EAF2F4] dark:placeholder:text-[#7D959E]"
+              className="mb-1.5 w-full bg-transparent px-1 text-[13.5px] font-bold text-[#1B2B31] placeholder:text-[#587078]/70 focus:outline-none dark:text-[#EAF2F4] dark:placeholder:text-[#7D959E]"
             />
           )}
           <textarea
@@ -538,7 +538,7 @@ export function StickyNotesView({
             onFocus={() => setQuickExpanded(true)}
             onChange={(e) => setQuickContent(e.target.value)}
             placeholder="Tulis catatan cepat, ide mengajar, atau pengingat..."
-            className="w-full resize-none bg-transparent px-1 text-[15px] text-[#1B2B31] placeholder:text-[#587078]/80 focus:outline-none dark:text-[#EAF2F4] dark:placeholder:text-[#7D959E]"
+            className="w-full resize-none bg-transparent px-1 text-[13px] text-[#1B2B31] placeholder:text-[#587078]/80 focus:outline-none dark:text-[#EAF2F4] dark:placeholder:text-[#7D959E]"
           />
           {quickExpanded && (
             <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.06] pt-2 dark:border-white/[0.08]">
@@ -551,7 +551,7 @@ export function StickyNotesView({
                     aria-label={`Pilih warna ${c.label}`}
                     className={`h-4 w-4 rounded-full transition-transform hover:scale-110 ${c.swatch} ${
                       quickColor === c.id
-                        ? 'ring-2 ring-[#0B5E68] ring-offset-1 dark:ring-[#7CE0EA] dark:ring-offset-transparent'
+                        ? 'ring-2 ring-[var(--acc)] ring-offset-1 dark:ring-[#7CE0EA] dark:ring-offset-transparent'
                         : 'opacity-70 hover:opacity-100'
                     }`}
                   />
@@ -565,7 +565,7 @@ export function StickyNotesView({
                     setQuickTitle('');
                     setQuickContent('');
                   }}
-                  className="sg-btn-secondary h-8 px-3 text-[14px] font-semibold"
+                  className="sg-btn-secondary h-8 px-3 text-[12px] font-semibold"
                 >
                   Batal
                 </button>
@@ -573,7 +573,7 @@ export function StickyNotesView({
                   type="button"
                   onClick={handleQuickSave}
                   disabled={!quickTitle.trim() && !quickContent.trim()}
-                  className="sg-glass-teal h-8 rounded-full px-4 text-[14px] font-semibold text-white disabled:opacity-45"
+                  className="sg-glass-teal h-8 rounded-full px-4 text-[12px] font-semibold text-white disabled:opacity-45"
                 >
                   Simpan
                 </button>
@@ -586,7 +586,7 @@ export function StickyNotesView({
       {/* Notes Grid */}
       {filteredNotes.length === 0 ? (
         <div className="sg-glass-card rounded-[22px] px-6 py-12 text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0B5E68]/10 text-[#0B5E68] dark:bg-[#25A4B2]/18 dark:text-[#67D4DF]">
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--acc)]/10 text-[var(--acc)] dark:bg-[var(--acc-dark)]/18 dark:text-[var(--acc-ink-dark)]">
             <StickyNote className="h-6 w-6" strokeWidth={1.7} />
           </div>
           <h3 className="text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
@@ -594,7 +594,7 @@ export function StickyNotesView({
               ? 'Belum ada catatan tempel'
               : 'Tidak ada catatan yang sesuai filter'}
           </h3>
-          <p className="mx-auto mt-1 max-w-sm text-[14px] text-[#587078] dark:text-[#98AEB6]">
+          <p className="mx-auto mt-1 max-w-sm text-[12.5px] text-[#587078] dark:text-[#98AEB6]">
             {notes.length === 0
               ? 'Catat ide kegiatan belajar, pengingat kelas, atau daftar singkat tanpa perlu membuka agenda penuh.'
               : 'Ubah kata kunci pencarian atau pilih filter Semua untuk melihat seluruh catatan.'}
@@ -607,7 +607,7 @@ export function StickyNotesView({
                   setFilterMode('all');
                   setSearch('');
                 }}
-                className="sg-btn-soft h-9 px-4 text-[14px] font-semibold"
+                className="sg-btn-soft h-9 px-4 text-[12.5px] font-semibold"
               >
                 Tampilkan Semua
               </button>
@@ -615,7 +615,7 @@ export function StickyNotesView({
               <button
                 type="button"
                 onClick={openCreateModal}
-                className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[14px] font-semibold text-white"
+                className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[12.5px] font-semibold text-white"
               >
                 <Plus className="h-3.5 w-3.5" strokeWidth={2.2} />
                 <span>Buat Catatan Pertama</span>
@@ -627,7 +627,7 @@ export function StickyNotesView({
         <div className="space-y-5">
           {pinnedNotes.length > 0 && (
             <section>
-              <p className="mb-2.5 flex items-center gap-1.5 px-1 text-[13px] font-bold uppercase tracking-[0.06em] text-[#587078] dark:text-[#98AEB6]">
+              <p className="mb-2.5 flex items-center gap-1.5 px-1 text-[11.5px] font-bold uppercase tracking-[0.06em] text-[#587078] dark:text-[#98AEB6]">
                 <Pin className="h-3.5 w-3.5" strokeWidth={1.9} />
                 <span>Disematkan</span>
               </p>
@@ -640,7 +640,7 @@ export function StickyNotesView({
           {regularNotes.length > 0 && (
             <section>
               {pinnedNotes.length > 0 && (
-                <p className="mb-2.5 px-1 text-[13px] font-bold uppercase tracking-[0.06em] text-[#587078] dark:text-[#98AEB6]">
+                <p className="mb-2.5 px-1 text-[11.5px] font-bold uppercase tracking-[0.06em] text-[#587078] dark:text-[#98AEB6]">
                   Catatan Lainnya
                 </p>
               )}
@@ -678,7 +678,7 @@ export function StickyNotesView({
 
             <div className="space-y-3.5">
               <div>
-                <label className="mb-1 block text-[14px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
+                <label className="mb-1 block text-[12px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
                   Judul
                 </label>
                 <input
@@ -686,12 +686,12 @@ export function StickyNotesView({
                   value={fTitle}
                   onChange={(e) => setFTitle(e.target.value)}
                   placeholder="Contoh: Ide Ice Breaking Kelas V"
-                  className="sg-input h-10 w-full rounded-[11px] px-3.5 text-[15px]"
+                  className="sg-input h-10 w-full rounded-[11px] px-3.5 text-[13px]"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-[14px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
+                <label className="mb-1 block text-[12px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
                   Isi Catatan
                 </label>
                 <textarea
@@ -699,14 +699,14 @@ export function StickyNotesView({
                   value={fContent}
                   onChange={(e) => setFContent(e.target.value)}
                   placeholder="Tulis catatan singkat di sini..."
-                  className="sg-input w-full rounded-[11px] px-3.5 py-2.5 text-[15px] leading-relaxed"
+                  className="sg-input w-full rounded-[11px] px-3.5 py-2.5 text-[13px] leading-relaxed"
                 />
               </div>
 
               {/* Optional Checklist Builder */}
               <div>
-                <label className="mb-1.5 flex items-center gap-1.5 text-[14px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
-                  <CheckSquare className="h-3.5 w-3.5 text-[#0B5E68] dark:text-[#67D4DF]" strokeWidth={1.85} />
+                <label className="mb-1.5 flex items-center gap-1.5 text-[12px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
+                  <CheckSquare className="h-3.5 w-3.5 text-[var(--acc)] dark:text-[var(--acc-ink-dark)]" strokeWidth={1.85} />
                   <span>Daftar Centang (Opsional)</span>
                 </label>
                 {fChecklist.length > 0 && (
@@ -721,7 +721,7 @@ export function StickyNotesView({
                               prev.map((p) => (p.id === item.id ? { ...p, done: !p.done } : p))
                             )
                           }
-                          className="h-4 w-4 accent-[#0B5E68]"
+                          className="h-4 w-4 accent-[var(--acc)]"
                         />
                         <input
                           type="text"
@@ -733,7 +733,7 @@ export function StickyNotesView({
                               )
                             )
                           }
-                          className="sg-input h-8 flex-1 rounded-[8px] px-2.5 text-[14px]"
+                          className="sg-input h-8 flex-1 rounded-[8px] px-2.5 text-[12.5px]"
                         />
                         <button
                           type="button"
@@ -761,12 +761,12 @@ export function StickyNotesView({
                       }
                     }}
                     placeholder="Tambah poin ceklis lalu Enter..."
-                    className="sg-input h-9 flex-1 rounded-[10px] px-3 text-[14px]"
+                    className="sg-input h-9 flex-1 rounded-[10px] px-3 text-[12.5px]"
                   />
                   <button
                     type="button"
                     onClick={handleAddChecklistItem}
-                    className="sg-btn-soft h-9 shrink-0 px-3 text-[14px] font-semibold"
+                    className="sg-btn-soft h-9 shrink-0 px-3 text-[12px] font-semibold"
                   >
                     Tambah
                   </button>
@@ -775,13 +775,13 @@ export function StickyNotesView({
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-[14px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
+                  <label className="mb-1 block text-[12px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
                     Label
                   </label>
                   <select
                     value={fTag}
                     onChange={(e) => setFTag(e.target.value)}
-                    className="sg-input h-9 w-full rounded-[10px] px-3 text-[14px] font-medium"
+                    className="sg-input h-9 w-full rounded-[10px] px-3 text-[12.5px] font-medium"
                   >
                     {TAG_SUGGESTIONS.map((t) => (
                       <option key={t} value={t}>
@@ -791,7 +791,7 @@ export function StickyNotesView({
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block text-[14px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
+                  <label className="mb-1 block text-[12px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
                     Tautan Tanggal (Opsional)
                   </label>
                   <input
@@ -800,14 +800,14 @@ export function StickyNotesView({
                     min={undefined}
                     onChange={(e) => setFDueDate(e.target.value)}
                     placeholder={TODAY_ISO}
-                    className="sg-input h-9 w-full rounded-[10px] px-3 text-[14px] tabular-nums"
+                    className="sg-input h-9 w-full rounded-[10px] px-3 text-[12.5px] tabular-nums"
                   />
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                 <div>
-                  <p className="mb-1.5 text-[13px] font-semibold text-[#587078] dark:text-[#98AEB6]">
+                  <p className="mb-1.5 text-[11.5px] font-semibold text-[#587078] dark:text-[#98AEB6]">
                     Warna Catatan
                   </p>
                   <div className="flex items-center gap-2">
@@ -820,7 +820,7 @@ export function StickyNotesView({
                         aria-label={`Warna ${c.label}`}
                         className={`h-6 w-6 rounded-full transition-transform hover:scale-110 ${c.swatch} ${
                           fColor === c.id
-                            ? 'ring-2 ring-[#0B5E68] ring-offset-2 dark:ring-[#7CE0EA] dark:ring-offset-[#162126]'
+                            ? 'ring-2 ring-[var(--acc)] ring-offset-2 dark:ring-[#7CE0EA] dark:ring-offset-[#162126]'
                             : 'opacity-80 hover:opacity-100'
                         }`}
                       />
@@ -828,23 +828,23 @@ export function StickyNotesView({
                   </div>
                 </div>
 
-                <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#0B5E68]/15 bg-[#0B5E68]/[0.06] px-3 py-1.5 text-[14px] font-semibold text-[#0B5E68] dark:border-white/12 dark:bg-white/[0.06] dark:text-[#C8DCE2]">
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--acc)]/15 bg-[var(--acc)]/[0.06] px-3 py-1.5 text-[12px] font-semibold text-[#0B5E68] dark:border-white/12 dark:bg-white/[0.06] dark:text-[#C8DCE2]">
                   <input
                     type="checkbox"
                     checked={fPinned}
                     onChange={(e) => setFPinned(e.target.checked)}
-                    className="h-3.5 w-3.5 accent-[#0B5E68]"
+                    className="h-3.5 w-3.5 accent-[var(--acc)]"
                   />
                   <span>Sematkan di atas</span>
                 </label>
               </div>
             </div>
 
-            <div className="mt-5 flex items-center justify-end gap-2 border-t border-[#0B5E68]/10 pt-4 dark:border-white/10">
+            <div className="mt-5 flex items-center justify-end gap-2 border-t border-[var(--acc)]/10 pt-4 dark:border-white/10">
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="sg-btn-secondary h-9 px-4 text-[14px] font-semibold"
+                className="sg-btn-secondary h-9 px-4 text-[12.5px] font-semibold"
               >
                 Batal
               </button>
@@ -856,7 +856,7 @@ export function StickyNotesView({
                   !fContent.trim() &&
                   fChecklist.every((c) => !c.text.trim())
                 }
-                className="sg-glass-teal h-9 rounded-full px-5 text-[14px] font-semibold text-white disabled:opacity-45"
+                className="sg-glass-teal h-9 rounded-full px-5 text-[12.5px] font-semibold text-white disabled:opacity-45"
               >
                 Simpan Catatan
               </button>

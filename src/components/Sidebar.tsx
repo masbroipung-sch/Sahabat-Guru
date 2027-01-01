@@ -183,7 +183,7 @@ export function Sidebar({
                 }}
                 placeholder="Cari menu"
                 aria-label="Cari menu navigasi"
-                className="sg-bare-input min-w-0 flex-1 bg-transparent text-[15px] font-medium text-[#181B1F] placeholder:text-[#727982] focus:outline-none dark:text-[#EAF2F4] dark:placeholder:text-[#7C9199]"
+                className="sg-bare-input min-w-0 flex-1 bg-transparent text-[13px] font-medium text-[#181B1F] placeholder:text-[#727982] focus:outline-none dark:text-[#EAF2F4] dark:placeholder:text-[#7C9199]"
               />
               {searchQuery && (
                 <button
@@ -208,7 +208,7 @@ export function Sidebar({
           {isSearching ? (
             <div className="space-y-1 pt-0.5">
               {searchResults.length === 0 ? (
-                <p className="px-3 py-4 text-[14px] text-[#727982] dark:text-[#869BA3]">
+                <p className="px-3 py-4 text-[12.5px] text-[#727982] dark:text-[#869BA3]">
                   Menu tidak ditemukan.
                 </p>
               ) : (
@@ -225,8 +225,8 @@ export function Sidebar({
                           : 'border border-transparent text-[#4B525A] hover:bg-black/[0.035] hover:text-[#181B1F] dark:text-[#98AEB6] dark:hover:bg-white/[0.05] dark:hover:text-white'
                       }`}
                     >
-                      <p className="truncate text-[15px] font-semibold">{info.title}</p>
-                      <p className="truncate text-[13px] text-[#727982] dark:text-[#7C9199]">
+                      <p className="truncate text-[13px] font-semibold">{info.title}</p>
+                      <p className="truncate text-[11px] text-[#727982] dark:text-[#7C9199]">
                         {info.subtitle}
                       </p>
                     </button>
@@ -236,12 +236,10 @@ export function Sidebar({
             </div>
           ) : (
             <ul className="space-y-0.5">
-              {primaryItems.filter((item) => item.id !== 'daftar-nilai' || !primaryItems.some((i) => i.id === 'asesmen')).map((item) => {
+              {primaryItems.map((item) => {
                 const Icon = item.icon;
                 const isActive =
-                  activeRoute === item.id || Boolean(item.aliases?.includes(activeRoute)) ||
-                  (item.id === 'asesmen' &&
-                    primaryItems.some((i) => i.id === 'daftar-nilai' && (i.id === activeRoute || i.aliases?.includes(activeRoute))));
+                  activeRoute === item.id || Boolean(item.aliases?.includes(activeRoute));
 
                 return (
                   <li key={item.id}>
@@ -250,7 +248,7 @@ export function Sidebar({
                       onClick={() => handleSelectRoute(item.id, isMobileDrawer)}
                       title={isNarrow ? item.label : undefined}
                       aria-current={isActive ? 'page' : undefined}
-                      className={`group flex w-full items-center rounded-[10px] text-[15px] transition-all duration-150 ${
+                      className={`group flex w-full items-center rounded-[10px] text-[13.5px] transition-all duration-150 ${
                         isNarrow ? 'mx-auto h-10 w-10 justify-center p-0' : 'gap-3 px-3 py-2.5'
                       } ${
                         isActive
@@ -291,7 +289,7 @@ export function Sidebar({
                       if (isMobileDrawer) onCloseMobile();
                     }}
                     title={isNarrow ? 'Asisten AI' : undefined}
-                    className={`group flex w-full items-center rounded-[10px] border border-transparent text-[15px] font-medium text-[#5A6169] transition-all duration-150 hover:bg-black/[0.035] hover:text-[#181B1F] dark:text-[#96AAB2] dark:hover:bg-white/[0.05] dark:hover:text-[#EAF2F4] ${
+                    className={`group flex w-full items-center rounded-[10px] border border-transparent text-[13.5px] font-medium text-[#5A6169] transition-all duration-150 hover:bg-black/[0.035] hover:text-[#181B1F] dark:text-[#96AAB2] dark:hover:bg-white/[0.05] dark:hover:text-[#EAF2F4] ${
                       isNarrow ? 'mx-auto h-10 w-10 justify-center p-0' : 'gap-3 px-3 py-2.5'
                     }`}
                   >
@@ -315,7 +313,7 @@ export function Sidebar({
                         onClick={() => handleSelectRoute(settingsItem.id, isMobileDrawer)}
                         title={isNarrow ? settingsItem.label : undefined}
                         aria-current={isSettingsActive ? 'page' : undefined}
-                        className={`group flex w-full items-center rounded-[10px] text-[15px] transition-all duration-150 ${
+                        className={`group flex w-full items-center rounded-[10px] text-[13.5px] transition-all duration-150 ${
                           isNarrow ? 'mx-auto h-10 w-10 justify-center p-0' : 'gap-3 px-3 py-2.5'
                         } ${
                           isSettingsActive
@@ -346,7 +344,7 @@ export function Sidebar({
   return (
     <>
       <aside
-        className={`sg-rail hidden h-full shrink-0 border-r border-[#1B2B31]/[0.07] transition-[width] duration-200 dark:border-white/[0.08] lg:block ${
+        className={`hidden h-full shrink-0 border-r border-[#1B2B31]/[0.07] transition-[width] duration-200 dark:border-white/[0.08] lg:block ${
           collapsed ? 'w-[var(--width-sidebar-collapsed)]' : 'w-[236px]'
         }`}
       >
@@ -357,7 +355,7 @@ export function Sidebar({
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="sg-modal-backdrop absolute inset-0" onClick={onCloseMobile} />
           <aside
-            className="sg-rail relative z-10 h-dvh w-[276px] max-w-[85vw] border-r border-[#1B2B31]/[0.08] shadow-2xl dark:border-white/[0.08]"
+            className="relative z-10 h-dvh w-[276px] max-w-[85vw] border-r border-[#1B2B31]/[0.08] shadow-2xl dark:border-white/[0.08]"
             style={{ paddingLeft: 'env(safe-area-inset-left)' }}
           >
             {renderSidebarContent(true)}

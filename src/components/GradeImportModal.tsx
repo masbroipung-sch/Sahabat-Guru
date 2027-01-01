@@ -213,12 +213,12 @@ export function GradeImportModal({
 
       <div className="sg-glass-modal relative z-10 flex max-h-[90dvh] w-full max-w-4xl flex-col overflow-hidden rounded-[22px]">
         {/* Modal Header */}
-        <div className="flex items-start justify-between gap-3 border-b border-[#0B5E68]/12 px-5 py-4 dark:border-white/10">
+        <div className="flex items-start justify-between gap-3 border-b border-[var(--acc)]/12 px-5 py-4 dark:border-white/10">
           <div className="min-w-0">
             <h3 className="text-[16px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
               Impor Nilai dari Aplikasi Asesmen
             </h3>
-            <p className="mt-0.5 text-[14px] text-[#587078] dark:text-[#98AEB6]">
+            <p className="mt-0.5 text-[12px] text-[#587078] dark:text-[#98AEB6]">
               {className} · {subject} · Semester {semester} — nilai hasil impor tetap bisa diedit manual kapan saja.
             </p>
           </div>
@@ -226,14 +226,14 @@ export function GradeImportModal({
             type="button"
             onClick={onClose}
             aria-label="Tutup"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#0B5E68]/15 bg-white/80 text-[#587078] transition-colors hover:bg-white hover:text-[#1B2B31] dark:border-white/12 dark:bg-white/10 dark:text-[#C8DCE2]"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--acc)]/15 bg-white/80 text-[#587078] transition-colors hover:bg-white hover:text-[#1B2B31] dark:border-white/12 dark:bg-white/10 dark:text-[#C8DCE2]"
           >
             <X className="h-4 w-4" strokeWidth={1.8} />
           </button>
         </div>
 
         {/* Mode Tabs */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#0B5E68]/10 px-5 py-2.5 dark:border-white/10">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--acc)]/10 px-5 py-2.5 dark:border-white/10">
           <div className="inline-flex flex-wrap items-center gap-1 rounded-full bg-slate-200/70 p-1 dark:bg-white/[0.06]">
             <button
               type="button"
@@ -241,7 +241,7 @@ export function GradeImportModal({
                 setActiveTab('file');
                 setErrorMsg(null);
               }}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[14px] font-semibold transition-all ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-all ${
                 activeTab === 'file'
                   ? 'bg-white text-[#0B5962] shadow-sm dark:bg-[#1C323B] dark:text-[#7CE0EA]'
                   : 'text-[#4B636B] hover:bg-white/50 hover:text-[#1B2B31] dark:text-[#A4B9C1] dark:hover:bg-white/10'
@@ -257,7 +257,7 @@ export function GradeImportModal({
                 setActiveTab('paste');
                 setErrorMsg(null);
               }}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[14px] font-semibold transition-all ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-all ${
                 activeTab === 'paste'
                   ? 'bg-white text-[#0B5962] shadow-sm dark:bg-[#1C323B] dark:text-[#7CE0EA]'
                   : 'text-[#4B636B] hover:bg-white/50 hover:text-[#1B2B31] dark:text-[#A4B9C1] dark:hover:bg-white/10'
@@ -273,7 +273,7 @@ export function GradeImportModal({
                 setActiveTab('template');
                 setErrorMsg(null);
               }}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[14px] font-semibold transition-all ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-all ${
                 activeTab === 'template'
                   ? 'bg-white text-[#0B5962] shadow-sm dark:bg-[#1C323B] dark:text-[#7CE0EA]'
                   : 'text-[#4B636B] hover:bg-white/50 hover:text-[#1B2B31] dark:text-[#A4B9C1] dark:hover:bg-white/10'
@@ -289,7 +289,7 @@ export function GradeImportModal({
               href={sourceAppUrl.trim()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#0B5E68]/25 bg-[#0B5E68]/10 px-3 py-1.5 text-[13px] font-semibold text-[#0B5962] transition-colors hover:bg-[#0B5E68]/16 dark:border-[#25A4B2]/35 dark:bg-[#25A4B2]/16 dark:text-[#7CE0EA]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--acc)]/25 bg-[var(--acc)]/10 px-3 py-1.5 text-[11.5px] font-semibold text-[#0B5962] transition-colors hover:bg-[var(--acc)]/16 dark:border-[var(--acc-dark)]/35 dark:bg-[var(--acc-dark)]/16 dark:text-[#7CE0EA]"
             >
               <span>Buka Aplikasi Asesmen</span>
               <ExternalLink className="h-3 w-3" strokeWidth={1.85} />
@@ -303,15 +303,15 @@ export function GradeImportModal({
             <div className="space-y-3">
               <div
                 onClick={() => fileInputRef.current?.click()}
-                className="flex cursor-pointer flex-col items-center justify-center rounded-[16px] border-2 border-dashed border-[#0B5E68]/30 bg-sky-50/75 px-5 py-7 text-center transition-colors hover:border-[#0B5E68]/55 hover:bg-sky-50 dark:border-[#25A4B2]/35 dark:bg-[#162931] dark:hover:border-[#52C6D2]/60"
+                className="flex cursor-pointer flex-col items-center justify-center rounded-[16px] border-2 border-dashed border-[var(--acc)]/30 bg-sky-50/75 px-5 py-7 text-center transition-colors hover:border-[var(--acc)]/55 hover:bg-sky-50 dark:border-[var(--acc-dark)]/35 dark:bg-[#162931] dark:hover:border-[#52C6D2]/60"
               >
-                <div className="mb-2.5 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0B5E68]/14 text-[#0B5E68] dark:bg-[#25A4B2]/20 dark:text-[#67D4DF]">
+                <div className="mb-2.5 flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--acc)]/14 text-[var(--acc)] dark:bg-[var(--acc-dark)]/20 dark:text-[var(--acc-ink-dark)]">
                   <FileSpreadsheet className="h-5 w-5" strokeWidth={1.75} />
                 </div>
-                <p className="text-[15px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
+                <p className="text-[13.5px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
                   {parsedFile ? `File dimuat: ${parsedFile.fileName}` : 'Pilih file ekspor dari aplikasi asesmen'}
                 </p>
-                <p className="mt-1 text-[14px] text-[#587078] dark:text-[#98AEB6]">
+                <p className="mt-1 text-[12px] text-[#587078] dark:text-[#98AEB6]">
                   Mendukung Excel (.xlsx, .xls), CSV (.csv), dan JSON (.json). Kolom SH, SAS, dan TP dideteksi otomatis.
                 </p>
                 <input
@@ -324,7 +324,7 @@ export function GradeImportModal({
               </div>
 
               {parsedFile && parsedFile.sheets.length > 1 && (
-                <div className="flex flex-wrap items-center gap-2 text-[14px]">
+                <div className="flex flex-wrap items-center gap-2 text-[12px]">
                   <span className="font-semibold text-[#334A52] dark:text-[#C8DCE2]">
                     Pilih Sheet:
                   </span>
@@ -334,7 +334,7 @@ export function GradeImportModal({
                       const idx = Number(e.target.value);
                       applyParsedTable(parsedFile, idx);
                     }}
-                    className="sg-input h-8 rounded-lg px-2.5 text-[14px] font-semibold"
+                    className="sg-input h-8 rounded-lg px-2.5 text-[12px] font-semibold"
                   >
                     {parsedFile.sheets.map((s, idx) => (
                       <option key={s.sheetName} value={idx}>
@@ -349,7 +349,7 @@ export function GradeImportModal({
 
           {activeTab === 'paste' && (
             <div className="space-y-2.5">
-              <p className="text-[14px] text-[#456069] dark:text-[#A4B9C1]">
+              <p className="text-[12px] text-[#456069] dark:text-[#A4B9C1]">
                 Salin tabel nilai dari aplikasi asesmen, Excel, atau Google Sheets (termasuk baris judul kolom), lalu tempel di bawah ini.
               </p>
               <textarea
@@ -357,13 +357,13 @@ export function GradeImportModal({
                 onChange={(e) => setPastedText(e.target.value)}
                 rows={5}
                 placeholder={'Nama Murid\tSH 1\tSH 2\tSAS\tTP Tercapai\tTP Belum Tercapai\nADENA SASKIRANA ARUNDATI\t88\t90\t85\tTP 1, TP 2\t—'}
-                className="sg-input w-full rounded-[12px] p-3 font-mono text-[13px] leading-relaxed"
+                className="sg-input w-full rounded-[12px] p-3 font-mono text-[11.5px] leading-relaxed"
               />
               <div className="flex justify-end">
                 <button
                   type="button"
                   onClick={handleParsePaste}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[#0B5E68] px-4 text-[14px] font-semibold text-white transition-colors hover:bg-[#0B5962]"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[var(--acc)] px-4 text-[12px] font-semibold text-white transition-colors hover:bg-[#0B5962]"
                 >
                   <ClipboardPaste className="h-3.5 w-3.5" strokeWidth={1.8} />
                   <span>Baca Tabel</span>
@@ -374,11 +374,11 @@ export function GradeImportModal({
 
           {activeTab === 'template' && (
             <div className="grid gap-4 md:grid-cols-2">
-              <div className="rounded-[16px] border border-[#0B5E68]/16 bg-slate-50/90 p-4 dark:border-white/10 dark:bg-[#16272F]">
-                <h4 className="text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+              <div className="rounded-[16px] border border-[var(--acc)]/16 bg-slate-50/90 p-4 dark:border-white/10 dark:bg-[#16272F]">
+                <h4 className="text-[13.5px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                   Unduh Template Excel Kelas Ini
                 </h4>
-                <p className="mt-1 text-[14px] leading-relaxed text-[#587078] dark:text-[#98AEB6]">
+                <p className="mt-1 text-[12px] leading-relaxed text-[#587078] dark:text-[#98AEB6]">
                   Berisi daftar {students.length} murid {className} beserta kolom NISN, SH 1–3, SAS, TP Tercapai, dan TP Belum Tercapai yang langsung cocok dengan Daftar Nilai.
                 </p>
                 <button
@@ -391,18 +391,18 @@ export function GradeImportModal({
                       students,
                     })
                   }
-                  className="mt-3.5 inline-flex h-9 items-center gap-1.5 rounded-full bg-[#0B5E68] px-4 text-[14px] font-semibold text-white transition-colors hover:bg-[#0B5962]"
+                  className="mt-3.5 inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--acc)] px-4 text-[12px] font-semibold text-white transition-colors hover:bg-[#0B5962]"
                 >
                   <Download className="h-3.5 w-3.5" strokeWidth={1.8} />
                   <span>Unduh Template .xlsx</span>
                 </button>
               </div>
 
-              <div className="rounded-[16px] border border-[#0B5E68]/16 bg-slate-50/90 p-4 dark:border-white/10 dark:bg-[#16272F]">
-                <h4 className="text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+              <div className="rounded-[16px] border border-[var(--acc)]/16 bg-slate-50/90 p-4 dark:border-white/10 dark:bg-[#16272F]">
+                <h4 className="text-[13.5px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                   Tautan Aplikasi Asesmen Anda
                 </h4>
-                <p className="mt-1 text-[14px] leading-relaxed text-[#587078] dark:text-[#98AEB6]">
+                <p className="mt-1 text-[12px] leading-relaxed text-[#587078] dark:text-[#98AEB6]">
                   Simpan alamat aplikasi asesmen Semester 1 agar mudah dibuka dari tombol di atas setiap kali ingin mengekspor nilai.
                 </p>
                 <div className="mt-3 flex items-center gap-2">
@@ -411,18 +411,18 @@ export function GradeImportModal({
                     value={urlDraft}
                     onChange={(e) => setUrlDraft(e.target.value)}
                     placeholder="https://ai.studio/apps/..."
-                    className="sg-input h-9 flex-1 rounded-lg px-3 text-[14px]"
+                    className="sg-input h-9 flex-1 rounded-lg px-3 text-[12px]"
                   />
                   <button
                     type="button"
                     onClick={handleSaveUrl}
-                    className="sg-btn-soft h-9 shrink-0 px-4 text-[14px] font-semibold"
+                    className="sg-btn-soft h-9 shrink-0 px-4 text-[12px] font-semibold"
                   >
                     Simpan
                   </button>
                 </div>
                 {urlSavedMsg && (
-                  <p className="mt-1.5 text-[13px] font-medium text-emerald-700 dark:text-emerald-300">
+                  <p className="mt-1.5 text-[11.5px] font-medium text-emerald-700 dark:text-emerald-300">
                     Tautan berhasil disimpan.
                   </p>
                 )}
@@ -431,7 +431,7 @@ export function GradeImportModal({
           )}
 
           {errorMsg && (
-            <div className="flex items-start gap-2 rounded-[12px] border border-rose-500/25 bg-rose-500/10 px-3.5 py-2.5 text-[14px] font-medium text-rose-700 dark:text-rose-300">
+            <div className="flex items-start gap-2 rounded-[12px] border border-rose-500/25 bg-rose-500/10 px-3.5 py-2.5 text-[12px] font-medium text-rose-700 dark:text-rose-300">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.8} />
               <span>{errorMsg}</span>
             </div>
@@ -439,10 +439,10 @@ export function GradeImportModal({
 
           {/* Column Mapping & Match Preview */}
           {activeSheet && activeTab !== 'template' && (
-            <div className="space-y-4 border-t border-[#0B5E68]/12 pt-4 dark:border-white/10">
+            <div className="space-y-4 border-t border-[var(--acc)]/12 pt-4 dark:border-white/10">
               {/* Summary Row */}
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-2 text-[14px]">
+                <div className="flex flex-wrap items-center gap-2 text-[12px]">
                   <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/14 px-2.5 py-1 font-semibold text-emerald-800 dark:bg-emerald-400/20 dark:text-emerald-200">
                     <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={1.8} />
                     {stats.matched} murid cocok
@@ -461,21 +461,21 @@ export function GradeImportModal({
                     </span>
                   )}
                   {(stats.hasTpAch || stats.hasTpUnach) && (
-                    <span className="rounded-full bg-[#0B5E68]/14 px-2.5 py-1 font-semibold text-[#0B5962] dark:bg-[#25A4B2]/20 dark:text-[#7CE0EA]">
+                    <span className="rounded-full bg-[var(--acc)]/14 px-2.5 py-1 font-semibold text-[#0B5962] dark:bg-[var(--acc-dark)]/20 dark:text-[#7CE0EA]">
                       TP terdeteksi
                     </span>
                   )}
                 </div>
 
                 {/* Merge vs Replace Mode */}
-                <div className="flex items-center gap-2 text-[14px]">
+                <div className="flex items-center gap-2 text-[12px]">
                   <label className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-[#334A52] dark:text-[#C8DCE2]">
                     <input
                       type="radio"
                       name="import-mode"
                       checked={importMode === 'merge'}
                       onChange={() => setImportMode('merge')}
-                      className="accent-[#0B5E68]"
+                      className="accent-[var(--acc)]"
                     />
                     <span>Gabungkan</span>
                   </label>
@@ -485,7 +485,7 @@ export function GradeImportModal({
                       name="import-mode"
                       checked={importMode === 'replace'}
                       onChange={() => setImportMode('replace')}
-                      className="accent-[#0B5E68]"
+                      className="accent-[var(--acc)]"
                     />
                     <span>Ganti Sheet Ini</span>
                   </label>
@@ -494,25 +494,25 @@ export function GradeImportModal({
 
               {/* Column Mapper Grid */}
               <div className="space-y-2">
-                <p className="text-[14px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
+                <p className="text-[12px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
                   Cocokkan Kolom Sumber
                 </p>
                 <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                   {mappings.map((col) => (
                     <div
                       key={col.index}
-                      className="flex flex-col gap-1.5 rounded-[11px] border border-[#0B5E68]/14 bg-slate-50/90 p-2.5 dark:border-white/10 dark:bg-[#172830]"
+                      className="flex flex-col gap-1.5 rounded-[11px] border border-[var(--acc)]/14 bg-slate-50/90 p-2.5 dark:border-white/10 dark:bg-[#172830]"
                     >
                       <span
                         title={col.header}
-                        className="truncate text-[13px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]"
+                        className="truncate text-[11.5px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]"
                       >
                         {col.header}
                       </span>
                       <select
                         value={col.role}
                         onChange={(e) => handleRoleChange(col.index, e.target.value as ColumnRole)}
-                        className="sg-input h-8 rounded-lg px-2 text-[13px] font-medium"
+                        className="sg-input h-8 rounded-lg px-2 text-[11.5px] font-medium"
                       >
                         {ROLE_OPTIONS.map((opt) => (
                           <option key={opt.value} value={opt.value}>
@@ -527,11 +527,11 @@ export function GradeImportModal({
 
               {/* Preview Table */}
               <div className="space-y-1.5">
-                <p className="text-[14px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
+                <p className="text-[12px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
                   Pratinjau Hasil Pencocokan ({Math.min(8, matchedRows.length)} dari {matchedRows.length} baris)
                 </p>
-                <div className="overflow-x-auto rounded-[16px] border border-[#0B5E68]/12 bg-white/95 dark:border-white/10 dark:bg-[#162126]/95">
-                  <table className="sg-table-grid w-full min-w-[600px] text-left text-[13px]">
+                <div className="overflow-x-auto rounded-[16px] border border-[var(--acc)]/12 bg-white/95 dark:border-white/10 dark:bg-[#162126]/95">
+                  <table className="sg-table-grid w-full min-w-[600px] text-left text-[11.5px]">
                     <thead>
                       <tr>
                         <th className="px-2.5 py-2">Nama di File</th>
@@ -574,12 +574,12 @@ export function GradeImportModal({
                             </td>
                           )}
                           {stats.hasTpAch && (
-                            <td className="max-w-[140px] truncate px-2 py-1.5 text-[13px]">
+                            <td className="max-w-[140px] truncate px-2 py-1.5 text-[11px]">
                               {r.tpAchieved || '—'}
                             </td>
                           )}
                           {stats.hasTpUnach && (
-                            <td className="max-w-[140px] truncate px-2 py-1.5 text-[13px]">
+                            <td className="max-w-[140px] truncate px-2 py-1.5 text-[11px]">
                               {r.tpUnachieved || '—'}
                             </td>
                           )}
@@ -594,8 +594,8 @@ export function GradeImportModal({
         </div>
 
         {/* Modal Footer */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#0B5E68]/12 px-5 py-3.5 dark:border-white/10">
-          <p className="text-[13px] text-[#587078] dark:text-[#98AEB6]">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--acc)]/12 px-5 py-3.5 dark:border-white/10">
+          <p className="text-[11.5px] text-[#587078] dark:text-[#98AEB6]">
             {activeSheet && stats.matched > 0
               ? `Siap menerapkan nilai untuk ${stats.matched} murid ke ${className}.`
               : 'Pilih file atau tempel tabel untuk melihat pratinjau.'}
@@ -605,7 +605,7 @@ export function GradeImportModal({
             <button
               type="button"
               onClick={onClose}
-              className="sg-btn-secondary h-9 px-4 text-[14px] font-semibold"
+              className="sg-btn-secondary h-9 px-4 text-[12.5px] font-semibold"
             >
               Batal
             </button>
@@ -613,7 +613,7 @@ export function GradeImportModal({
               type="button"
               disabled={!activeSheet || stats.matched === 0}
               onClick={handleConfirmImport}
-              className="sg-glass-teal h-9 rounded-full px-5 text-[14px] font-semibold text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-45"
+              className="sg-glass-teal h-9 rounded-full px-5 text-[12.5px] font-semibold text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-45"
             >
               Terapkan ke Daftar Nilai
             </button>

@@ -1,6 +1,3 @@
-// Tanggal perangkat (zona waktu lokal), dibaca saat aplikasi dimuat.
-const now = new Date();
-export const TODAY_ISO = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 
 export const INDONESIAN_MONTHS = [
   'Januari',
@@ -115,3 +112,7 @@ export function formatRelativeDue(targetIso: string): string {
   if (diff <= 7) return `${diff} hari lagi`;
   return formatShortDate(targetIso);
 }
+
+/** Tanggal perangkat saat aplikasi dibuka. */
+export const TODAY_ISO = toIsoDate(new Date());
+export const TODAY_DAY = INDONESIAN_DAYS_FULL[new Date().getDay()];

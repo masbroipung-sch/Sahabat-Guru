@@ -1,17 +1,17 @@
-@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap');
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ==========================================================================
    SAHABAT GURU — DESIGN SYSTEM TOKENS (Frosted Mint–Teal Glass · Light & Dark)
    Brand: SAHABAT GURU — Your Teaching & Administration Companion
-   Primary Accent: Oceanic Teal (#0B5E68 Light / #25A4B2 Dark)
+   Primary Accent: Oceanic Teal (var(--acc) Light / #25A4B2 Dark)
    Zero Orange / Amber / Yellow Policy
    ========================================================================== */
 
 @theme {
   /* 1. COLORS — Brand & Glass Palette */
-  --color-emerald: #0B5E68;
+  --color-emerald: var(--acc);
   --color-emerald-hover: #0B606B;
   --color-emerald-deep: #094D56;
   --color-emerald-soft: #E0F2F4;
@@ -19,7 +19,7 @@
 
   --color-forest: #1B2B31;
   --color-forest-mid: #284048;
-  --color-teal: #0B5E68;
+  --color-teal: var(--acc);
   --color-teal-soft: #E0F2F4;
   --color-teal-ink: #0B606B;
 
@@ -42,14 +42,14 @@
   --color-surface-muted: #E4F0F0;
 
   /* Primary Action Accent (Oceanic Teal) */
-  --color-coral: #0B5E68;
+  --color-coral: var(--acc);
   --color-coral-hover: #0B606B;
   --color-coral-soft: #E0F2F4;
   --color-coral-ink: #0B606B;
 
-  --color-border-hairline: rgba(11, 94, 104, 0.14);
-  --color-border-soft: rgba(11, 94, 104, 0.09);
-  --color-border-strong: rgba(11, 94, 104, 0.24);
+  --color-border-hairline: rgba(15, 118, 130, 0.14);
+  --color-border-soft: rgba(15, 118, 130, 0.09);
+  --color-border-strong: rgba(15, 118, 130, 0.24);
 
   --color-ink: #1B2B31;
   --color-ink-secondary: #334A52;
@@ -58,8 +58,8 @@
   --color-ink-disabled: #94A8B0;
 
   /* Semantic Aliases */
-  --color-sage: #0B5E68;
-  --color-sage-strong: #0B5E68;
+  --color-sage: var(--acc);
+  --color-sage-strong: var(--acc);
   --color-sage-hover: #0B606B;
   --color-sage-ink: #0B606B;
   --color-sage-soft: #E0F2F4;
@@ -74,16 +74,16 @@
 
   /* Calendar Category Palette (Zero Orange/Amber/Yellow) */
   --color-cat-agenda: #059669;
-  --color-cat-mengajar: #0B5E68;
+  --color-cat-mengajar: var(--acc);
   --color-cat-pribadi: #6366F1;
   --color-cat-administrasi: #0891B2;
   --color-cat-libur: #E11D48;
   --color-cat-khusus: #4F46E5;
 
   /* 2. TYPOGRAPHY — Plus Jakarta Sans, Outfit (Brand), & JetBrains Mono */
-  --font-sans: "Atkinson Hyperlegible Next", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Atkinson Hyperlegible Next", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-brand: "Outfit", "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Figtree", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Figtree", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-brand: "Outfit", "Figtree", "Plus Jakarta Sans", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --text-display: 1.875rem;
@@ -135,10 +135,10 @@
   --shadow-card: 0 6px 24px -8px rgba(15, 52, 60, 0.09), 0 1px 3px rgba(15, 52, 60, 0.04);
   --shadow-glass: 0 12px 32px -12px rgba(15, 52, 60, 0.11), 0 2px 6px rgba(15, 52, 60, 0.04);
   --shadow-glass-hover: 0 16px 36px -12px rgba(15, 52, 60, 0.15), 0 3px 10px rgba(15, 52, 60, 0.05);
-  --shadow-hero: 0 16px 36px -14px rgba(11, 94, 104, 0.36), 0 4px 10px rgba(15, 42, 48, 0.08);
+  --shadow-hero: 0 16px 36px -14px rgba(15, 118, 130, 0.36), 0 4px 10px rgba(15, 42, 48, 0.08);
   --shadow-control: 0 2px 6px rgba(15, 42, 48, 0.07);
-  --shadow-button-primary: 0 10px 22px -8px rgba(11, 94, 104, 0.46), 0 2px 4px rgba(11, 94, 104, 0.22);
-  --shadow-button-coral: 0 10px 22px -8px rgba(11, 94, 104, 0.46), 0 2px 4px rgba(11, 94, 104, 0.22);
+  --shadow-button-primary: 0 10px 22px -8px rgba(15, 118, 130, 0.46), 0 2px 4px rgba(15, 118, 130, 0.22);
+  --shadow-button-coral: 0 10px 22px -8px rgba(15, 118, 130, 0.46), 0 2px 4px rgba(15, 118, 130, 0.22);
   --shadow-button-ai: 0 4px 12px -4px rgba(79, 70, 229, 0.22);
   --shadow-popover: 0 18px 44px -12px rgba(15, 42, 48, 0.18), 0 4px 14px -2px rgba(15, 42, 48, 0.06);
   --shadow-modal: 0 26px 64px -14px rgba(15, 42, 48, 0.26);
@@ -156,9 +156,9 @@
   --sg-ink-2: #334A52;
   --sg-muted: #587078;
   --sg-subtle: #6B838B;
-  --sg-accent: #0B5E68;
+  --sg-accent: var(--acc);
   --sg-accent-hover: #0B606B;
-  --sg-accent-soft: rgba(11, 94, 104, 0.11);
+  --sg-accent-soft: rgba(15, 118, 130, 0.11);
 
   --sg-shell-bg: rgba(255, 255, 255, 0.56);
   --sg-shell-border: rgba(255, 255, 255, 0.78);
@@ -182,18 +182,18 @@
   --sg-cell-border: rgba(15, 42, 58, 0.14);
 
   --sg-cat-emerald: #047857;
-  --sg-cat-teal: #0B5E68;
+  --sg-cat-teal: var(--acc);
   --sg-cat-indigo: #4338CA;
   --sg-cat-cyan: #0E7490;
   --sg-cat-rose: #BE123C;
 
   --border-width-hairline: 1px;
   --border-hairline: 1px solid var(--sg-divider);
-  --border-soft: 1px solid rgba(11, 94, 104, 0.09);
-  --border-strong: 1px solid rgba(11, 94, 104, 0.24);
+  --border-soft: 1px solid rgba(15, 118, 130, 0.09);
+  --border-strong: 1px solid rgba(15, 118, 130, 0.24);
   --border-glass: 1px solid var(--sg-card-border);
   --border-glass-subtle: 1px solid var(--sg-divider);
-  --focus-ring-sage: 0 0 0 3px rgba(11, 94, 104, 0.24);
+  --focus-ring-sage: 0 0 0 3px rgba(15, 118, 130, 0.24);
 
   --height-topbar: 66px;
   --width-sidebar: 256px;
@@ -370,7 +370,7 @@
 
   @media (hover: hover) {
     button:not(:disabled)[class*="border"]:not(.sg-glass-teal):not(.sg-glass-emerald):not(.sg-glass-coral):not(.sg-glass-interactive):not([class*="rounded-[16px]"]):not([class*="rounded-[20px]"]):hover {
-      border-color: rgba(11, 94, 104, 0.28);
+      border-color: rgba(15, 118, 130, 0.28);
       box-shadow: 0 6px 16px -8px rgba(15, 52, 60, 0.16);
     }
 
@@ -399,12 +399,12 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgba(11, 94, 104, 0.22);
+    background: rgba(15, 118, 130, 0.22);
     border-radius: var(--radius-full);
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(11, 94, 104, 0.38);
+    background: rgba(15, 118, 130, 0.38);
   }
 
   .dark ::-webkit-scrollbar-thumb {
@@ -435,7 +435,7 @@
   .dark .sg-ambient-bg {
     background-color: #0E1619;
     background-image:
-      radial-gradient(60rem 44rem at 8% 4%, rgba(11, 94, 104, 0.32), transparent 60%),
+      radial-gradient(60rem 44rem at 8% 4%, rgba(15, 118, 130, 0.32), transparent 60%),
       radial-gradient(56rem 42rem at 94% 6%, rgba(37, 164, 178, 0.22), transparent 58%),
       radial-gradient(50rem 38rem at 52% 52%, rgba(88, 92, 164, 0.18), transparent 64%),
       radial-gradient(46rem 34rem at 14% 92%, rgba(13, 110, 122, 0.24), transparent 60%),
@@ -527,7 +527,7 @@
   .sg-glass-interactive:hover {
     transform: translateY(-2px);
     background: var(--sg-card-hover-bg);
-    border-color: rgba(11, 94, 104, 0.28);
+    border-color: rgba(15, 118, 130, 0.28);
     box-shadow:
       0 16px 34px -12px rgba(15, 52, 60, 0.15),
       inset 0 1px 0 var(--sg-inner-highlight);
@@ -683,7 +683,7 @@
   }
 
   .sg-table-grid tbody tr:hover td {
-    background-color: rgba(11, 94, 104, 0.025);
+    background-color: rgba(15, 118, 130, 0.025);
   }
 
   .sg-table-grid tbody tr:last-child td {
@@ -717,8 +717,8 @@
   .sg-glass-emerald,
   .sg-glass-teal,
   .sg-glass-coral {
-    background: #0B5E68;
-    border: 1px solid #0B5E68;
+    background: var(--acc);
+    border: 1px solid var(--acc);
     box-shadow: 0 1px 2px rgba(15, 42, 58, 0.14);
     transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
   }
@@ -728,7 +728,7 @@
   .sg-glass-coral:not(:disabled):hover {
     background: #0B606B;
     border-color: #0B606B;
-    box-shadow: 0 2px 6px rgba(11, 94, 104, 0.22);
+    box-shadow: 0 2px 6px rgba(15, 118, 130, 0.22);
   }
 
   .sg-glass-emerald:not(:disabled):active,
@@ -759,7 +759,7 @@
   /* Semantic Harmonious Pill Button System (Unified Rounded-Full Geometry) */
   .sg-btn-secondary {
     border-radius: 9999px;
-    border: 1px solid rgba(11, 94, 104, 0.16);
+    border: 1px solid rgba(15, 118, 130, 0.16);
     background: rgba(255, 255, 255, 0.85);
     color: #334A52;
     transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
@@ -767,8 +767,8 @@
 
   .sg-btn-secondary:not(:disabled):hover {
     background: #FFFFFF;
-    border-color: rgba(11, 94, 104, 0.30);
-    color: #0B5E68;
+    border-color: rgba(15, 118, 130, 0.30);
+    color: var(--acc);
   }
 
   .dark .sg-btn-secondary {
@@ -786,15 +786,15 @@
   /* Soft Teal — Manual actions, Tambah Baris/Kolom, Sinkron/Tarik, Rekap */
   .sg-btn-soft {
     border-radius: 9999px;
-    border: 1px solid rgba(11, 94, 104, 0.18);
-    background: rgba(11, 94, 104, 0.09);
+    border: 1px solid rgba(15, 118, 130, 0.18);
+    background: rgba(15, 118, 130, 0.09);
     color: #0B5E68;
     transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
   }
 
   .sg-btn-soft:not(:disabled):hover {
-    border-color: rgba(11, 94, 104, 0.32);
-    background: rgba(11, 94, 104, 0.15);
+    border-color: rgba(15, 118, 130, 0.32);
+    background: rgba(15, 118, 130, 0.15);
     color: #094E57;
   }
 
@@ -996,7 +996,7 @@
 
   /* 7. Oceanic Teal Hero Banner */
   .sg-hero {
-    background: linear-gradient(125deg, rgba(13, 110, 122, 0.92) 0%, rgba(11, 94, 104, 0.88) 55%, rgba(27, 146, 158, 0.84) 100%);
+    background: linear-gradient(125deg, rgba(13, 110, 122, 0.92) 0%, rgba(15, 118, 130, 0.88) 55%, rgba(27, 146, 158, 0.84) 100%);
     backdrop-filter: blur(18px) saturate(165%);
     -webkit-backdrop-filter: blur(18px) saturate(165%);
     border: 1px solid rgba(255, 255, 255, 0.28);
@@ -1026,12 +1026,12 @@
     border: 1px solid rgba(165, 216, 245, 0.78);
     border-radius: 1rem;
     box-shadow:
-      0 8px 24px -10px rgba(11, 94, 104, 0.16),
+      0 8px 24px -10px rgba(15, 118, 130, 0.16),
       inset 0 1px 0 rgba(255, 255, 255, 0.9);
   }
 
   .dark .sg-ai-panel {
-    background: linear-gradient(135deg, rgba(11, 94, 104, 0.22) 0%, rgba(79, 70, 229, 0.20) 100%);
+    background: linear-gradient(135deg, rgba(15, 118, 130, 0.22) 0%, rgba(79, 70, 229, 0.20) 100%);
     border: 1px solid rgba(37, 164, 178, 0.32);
     box-shadow:
       0 10px 26px -12px rgba(0, 0, 0, 0.45),
@@ -1151,52 +1151,29 @@
   }
 }
 
-/* Daftar hadir di HP: satu murid satu blok, tanpa geser samping */
-@media (max-width: 639px) {
-  .sg-hadir, .sg-hadir tbody { display: block; }
-  .sg-hadir thead { display: none; }
-  .sg-hadir tr { display: grid; grid-template-columns: 2rem minmax(0, 1fr); padding: 0.75rem 0; border-bottom: 1px solid var(--sg-divider); }
-  .sg-hadir tbody td { display: block; border: 0 !important; padding: 0.25rem !important; }
-  .sg-hadir td:nth-child(n+3) { grid-column: 1 / -1; }
-  .sg-hadir td:nth-child(3) > div { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; }
-  .sg-hadir td:nth-child(3) button, .sg-hadir input { min-height: 44px; }
+/* ===== Soft clean ===== */
+:root{--acc:#1F7A6B;--acc-strong:#176054;--acc-dark:#4FC3AC;--acc-ink-dark:#8EDCCB;--grad:linear-gradient(135deg,#8EDCCB,#A9DDEB);
+--sg-accent:var(--acc);--sg-accent-hover:var(--acc-strong);--sg-card-bg:#fff;--sg-card-border:#E6EAF2;--sg-shell-bg:#F6F8FB;--sg-shell-shadow:none;--sg-sidebar-bg:#fff;--sg-sidebar-border:#E6EAF2;}
+:root[data-tema="langit"]{--acc:#2A63B0;--acc-strong:#1F4D8C;--acc-dark:#7FB0EC;--acc-ink-dark:#B5D3F7;--grad:linear-gradient(135deg,#A8D4F5,#C3CCF7)}
+:root[data-tema="lavender"]{--acc:#6A4FB3;--acc-strong:#543D93;--acc-dark:#AD9BE6;--acc-ink-dark:#CBC3F6;--grad:linear-gradient(135deg,#CBC3F6,#EFC6E2)}
+.dark{--sg-card-bg:#182027;--sg-card-border:#2A343D;--sg-shell-bg:#10161B;--sg-sidebar-bg:#151C22;--sg-sidebar-border:#2A343D}
+.sg-ambient-bg,.dark .sg-ambient-bg{background-image:none;background-color:var(--sg-shell-bg)}
+.sg-shell{backdrop-filter:none;border:0;box-shadow:none}
+.sg-glass,.sg-glass-card{backdrop-filter:none;box-shadow:none;border-radius:12px}
+.sg-title{font-family:Outfit,sans-serif;font-weight:600}
+.sg-grad{background:var(--grad);color:#1F2A44}
+.sg-soft{background:#F1F4F9}.dark .sg-soft{background:#222C35}
+.sg-swatch[data-tema="mint"]{background:#8EDCCB}.sg-swatch[data-tema="langit"]{background:#A8D4F5}.sg-swatch[data-tema="lavender"]{background:#CBC3F6}
+.sg-act{min-height:44px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:600}
+.sg-act:hover{text-decoration:underline}
+.sg-row{display:flex;width:100%;min-height:44px;align-items:center;justify-content:space-between;gap:12px;text-align:left;font-size:14px;border-bottom:1px solid var(--sg-card-border)}
+@media (max-width:639px){
+.sg-attendance thead{display:none}
+.sg-attendance,.sg-attendance tbody,.sg-attendance tr,.sg-attendance td{display:block;width:100%}
+.sg-attendance tr{padding:12px 0;border-bottom:1px solid var(--sg-card-border)}
+.sg-attendance td{border:0!important;padding:4px 14px!important}
+.sg-attendance td:first-child{display:none}
+.sg-attendance td div{display:grid;grid-template-columns:repeat(4,1fr);width:100%}
+.sg-attendance td button{min-height:44px}
+.sg-attendance td input{height:44px}
 }
-
-/* ===== Design system "Buku Induk" (di luar layer, menimpa utilitas) ===== */
-:root { --sg-rule: #AFC1C4; --sg-radius: 4px; --sg-rail: #0E3338; }
-.dark { --sg-rule: #34474E; }
-.sg-ambient-bg, .dark .sg-ambient-bg { background-image: none; background-color: var(--sg-modal-bg); }
-.sg-ambient-bg { padding: 0 !important; }
-.sg-shell { max-width: none !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
-@media (min-width: 1024px) { .sg-shell { height: 100dvh !important; } }
-[class*="sg-glass"] { backdrop-filter: none !important; box-shadow: none !important; border-radius: var(--sg-radius) !important; }
-[class*="rounded-[1"], [class*="rounded-[2"], .rounded-xl, .rounded-2xl, button.rounded-full, [role="tablist"], .sg-input { border-radius: var(--sg-radius) !important; }
-.sg-glass, .sg-glass-card { border-color: var(--sg-rule) !important; }
-.sg-glass-modal { box-shadow: var(--shadow-modal) !important; }
-.sg-table-grid th, .sg-table-grid td { border-bottom: 1px solid var(--sg-rule); }
-h1, h2 { letter-spacing: -0.01em; }
-.sg-rail, .sg-rail > div, .sg-rail > div > div { background: var(--sg-rail) !important; }
-.sg-rail :is(button, span, p, h1, h2, svg, input) { color: #E3EFF0 !important; }
-.sg-rail input::placeholder { color: #B5CBCE !important; }
-.sg-rail :is(button, input, div):not(:first-child) { box-shadow: none !important; }
-.sg-rail button { background: transparent !important; border-color: transparent !important; }
-.sg-rail button:hover { background: rgba(255,255,255,.1) !important; }
-.sg-rail input { background: rgba(255,255,255,.1) !important; }
-.sg-rail button[aria-current="page"] { background: #fff !important; }
-.sg-rail button[aria-current="page"] * { color: var(--sg-rail) !important; }
-.sg-book h3 { font-size: 1.25rem; font-weight: 800; }
-.sg-book > div { border-bottom: 3px double currentColor; padding-bottom: .5rem; }
-.sg-book table { width: 100%; border-collapse: collapse; text-align: left; }
-.sg-book th, .sg-book td { border: 1px solid var(--sg-rule); padding: .6rem; vertical-align: middle; }
-.sg-book small { font-weight: 400; opacity: .8; }
-.sg-book button, .sg-summary > summary { min-height: 44px; font-weight: 700; color: var(--sg-accent); cursor: pointer; }
-.sg-book td button { width: 100%; }
-.dark .sg-book button, .dark .sg-summary > summary { color: #67D4DF; }
-.sg-summary > summary { padding: .7rem 0; border-bottom: 1px solid var(--sg-rule); }
-@media (max-width: 639px) {
-  .sg-book table, .sg-book tbody { display: block; }
-  .sg-book thead { display: none; }
-  .sg-book tr { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: .75rem; }
-  .sg-book tbody th { grid-column: 1 / -1; }
-}
-@media (max-width: 1023px) { main button, main select { min-height: 40px; } }

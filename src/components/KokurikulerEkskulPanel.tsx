@@ -538,7 +538,7 @@ export function KokurikulerEkskulPanel({
 
   if (computedRows.length === 0) {
     return (
-      <section className="sg-glass rounded-[16px] px-6 py-12 text-center text-[15px] text-[#587078] dark:text-[#98AEB6]">
+      <section className="sg-glass rounded-[16px] px-6 py-12 text-center text-[13px] text-[#587078] dark:text-[#98AEB6]">
         Belum ada data murid pada {classNameLabel}. Tambahkan murid melalui menu Arsip → Siswa.
       </section>
     );
@@ -547,7 +547,7 @@ export function KokurikulerEkskulPanel({
   return (
     <div className="space-y-3">
       {notice && (
-        <div className="flex items-center gap-2 rounded-[12px] border border-emerald-500/20 bg-emerald-500/10 px-4 py-2 text-[14px] font-semibold text-emerald-800 dark:border-emerald-400/20 dark:bg-emerald-500/15 dark:text-emerald-200">
+        <div className="flex items-center gap-2 rounded-[12px] border border-emerald-500/20 bg-emerald-500/10 px-4 py-2 text-[12.5px] font-semibold text-emerald-800 dark:border-emerald-400/20 dark:bg-emerald-500/15 dark:text-emerald-200">
           <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={2} />
           <span>{notice}</span>
         </div>
@@ -567,17 +567,17 @@ export function KokurikulerEkskulPanel({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari nama atau no. absen..."
               aria-label="Cari murid"
-              className="sg-input h-10 w-full rounded-[12px] pl-9 pr-3 text-[14px]"
+              className="sg-input h-10 w-full rounded-[12px] pl-9 pr-3 text-[12.5px]"
             />
           </div>
 
-          <div className="mt-2.5 flex items-center justify-between gap-2 px-0.5 text-[14px] text-[#5E767E] dark:text-[#90A8B0]">
+          <div className="mt-2.5 flex items-center justify-between gap-2 px-0.5 text-[12px] text-[#5E767E] dark:text-[#90A8B0]">
             <span className="tabular-nums">{displayRows.length} siswa ditampilkan</span>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as 'absen' | 'nama')}
               aria-label="Urutkan murid"
-              className="sg-input h-8 rounded-[9px] px-2.5 text-[13px] font-medium"
+              className="sg-input h-8 rounded-[9px] px-2.5 text-[11.5px] font-medium"
             >
               <option value="absen">No. Absen</option>
               <option value="nama">Nama A–Z</option>
@@ -586,7 +586,7 @@ export function KokurikulerEkskulPanel({
 
           <div className="mt-3 max-h-[340px] space-y-2 overflow-y-auto pr-1 lg:max-h-[600px]">
             {displayRows.length === 0 ? (
-              <div className="rounded-[12px] border border-dashed border-[#D6E3E6] px-4 py-8 text-center text-[14px] text-[#6B828A] dark:border-white/[0.12] dark:text-[#8CA3AB]">
+              <div className="rounded-[12px] border border-dashed border-[#D6E3E6] px-4 py-8 text-center text-[12.5px] text-[#6B828A] dark:border-white/[0.12] dark:text-[#8CA3AB]">
                 Tidak ada murid yang cocok.
               </div>
             ) : (
@@ -605,22 +605,22 @@ export function KokurikulerEkskulPanel({
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <span className="truncate text-[15px] font-bold text-[#142328] dark:text-[#EEF4F6]">
+                      <span className="truncate text-[13px] font-bold text-[#142328] dark:text-[#EEF4F6]">
                         {row.student.name}
                       </span>
                       <CheckCircle2
                         className={`mt-0.5 h-4 w-4 shrink-0 ${
                           meta?.customSaved
-                            ? 'text-[#0B5E68] dark:text-[#52C6D2]'
+                            ? 'text-[var(--acc)] dark:text-[#52C6D2]'
                             : 'text-[#C2D1D5] dark:text-white/25'
                         }`}
                         strokeWidth={1.85}
                       />
                     </div>
-                    <p className="mt-0.5 text-[13px] text-[#5E767E] dark:text-[#96AEB6]">
+                    <p className="mt-0.5 text-[11.5px] text-[#5E767E] dark:text-[#96AEB6]">
                       {classNameLabel} · Absen #{absen}
                     </p>
-                    <div className="mt-2 flex items-center justify-between gap-2 text-[13px] font-medium tabular-nums text-[#314D56] dark:text-[#C5D8DE]">
+                    <div className="mt-2 flex items-center justify-between gap-2 text-[11.5px] font-medium tabular-nums text-[#314D56] dark:text-[#C5D8DE]">
                       <span>Kokurikuler: {meta?.kokuCount ?? 0}</span>
                       <span>Ekskul: {meta?.ekskulCount ?? 0}</span>
                     </div>
@@ -640,7 +640,7 @@ export function KokurikulerEkskulPanel({
                 <h3 className="text-[16px] font-bold text-[#142328] dark:text-[#EEF4F6]">
                   Kokurikuler &amp; Ekstrakurikuler · {activeRow.student.name}
                 </h3>
-                <p className="mt-0.5 text-[14px] text-[#5C747C] dark:text-[#94ACB4]">
+                <p className="mt-0.5 text-[12.5px] text-[#5C747C] dark:text-[#94ACB4]">
                   Kelola capaian kualitatif 8 Dimensi Profil Lulusan dan kegiatan ekstrakurikuler terpisah dari catatan wali kelas.
                 </p>
               </div>
@@ -649,7 +649,7 @@ export function KokurikulerEkskulPanel({
                 <button
                   type="button"
                   onClick={() => setShowRegulasiInfo((v) => !v)}
-                  className={`inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[14px] font-semibold whitespace-nowrap ${
+                  className={`inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-semibold whitespace-nowrap ${
                     showRegulasiInfo ? 'sg-btn-soft' : 'sg-btn-secondary'
                   }`}
                 >
@@ -660,7 +660,7 @@ export function KokurikulerEkskulPanel({
                   type="button"
                   disabled={applyingClass}
                   onClick={() => void handleApplyToClass()}
-                  className="sg-btn-soft inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[14px] font-semibold whitespace-nowrap disabled:opacity-50"
+                  className="sg-btn-soft inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-semibold whitespace-nowrap disabled:opacity-50"
                 >
                   <Copy className="h-3.5 w-3.5" strokeWidth={1.75} />
                   <span>{applyingClass ? 'Menerapkan...' : 'Terapkan ke Kelas'}</span>
@@ -668,7 +668,7 @@ export function KokurikulerEkskulPanel({
                 <button
                   type="button"
                   onClick={handlePrintRekap}
-                  className="sg-btn-secondary inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[14px] font-semibold whitespace-nowrap"
+                  className="sg-btn-secondary inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-semibold whitespace-nowrap"
                 >
                   <Printer className="h-3.5 w-3.5" strokeWidth={1.75} />
                   <span>Cetak Rekap</span>
@@ -677,7 +677,7 @@ export function KokurikulerEkskulPanel({
                   type="button"
                   disabled={saving}
                   onClick={() => void handleSave()}
-                  className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[14px] font-semibold text-white whitespace-nowrap disabled:opacity-50"
+                  className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[12.5px] font-semibold text-white whitespace-nowrap disabled:opacity-50"
                 >
                   <Save className="h-3.5 w-3.5" strokeWidth={1.75} />
                   <span>{saving ? 'Menyimpan...' : 'Simpan Data'}</span>
@@ -686,7 +686,7 @@ export function KokurikulerEkskulPanel({
             </div>
 
             {showRegulasiInfo && (
-              <div className="space-y-1.5 rounded-[14px] border border-[#CFE2E6] bg-[#F2F8F9] p-4 text-[14px] leading-relaxed text-[#2C4148] dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-[#CBE0E6]">
+              <div className="space-y-1.5 rounded-[14px] border border-[#CFE2E6] bg-[#F2F8F9] p-4 text-[12.5px] leading-relaxed text-[#2C4148] dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-[#CBE0E6]">
                 <p className="font-bold text-[#0B5962] dark:text-[#8DE2EB]">
                   {KOKURIKULER_REGULATION_REF}
                 </p>
@@ -711,7 +711,7 @@ export function KokurikulerEkskulPanel({
                   <h4 className="text-[14px] font-bold text-[#142328] dark:text-[#EEF4F6]">
                     1. Penilaian Kokurikuler (8 Dimensi Profil Lulusan)
                   </h4>
-                  <p className="text-[14px] text-[#5C747C] dark:text-[#94ACB4]">
+                  <p className="text-[12px] text-[#5C747C] dark:text-[#94ACB4]">
                     {kokurikulerItems.filter((k) => !k.hidden && k.text.trim()).length}/{kokurikulerItems.length} baris tampil di rapor
                   </p>
                 </div>
@@ -732,7 +732,7 @@ export function KokurikulerEkskulPanel({
                       },
                     ])
                   }
-                  className="sg-btn-soft inline-flex h-8.5 items-center gap-1 rounded-full px-3 text-[14px] font-semibold whitespace-nowrap disabled:opacity-45"
+                  className="sg-btn-soft inline-flex h-8.5 items-center gap-1 rounded-full px-3 text-[12px] font-semibold whitespace-nowrap disabled:opacity-45"
                 >
                   <Plus className="h-3.5 w-3.5" strokeWidth={1.75} />
                   <span>Tambah Baris</span>
@@ -743,7 +743,7 @@ export function KokurikulerEkskulPanel({
               <div className="grid gap-2.5 rounded-[12px] border border-[#DFE8EA] bg-white p-3.5 dark:border-white/[0.08] dark:bg-[#0D181C] sm:grid-cols-12">
                 <div className="flex flex-wrap items-end gap-2 sm:col-span-12">
                   <label className="min-w-[200px] flex-1 space-y-1">
-                    <span className="block text-[13px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
+                    <span className="block text-[11.5px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
                       Nama / Tema Kegiatan Kokurikuler
                     </span>
                     <input
@@ -757,14 +757,14 @@ export function KokurikulerEkskulPanel({
                   <button
                     type="button"
                     onClick={handleSetKokurikulerActivityLine}
-                    className="sg-btn-secondary h-9 shrink-0 rounded-full px-3.5 text-[14px] font-semibold whitespace-nowrap"
+                    className="sg-btn-secondary h-9 shrink-0 rounded-full px-3.5 text-[12px] font-semibold whitespace-nowrap"
                   >
                     Terapkan Kalimat
                   </button>
                 </div>
 
                 <label className="space-y-1 sm:col-span-4">
-                  <span className="block text-[13px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
+                  <span className="block text-[11.5px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
                     Dimensi Profil Lulusan
                   </span>
                   <select
@@ -787,7 +787,7 @@ export function KokurikulerEkskulPanel({
                 </label>
 
                 <label className="space-y-1 sm:col-span-4">
-                  <span className="block text-[13px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
+                  <span className="block text-[11.5px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
                     Subdimensi
                   </span>
                   <select
@@ -805,7 +805,7 @@ export function KokurikulerEkskulPanel({
 
                 <div className="flex items-end gap-2 sm:col-span-4">
                   <label className="min-w-0 flex-1 space-y-1">
-                    <span className="block text-[13px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
+                    <span className="block text-[11.5px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
                       Capaian
                     </span>
                     <select
@@ -824,7 +824,7 @@ export function KokurikulerEkskulPanel({
                     type="button"
                     disabled={kokurikulerItems.length >= 10}
                     onClick={handleAddKokurikulerDimension}
-                    className="sg-btn-soft h-9 shrink-0 rounded-full px-3 text-[14px] font-semibold whitespace-nowrap disabled:opacity-45"
+                    className="sg-btn-soft h-9 shrink-0 rounded-full px-3 text-[12px] font-semibold whitespace-nowrap disabled:opacity-45"
                   >
                     + Capaian
                   </button>
@@ -854,7 +854,7 @@ export function KokurikulerEkskulPanel({
                         );
                       }}
                       placeholder={`Baris kokurikuler ${idx + 1}...`}
-                      className="sg-bare-input min-w-0 flex-1 text-[14px] leading-snug"
+                      className="sg-bare-input min-w-0 flex-1 text-[12.5px] leading-snug"
                     />
                     <div className="flex shrink-0 items-center gap-1">
                       <button
@@ -900,7 +900,7 @@ export function KokurikulerEkskulPanel({
                   <h4 className="text-[14px] font-bold text-[#142328] dark:text-[#EEF4F6]">
                     2. Penilaian Ekstrakurikuler
                   </h4>
-                  <p className="text-[14px] text-[#5C747C] dark:text-[#94ACB4]">
+                  <p className="text-[12px] text-[#5C747C] dark:text-[#94ACB4]">
                     {ekskulItems.filter((e) => !e.hidden && e.name.trim()).length}/{ekskulItems.length} kegiatan tampil di rapor
                   </p>
                 </div>
@@ -918,14 +918,14 @@ export function KokurikulerEkskulPanel({
                       },
                     ])
                   }
-                  className="sg-btn-soft inline-flex h-8.5 items-center gap-1 rounded-full px-3 text-[14px] font-semibold whitespace-nowrap disabled:opacity-45"
+                  className="sg-btn-soft inline-flex h-8.5 items-center gap-1 rounded-full px-3 text-[12px] font-semibold whitespace-nowrap disabled:opacity-45"
                 >
                   <Plus className="h-3.5 w-3.5" strokeWidth={1.75} />
                   <span>Tambah Ekskul</span>
                 </button>
               </div>
 
-              <div className="flex flex-wrap items-center gap-1.5 text-[13px]">
+              <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
                 {EKSKUL_PRESETS.filter(
                   (p) => !ekskulItems.some((e) => e.name.toLowerCase() === p.name.toLowerCase())
                 )
@@ -1032,7 +1032,7 @@ export function KokurikulerEkskulPanel({
             <div className="rounded-[16px] border border-[#DCE8EA] bg-[#FBFDFE] p-4 dark:border-white/[0.09] dark:bg-[#111F25]">
               <label
                 htmlFor="koku-parent-response"
-                className="mb-1.5 block text-[15px] font-bold text-[#142328] dark:text-[#EEF4F6]"
+                className="mb-1.5 block text-[13px] font-bold text-[#142328] dark:text-[#EEF4F6]"
               >
                 Tanggapan Orang Tua / Wali Murid (Opsional)
               </label>
@@ -1043,7 +1043,7 @@ export function KokurikulerEkskulPanel({
                 value={parentResponse}
                 onChange={(e) => setParentResponse(e.target.value)}
                 placeholder="Kosongkan agar tercetak kotak kosong siap tulis tangan oleh orang tua..."
-                className={`${SHEET_FIELD_CLASS} py-2 text-[14px]`}
+                className={`${SHEET_FIELD_CLASS} py-2 text-[12.5px]`}
               />
             </div>
           </section>

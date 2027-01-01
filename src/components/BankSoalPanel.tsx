@@ -286,7 +286,7 @@ export function BankSoalPanel({
             <h2 className="text-[16px] font-bold tracking-[-0.015em] text-[#1B2B31] dark:text-[#EAF2F4]">
               Bank Soal Pilihan Ganda
             </h2>
-            <p className="mt-0.5 text-[14px] text-[#587078] dark:text-[#98AEB6] tabular-nums">
+            <p className="mt-0.5 text-[12px] text-[#587078] dark:text-[#98AEB6] tabular-nums">
               {items.length} soal tersimpan · Mudah {diffCounts.Mudah} · Sedang {diffCounts.Sedang} · Sukar {diffCounts.Sukar}
             </p>
           </div>
@@ -297,7 +297,7 @@ export function BankSoalPanel({
                 type="button"
                 disabled={seeding}
                 onClick={() => void handleSeed()}
-                className="sg-btn-soft inline-flex h-9 items-center gap-1.5 px-3.5 text-[14px] font-semibold whitespace-nowrap shrink-0 disabled:opacity-50"
+                className="sg-btn-soft inline-flex h-9 items-center gap-1.5 px-3.5 text-[12px] font-semibold whitespace-nowrap shrink-0 disabled:opacity-50"
               >
                 <Wand2 className="h-3.5 w-3.5" />
                 <span>{seeding ? 'Memuat...' : 'Muat 5 Contoh Soal'}</span>
@@ -306,7 +306,7 @@ export function BankSoalPanel({
             <button
               type="button"
               onClick={() => setPdfModalOpen(true)}
-              className="sg-btn-import inline-flex h-9 items-center gap-1.5 px-3.5 text-[14px] font-semibold whitespace-nowrap shrink-0"
+              className="sg-btn-import inline-flex h-9 items-center gap-1.5 px-3.5 text-[12px] font-semibold whitespace-nowrap shrink-0"
             >
               <FileUp className="h-3.5 w-3.5" strokeWidth={1.85} />
               <span>Impor PDF / Kartu Soal</span>
@@ -314,7 +314,7 @@ export function BankSoalPanel({
             <button
               type="button"
               onClick={openCreateModal}
-              className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[14px] font-semibold text-white whitespace-nowrap shrink-0"
+              className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[12px] font-semibold text-white whitespace-nowrap shrink-0"
             >
               <Plus className="h-3.5 w-3.5" strokeWidth={2} />
               <span>Tambah Soal</span>
@@ -334,13 +334,13 @@ export function BankSoalPanel({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari soal atau TP..."
-              className="sg-input h-9 w-full rounded-[10px] pl-8 pr-3 text-[14px]"
+              className="sg-input h-9 w-full rounded-[10px] pl-8 pr-3 text-[12.5px]"
             />
           </div>
           <select
             value={filterSubject}
             onChange={(e) => setFilterSubject(e.target.value)}
-            className="sg-input h-9 rounded-[10px] px-2.5 text-[14px]"
+            className="sg-input h-9 rounded-[10px] px-2.5 text-[12.5px]"
           >
             <option value="ALL">Semua Mapel</option>
             {subjects.map((s) => (
@@ -352,7 +352,7 @@ export function BankSoalPanel({
           <select
             value={filterClass}
             onChange={(e) => setFilterClass(e.target.value)}
-            className="sg-input h-9 rounded-[10px] px-2.5 text-[14px]"
+            className="sg-input h-9 rounded-[10px] px-2.5 text-[12.5px]"
           >
             <option value="ALL">Semua Kelas</option>
             {classes.map((c) => (
@@ -364,7 +364,7 @@ export function BankSoalPanel({
           <select
             value={filterDiff}
             onChange={(e) => setFilterDiff(e.target.value as 'ALL' | QuestionDifficulty)}
-            className="sg-input h-9 rounded-[10px] px-2.5 text-[14px]"
+            className="sg-input h-9 rounded-[10px] px-2.5 text-[12.5px]"
           >
             <option value="ALL">Semua Kesulitan</option>
             <option value="Mudah">Mudah</option>
@@ -375,7 +375,7 @@ export function BankSoalPanel({
 
         {/* Sticky Selection Action Strip */}
         {selectedIds.length > 0 && (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-[12px] bg-[#0B5E68]/10 px-3.5 py-2.5 text-[14px] dark:bg-[#25A4B2]/16">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-[12px] bg-[var(--acc)]/10 px-3.5 py-2.5 text-[12.5px] dark:bg-[var(--acc-dark)]/16">
             <span className="font-semibold text-[#0B5962] dark:text-[#8DE2EB] tabular-nums">
               {selectedIds.length} soal dipilih untuk sesi CBT baru
             </span>
@@ -383,14 +383,14 @@ export function BankSoalPanel({
               <button
                 type="button"
                 onClick={() => setSelectedIds([])}
-                className="text-[14px] font-medium text-[#587078] hover:underline dark:text-[#98AEB6]"
+                className="text-[12px] font-medium text-[#587078] hover:underline dark:text-[#98AEB6]"
               >
                 Batal pilih
               </button>
               <button
                 type="button"
                 onClick={handleSendSelectedToExam}
-                className="sg-glass-teal inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-[14px] font-semibold text-white whitespace-nowrap shrink-0"
+                className="sg-glass-teal inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-[12px] font-semibold text-white whitespace-nowrap shrink-0"
               >
                 <Send className="h-3.5 w-3.5" strokeWidth={1.85} />
                 <span>Pakai di Ujian CBT</span>
@@ -400,12 +400,12 @@ export function BankSoalPanel({
         )}
 
         {notice && (
-          <div className="rounded-[10px] bg-emerald-500/12 px-3.5 py-2 text-[14px] font-medium text-emerald-800 dark:bg-emerald-400/18 dark:text-emerald-200">
+          <div className="rounded-[10px] bg-emerald-500/12 px-3.5 py-2 text-[12px] font-medium text-emerald-800 dark:bg-emerald-400/18 dark:text-emerald-200">
             {notice}
           </div>
         )}
         {errorMsg && (
-          <div className="rounded-[10px] bg-rose-500/12 px-3.5 py-2 text-[14px] font-medium text-rose-700 dark:bg-rose-500/20 dark:text-rose-200">
+          <div className="rounded-[10px] bg-rose-500/12 px-3.5 py-2 text-[12px] font-medium text-rose-700 dark:bg-rose-500/20 dark:text-rose-200">
             {errorMsg}
           </div>
         )}
@@ -413,14 +413,14 @@ export function BankSoalPanel({
 
       {/* Question List Table */}
       <section className="sg-glass overflow-hidden rounded-[18px]">
-        <div className="flex items-center justify-between border-b border-[#0B5E68]/10 px-4 py-2.5 text-[14px] text-[#587078] dark:border-white/10 dark:text-[#98AEB6]">
+        <div className="flex items-center justify-between border-b border-[var(--acc)]/10 px-4 py-2.5 text-[12px] text-[#587078] dark:border-white/10 dark:text-[#98AEB6]">
           <button
             type="button"
             onClick={toggleSelectAllFiltered}
-            className="inline-flex items-center gap-2 font-semibold text-[#1B2B31] hover:text-[#0B5E68] dark:text-[#EAF2F4] dark:hover:text-[#67D4DF]"
+            className="inline-flex items-center gap-2 font-semibold text-[#1B2B31] hover:text-[var(--acc)] dark:text-[#EAF2F4] dark:hover:text-[var(--acc-ink-dark)]"
           >
             {filteredItems.length > 0 && filteredItems.every((i) => selectedIds.includes(i.itemId)) ? (
-              <CheckSquare className="h-4 w-4 text-[#0B5E68] dark:text-[#67D4DF]" strokeWidth={1.85} />
+              <CheckSquare className="h-4 w-4 text-[var(--acc)] dark:text-[var(--acc-ink-dark)]" strokeWidth={1.85} />
             ) : (
               <Square className="h-4 w-4" strokeWidth={1.85} />
             )}
@@ -430,15 +430,15 @@ export function BankSoalPanel({
         </div>
 
         {loading ? (
-          <div className="px-6 py-10 text-center text-[15px] text-[#587078] dark:text-[#98AEB6]">
+          <div className="px-6 py-10 text-center text-[13px] text-[#587078] dark:text-[#98AEB6]">
             Memuat bank soal dari Cloud...
           </div>
         ) : filteredItems.length === 0 ? (
           <div className="px-6 py-12 text-center space-y-3">
-            <p className="text-[15px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
+            <p className="text-[13.5px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
               {items.length === 0 ? 'Bank Soal masih kosong' : 'Tidak ada soal yang cocok dengan filter'}
             </p>
-            <p className="mx-auto max-w-md text-[14px] text-[#587078] dark:text-[#98AEB6]">
+            <p className="mx-auto max-w-md text-[12.5px] text-[#587078] dark:text-[#98AEB6]">
               Tambahkan butir soal sekali lalu gunakan berulang kali untuk Sumatif Harian maupun Sumatif Akhir Semester.
             </p>
             {items.length === 0 && (
@@ -447,14 +447,14 @@ export function BankSoalPanel({
                   type="button"
                   disabled={seeding}
                   onClick={() => void handleSeed()}
-                  className="sg-btn-soft h-9 px-4 text-[14px] font-semibold"
+                  className="sg-btn-soft h-9 px-4 text-[12.5px] font-semibold"
                 >
                   {seeding ? 'Memuat...' : 'Muat 5 Contoh Soal'}
                 </button>
                 <button
                   type="button"
                   onClick={openCreateModal}
-                  className="sg-glass-teal h-9 rounded-full px-4 text-[14px] font-semibold text-white"
+                  className="sg-glass-teal h-9 rounded-full px-4 text-[12.5px] font-semibold text-white"
                 >
                   + Tulis Soal Pertama
                 </button>
@@ -462,7 +462,7 @@ export function BankSoalPanel({
             )}
           </div>
         ) : (
-          <ul className="divide-y divide-[#0B5E68]/10 dark:divide-white/10">
+          <ul className="divide-y divide-[var(--acc)]/10 dark:divide-white/10">
             {filteredItems.map((item, idx) => {
               const checked = selectedIds.includes(item.itemId);
               const diffClass =
@@ -477,7 +477,7 @@ export function BankSoalPanel({
                   key={item.itemId}
                   className={`flex items-start gap-3 px-4 py-3.5 transition-colors ${
                     checked
-                      ? 'bg-[#0B5E68]/[0.06] dark:bg-[#25A4B2]/[0.1]'
+                      ? 'bg-[var(--acc)]/[0.06] dark:bg-[var(--acc-dark)]/[0.1]'
                       : 'hover:bg-slate-50/70 dark:hover:bg-white/[0.02]'
                   }`}
                 >
@@ -485,17 +485,17 @@ export function BankSoalPanel({
                     type="button"
                     aria-label={`Pilih soal ${idx + 1}`}
                     onClick={() => toggleSelect(item.itemId)}
-                    className="mt-0.5 shrink-0 text-[#587078] hover:text-[#0B5E68] dark:text-[#98AEB6]"
+                    className="mt-0.5 shrink-0 text-[#587078] hover:text-[var(--acc)] dark:text-[#98AEB6]"
                   >
                     {checked ? (
-                      <CheckSquare className="h-[18px] w-[18px] text-[#0B5E68] dark:text-[#67D4DF]" strokeWidth={1.9} />
+                      <CheckSquare className="h-[18px] w-[18px] text-[var(--acc)] dark:text-[var(--acc-ink-dark)]" strokeWidth={1.9} />
                     ) : (
                       <Square className="h-[18px] w-[18px]" strokeWidth={1.85} />
                     )}
                   </button>
 
                   <div className="min-w-0 flex-1 space-y-2">
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[13px] text-[#587078] dark:text-[#98AEB6]">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11.5px] text-[#587078] dark:text-[#98AEB6]">
                       <span className="font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">{item.subject}</span>
                       <span aria-hidden="true">·</span>
                       <span>{item.className}</span>
@@ -513,7 +513,7 @@ export function BankSoalPanel({
                       </span>
                     </div>
 
-                    <p className="text-[15px] font-semibold leading-snug text-[#1B2B31] dark:text-[#EAF2F4]">
+                    <p className="text-[13.5px] font-semibold leading-snug text-[#1B2B31] dark:text-[#EAF2F4]">
                       {item.prompt}
                     </p>
 
@@ -523,7 +523,7 @@ export function BankSoalPanel({
                         return (
                           <div
                             key={oIdx}
-                            className={`flex items-center gap-2 rounded-lg px-2.5 py-1 text-[14px] ${
+                            className={`flex items-center gap-2 rounded-lg px-2.5 py-1 text-[12px] ${
                               isKey
                                 ? 'bg-emerald-500/12 font-semibold text-emerald-800 dark:bg-emerald-400/16 dark:text-emerald-200'
                                 : 'text-[#4B636B] dark:text-[#A4B9C1]'
@@ -542,7 +542,7 @@ export function BankSoalPanel({
                       type="button"
                       onClick={() => openEditModal(item)}
                       aria-label="Edit soal"
-                      className="flex h-8 w-8 items-center justify-center rounded-lg text-[#587078] transition-colors hover:bg-slate-200/70 hover:text-[#0B5E68] dark:text-[#98AEB6] dark:hover:bg-white/10 dark:hover:text-[#67D4DF]"
+                      className="flex h-8 w-8 items-center justify-center rounded-lg text-[#587078] transition-colors hover:bg-slate-200/70 hover:text-[var(--acc)] dark:text-[#98AEB6] dark:hover:bg-white/10 dark:hover:text-[var(--acc-ink-dark)]"
                     >
                       <Edit3 className="h-3.5 w-3.5" strokeWidth={1.85} />
                     </button>
@@ -570,7 +570,7 @@ export function BankSoalPanel({
             onClick={() => !saving && setModalOpen(false)}
           />
           <div className="sg-glass-modal relative z-10 flex max-h-[92dvh] w-full max-w-2xl flex-col overflow-hidden rounded-[22px]">
-            <div className="flex items-center justify-between border-b border-[#0B5E68]/12 px-5 py-4 dark:border-white/10">
+            <div className="flex items-center justify-between border-b border-[var(--acc)]/12 px-5 py-4 dark:border-white/10">
               <h3 className="text-[15.5px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                 {editingItem ? 'Edit Butir Soal' : 'Tambah Soal ke Bank Soal'}
               </h3>
@@ -586,11 +586,11 @@ export function BankSoalPanel({
             <div className="flex-1 space-y-4 overflow-y-auto px-5 py-4">
               <div className="grid gap-3 sm:grid-cols-3">
                 <div className="space-y-1">
-                  <label className="text-[14px] font-semibold">Mata Pelajaran</label>
+                  <label className="text-[12px] font-semibold">Mata Pelajaran</label>
                   <select
                     value={formSubject}
                     onChange={(e) => setFormSubject(e.target.value)}
-                    className="sg-input h-9 w-full rounded-[10px] px-2.5 text-[14px]"
+                    className="sg-input h-9 w-full rounded-[10px] px-2.5 text-[12.5px]"
                   >
                     {subjects.map((s) => (
                       <option key={s.id} value={s.name}>
@@ -600,11 +600,11 @@ export function BankSoalPanel({
                   </select>
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[14px] font-semibold">Kelas</label>
+                  <label className="text-[12px] font-semibold">Kelas</label>
                   <select
                     value={formClass}
                     onChange={(e) => setFormClass(e.target.value)}
-                    className="sg-input h-9 w-full rounded-[10px] px-2.5 text-[14px]"
+                    className="sg-input h-9 w-full rounded-[10px] px-2.5 text-[12.5px]"
                   >
                     {classes.map((c) => (
                       <option key={c.id} value={c.name}>
@@ -614,11 +614,11 @@ export function BankSoalPanel({
                   </select>
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[14px] font-semibold">Tingkat Kesulitan</label>
+                  <label className="text-[12px] font-semibold">Tingkat Kesulitan</label>
                   <select
                     value={formDiff}
                     onChange={(e) => setFormDiff(e.target.value as QuestionDifficulty)}
-                    className="sg-input h-9 w-full rounded-[10px] px-2.5 text-[14px]"
+                    className="sg-input h-9 w-full rounded-[10px] px-2.5 text-[12.5px]"
                   >
                     <option value="Mudah">Mudah</option>
                     <option value="Sedang">Sedang</option>
@@ -629,17 +629,17 @@ export function BankSoalPanel({
 
               <div className="grid gap-3 sm:grid-cols-4">
                 <div className="space-y-1 sm:col-span-3">
-                  <label className="text-[14px] font-semibold">Label Tujuan Pembelajaran (TP)</label>
+                  <label className="text-[12px] font-semibold">Label Tujuan Pembelajaran (TP)</label>
                   <input
                     type="text"
                     value={formTp}
                     onChange={(e) => setFormTp(e.target.value)}
                     placeholder="Contoh: TP 1 - Pecahan Senilai"
-                    className="sg-input h-9 w-full rounded-[10px] px-3 text-[14px]"
+                    className="sg-input h-9 w-full rounded-[10px] px-3 text-[12.5px]"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[14px] font-semibold">Bobot Poin</label>
+                  <label className="text-[12px] font-semibold">Bobot Poin</label>
                   <input
                     type="number"
                     min={1}
@@ -648,24 +648,24 @@ export function BankSoalPanel({
                     onChange={(e) =>
                       setFormPoints(Math.max(1, Math.min(100, Number(e.target.value) || 10)))
                     }
-                    className="sg-input h-9 w-full rounded-[10px] px-3 font-mono text-[14px] font-bold"
+                    className="sg-input h-9 w-full rounded-[10px] px-3 font-mono text-[12.5px] font-bold"
                   />
                 </div>
               </div>
 
               <div className="space-y-1">
-                <label className="text-[14px] font-semibold">Pertanyaan</label>
+                <label className="text-[12px] font-semibold">Pertanyaan</label>
                 <textarea
                   rows={3}
                   value={formPrompt}
                   onChange={(e) => setFormPrompt(e.target.value)}
                   placeholder="Tuliskan soal pilihan ganda di sini..."
-                  className="sg-input w-full rounded-[10px] px-3 py-2 text-[15px]"
+                  className="sg-input w-full rounded-[10px] px-3 py-2 text-[13px]"
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="text-[14px] font-semibold">
+                <label className="text-[12px] font-semibold">
                   Pilihan Jawaban (pilih tombol hijau untuk kunci benar)
                 </label>
                 <div className="grid gap-2 sm:grid-cols-2">
@@ -685,7 +685,7 @@ export function BankSoalPanel({
                         onChange={() => setFormCorrect(idx)}
                         className="accent-emerald-600"
                       />
-                      <span className="font-mono text-[14px] font-bold">{OPTION_LETTERS[idx]}</span>
+                      <span className="font-mono text-[12px] font-bold">{OPTION_LETTERS[idx]}</span>
                       <input
                         type="text"
                         value={opt}
@@ -695,7 +695,7 @@ export function BankSoalPanel({
                           setFormOptions(next);
                         }}
                         placeholder={`Opsi ${OPTION_LETTERS[idx]}`}
-                        className="sg-bare-input h-7 flex-1 bg-transparent text-[14px]"
+                        className="sg-bare-input h-7 flex-1 bg-transparent text-[12.5px]"
                       />
                     </label>
                   ))}
@@ -703,12 +703,12 @@ export function BankSoalPanel({
               </div>
             </div>
 
-            <div className="flex justify-end gap-2 border-t border-[#0B5E68]/12 px-5 py-3.5 dark:border-white/10">
+            <div className="flex justify-end gap-2 border-t border-[var(--acc)]/12 px-5 py-3.5 dark:border-white/10">
               <button
                 type="button"
                 disabled={saving}
                 onClick={() => setModalOpen(false)}
-                className="sg-btn-secondary h-9 px-4 text-[14px] font-semibold"
+                className="sg-btn-secondary h-9 px-4 text-[12.5px] font-semibold"
               >
                 Batal
               </button>
@@ -716,7 +716,7 @@ export function BankSoalPanel({
                 type="button"
                 disabled={saving}
                 onClick={() => void handleSave()}
-                className="sg-glass-teal h-9 rounded-full px-5 text-[14px] font-semibold text-white disabled:opacity-50"
+                className="sg-glass-teal h-9 rounded-full px-5 text-[12.5px] font-semibold text-white disabled:opacity-50"
               >
                 {saving ? 'Menyimpan...' : 'Simpan Soal'}
               </button>
