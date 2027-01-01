@@ -1,0 +1,887 @@
+{
+  "entities": {
+    "ExamSession": {
+      "title": "ExamSession",
+      "description": "Sesi ujian online realtime berbasis token yang dibuat oleh guru. Tidak menyimpan kunci jawaban agar tidak bocor ke perangkat siswa.",
+      "type": "object",
+      "properties": {
+        "token": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 12,
+          "pattern": "^[A-Z0-9]{4,12}$",
+          "description": "Kode token ujian unik huruf kapital/angka untuk siswa."
+        },
+        "teacherUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID Firebase Auth guru pemilik sesi."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Judul asesmen sumatif."
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Nama mata pelajaran."
+        },
+        "className": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "description": "Nama kelas/rombel peserta."
+        },
+        "semester": {
+          "type": "string",
+          "enum": ["Ganjil", "Genap"],
+          "description": "Semester pelaksanaan."
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["SH", "SAS"],
+          "description": "Jenis asesmen: Sumatif Harian (SH) atau Sumatif Akhir Semester (SAS)."
+        },
+        "shLabel": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "Label kolom SH (misal SH 1)."
+        },
+        "tpLabel": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Ringkasan Tujuan Pembelajaran yang diujikan."
+        },
+        "kktp": {
+          "type": "integer",
+          "description": "Batas Kriteria Ketercapaian Tujuan Pembelajaran (1-100)."
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "description": "Durasi pengerjaan dalam menit (5-180)."
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Status apakah token ujian sedang dibuka untuk siswa."
+        },
+        "questions": {
+          "type": "array",
+          "description": "Daftar soal pilihan ganda tanpa kunci jawaban (maks 40 soal)."
+        },
+        "roster": {
+          "type": "array",
+          "description": "Daftar nama singkat murid kelas peserta untuk dipilih saat masuk (maks 60 murid, tanpa PII sensitif)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp pembuatan sesi."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp pembaruan terakhir."
+        }
+      },
+      "required": [
+        "token",
+        "teacherUid",
+        "title",
+        "subject",
+        "className",
+        "semester",
+        "kind",
+        "shLabel",
+        "tpLabel",
+        "kktp",
+        "durationMinutes",
+        "isActive",
+        "questions",
+        "roster",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ExamAnswerKey": {
+      "title": "ExamAnswerKey",
+      "description": "Kunci jawaban terisolasi yang hanya dapat dibaca dan diubah oleh guru pemilik sesi.",
+      "type": "object",
+      "properties": {
+        "teacherUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "correctIndexes": {
+          "type": "array",
+          "description": "Indeks jawaban benar (0-3) untuk tiap soal, maks 40."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["teacherUid", "correctIndexes", "updatedAt"]
+    },
+    "ExamSubmission": {
+      "title": "ExamSubmission",
+      "description": "Kiriman jawaban siswa per sesi ujian. Siswa hanya dapat mengirim satu kali saat sesi aktif; penilaian dilakukan guru pemilik sesi.",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "answers": {
+          "type": "array",
+          "description": "Daftar indeks pilihan jawaban siswa (-1 sampai 3), maks 40."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["submitted", "graded"]
+        },
+        "score": {
+          "type": "integer",
+          "description": "Nilai akhir 0-100 yang dihitung guru pemilik sesi."
+        },
+        "correctCount": {
+          "type": "integer",
+          "description": "Jumlah jawaban benar yang dihitung guru."
+        },
+        "totalQuestions": {
+          "type": "integer",
+          "description": "Total soal saat penilaian."
+        },
+        "earnedPoints": {
+          "type": "integer",
+          "description": "Total poin diperoleh murid."
+        },
+        "maxPoints": {
+          "type": "integer",
+          "description": "Total poin maksimal dari seluruh soal."
+        },
+        "questionPoints": {
+          "type": "array",
+          "description": "Daftar poin per nomor soal (hasil koreksi otomatis atau penyesuaian guru)."
+        },
+        "approvalStatus": {
+          "type": "string",
+          "enum": ["pending", "reviewed", "approved"],
+          "description": "Status pengesahan guru sebelum atau saat sinkronisasi ke Daftar Nilai."
+        },
+        "teacherNote": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Catatan koreksi guru untuk murid."
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "gradedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "approvedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["studentId", "studentName", "answers", "status", "submittedAt"]
+    },
+    "Gradebook": {
+      "title": "Gradebook",
+      "description": "Lembar Daftar Nilai realtime per kelas, mata pelajaran, dan semester milik guru. Menyimpan kolom SH, bobot, KKTP, serta nilai murid secara aman dan privat per akun guru.",
+      "type": "object",
+      "properties": {
+        "sheetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "ID deterministik dokumen Daftar Nilai."
+        },
+        "teacherUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID Firebase Auth guru pemilik Daftar Nilai."
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Nama kelas/rombel."
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Nama mata pelajaran."
+        },
+        "semester": {
+          "type": "string",
+          "enum": ["Ganjil", "Genap"],
+          "description": "Semester aktif."
+        },
+        "shColumns": {
+          "type": "array",
+          "description": "Daftar kolom Sumatif Harian (maks 20 kolom)."
+        },
+        "includeSas": {
+          "type": "boolean",
+          "description": "Menentukan apakah nilai SAS disertakan dalam perhitungan rapor."
+        },
+        "shWeight": {
+          "type": "integer",
+          "description": "Bobot persen rata-rata SH (0-100)."
+        },
+        "kktp": {
+          "type": "integer",
+          "description": "Kriteria Ketercapaian Tujuan Pembelajaran (1-100)."
+        },
+        "rows": {
+          "type": "object",
+          "description": "Peta nilai murid keyed by studentId (maks 80 murid)."
+        },
+        "importedSourceLabel": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Label sumber impor atau sinkronisasi terakhir."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp pembuatan dokumen."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp pembaruan terakhir."
+        }
+      },
+      "required": [
+        "sheetId",
+        "teacherUid",
+        "className",
+        "subject",
+        "semester",
+        "shColumns",
+        "includeSas",
+        "shWeight",
+        "kktp",
+        "rows",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuestionBankItem": {
+      "title": "QuestionBankItem",
+      "description": "Butir soal pilihan ganda pada Bank Soal guru yang dapat dipakai ulang ke sesi CBT.",
+      "type": "object",
+      "properties": {
+        "itemId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "tpLabel": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["Mudah", "Sedang", "Sukar"]
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 500
+        },
+        "options": {
+          "type": "array",
+          "description": "Empat pilihan jawaban (A-D)."
+        },
+        "correctIndex": {
+          "type": "integer",
+          "description": "Indeks kunci jawaban benar (0-3)."
+        },
+        "points": {
+          "type": "integer",
+          "description": "Bobot poin default soal (1-100)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "itemId",
+        "teacherUid",
+        "subject",
+        "className",
+        "tpLabel",
+        "difficulty",
+        "prompt",
+        "options",
+        "correctIndex",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ExamLiveProgress": {
+      "title": "ExamLiveProgress",
+      "description": "Status pengerjaan siswa secara realtime selama ujian CBT berlangsung (tanpa isi jawaban atau kunci).",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "answeredCount": {
+          "type": "integer"
+        },
+        "flaggedCount": {
+          "type": "integer"
+        },
+        "totalQuestions": {
+          "type": "integer"
+        },
+        "currentIndex": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["in_progress", "submitted"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "studentId",
+        "studentName",
+        "answeredCount",
+        "flaggedCount",
+        "totalQuestions",
+        "currentIndex",
+        "status",
+        "updatedAt"
+      ]
+    },
+    "RemedialEntry": {
+      "title": "RemedialEntry",
+      "description": "Catatan tindak lanjut remidial untuk siswa di bawah KKTP pada kolom asesmen tertentu.",
+      "type": "object",
+      "properties": {
+        "remedialId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sheetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "columnId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "columnLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "originalScore": {
+          "type": "integer"
+        },
+        "remedialScore": {
+          "type": "integer"
+        },
+        "strategy": {
+          "type": "string",
+          "enum": ["best", "kktp", "remedial"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["belum", "terjadwal", "tuntas"]
+        },
+        "scheduledDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "remedialId",
+        "sheetId",
+        "teacherUid",
+        "studentId",
+        "studentName",
+        "columnId",
+        "columnLabel",
+        "originalScore",
+        "remedialScore",
+        "strategy",
+        "status",
+        "scheduledDate",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ReportNote": {
+      "title": "ReportNote",
+      "description": "Catatan sikap/perilaku, kehadiran semester, dan draf deskripsi capaian rapor per murid.",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sheetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "attitude": {
+          "type": "string",
+          "enum": ["Sangat Baik", "Baik", "Cukup", "Perlu Bimbingan"]
+        },
+        "characterNotes": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "teacherNote": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "customDescription": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "attendanceSick": {
+          "type": "integer"
+        },
+        "attendancePermit": {
+          "type": "integer"
+        },
+        "attendanceAlpha": {
+          "type": "integer"
+        },
+        "kokurikulerItems": {
+          "type": "array",
+          "description": "Daftar kegiatan/capaian kokurikuler dengan dukungan sembunyi/tampil (maks 10)."
+        },
+        "ekskulItems": {
+          "type": "array",
+          "description": "Daftar kegiatan ekstrakurikuler dan keterangannya dengan opsi sembunyi/tampil (maks 15)."
+        },
+        "parentResponse": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "studentId",
+        "sheetId",
+        "teacherUid",
+        "studentName",
+        "attitude",
+        "characterNotes",
+        "teacherNote",
+        "customDescription",
+        "attendanceSick",
+        "attendancePermit",
+        "attendanceAlpha",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TeacherEvent": {
+      "title": "TeacherEvent",
+      "description": "Agenda kegiatan kalender pribadi/sekolah milik guru yang tersinkronisasi lintas perangkat.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "date": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20
+        },
+        "startTime": {
+          "type": "string",
+          "maxLength": 12
+        },
+        "endTime": {
+          "type": "string",
+          "maxLength": 12
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "reminder": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "owner": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Terjadwal", "Berlangsung", "Selesai", "Dibatalkan"]
+        },
+        "linkedTodoId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "teacherUid",
+        "title",
+        "category",
+        "date",
+        "startTime",
+        "endTime",
+        "description",
+        "reminder",
+        "owner",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TeacherTodo": {
+      "title": "TeacherTodo",
+      "description": "Daftar to-do dan pengingat harian guru yang tersinkronisasi lintas perangkat.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "subtodos": {
+          "type": "array",
+          "description": "Daftar subtugas (maks 30)."
+        },
+        "dueDate": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20
+        },
+        "dueTime": {
+          "type": "string",
+          "maxLength": 12
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["rendah", "sedang", "tinggi"]
+        },
+        "category": {
+          "type": "string",
+          "enum": ["tugas-pribadi", "tenggat-administrasi"]
+        },
+        "linkedModule": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "reminder": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "createdByRole": {
+          "type": "string",
+          "enum": ["guru", "kepsek", "operator"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "teacherUid",
+        "title",
+        "dueDate",
+        "priority",
+        "category",
+        "linkedModule",
+        "reminder",
+        "completed",
+        "createdByRole",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TeacherStickyNote": {
+      "title": "TeacherStickyNote",
+      "description": "Catatan tempel (sticky notes) pribadi guru yang tersinkronisasi lintas perangkat.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "color": {
+          "type": "string",
+          "enum": ["teal", "cyan", "indigo", "emerald", "rose", "slate"]
+        },
+        "tag": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "pinned": {
+          "type": "boolean"
+        },
+        "dueDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "checklist": {
+          "type": "array",
+          "description": "Daftar poin ceklis dalam catatan (maks 40)."
+        },
+        "clientUpdatedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "teacherUid",
+        "title",
+        "content",
+        "color",
+        "tag",
+        "pinned",
+        "clientUpdatedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/examSessions/{token}": {
+      "schema": { "$ref": "#/entities/ExamSession" },
+      "description": "Sesi ujian online aktif/nonaktif beserta soal publik (tanpa kunci jawaban) dan daftar pilihan nama murid."
+    },
+    "/examSessions/{token}/private/{docId}": {
+      "schema": { "$ref": "#/entities/ExamAnswerKey" },
+      "description": "Dokumen kunci jawaban (docId = answerKey) yang hanya dapat diakses guru pemilik sesi."
+    },
+    "/examSessions/{token}/submissions/{studentId}": {
+      "schema": { "$ref": "#/entities/ExamSubmission" },
+      "description": "Jawaban siswa per token ujian yang diterima realtime oleh dashboard guru."
+    },
+    "/examSessions/{token}/liveProgress/{studentId}": {
+      "schema": { "$ref": "#/entities/ExamLiveProgress" },
+      "description": "Pemantauan progres pengerjaan siswa secara realtime saat ujian berlangsung."
+    },
+    "/questionBank/{itemId}": {
+      "schema": { "$ref": "#/entities/QuestionBankItem" },
+      "description": "Bank Soal pribadi milik guru untuk dipakai ulang di berbagai sesi CBT."
+    },
+    "/gradebooks/{sheetId}": {
+      "schema": { "$ref": "#/entities/Gradebook" },
+      "description": "Daftar Nilai realtime milik guru per kelas, mata pelajaran, dan semester."
+    },
+    "/gradebooks/{sheetId}/remedials/{remedialId}": {
+      "schema": { "$ref": "#/entities/RemedialEntry" },
+      "description": "Data tindak lanjut remidial per murid dan kolom asesmen."
+    },
+    "/gradebooks/{sheetId}/reportNotes/{studentId}": {
+      "schema": { "$ref": "#/entities/ReportNote" },
+      "description": "Catatan sikap/perilaku, kehadiran, dan deskripsi rapor per murid."
+    },
+    "/users/{userId}/events/{eventId}": {
+      "schema": { "$ref": "#/entities/TeacherEvent" },
+      "description": "Agenda kegiatan kalender milik guru yang tersinkronisasi lintas perangkat."
+    },
+    "/users/{userId}/todos/{todoId}": {
+      "schema": { "$ref": "#/entities/TeacherTodo" },
+      "description": "To-do & pengingat harian milik guru yang tersinkronisasi lintas perangkat."
+    },
+    "/users/{userId}/stickyNotes/{noteId}": {
+      "schema": { "$ref": "#/entities/TeacherStickyNote" },
+      "description": "Catatan tempel (sticky notes) milik guru yang tersinkronisasi lintas perangkat."
+    }
+  }
+}

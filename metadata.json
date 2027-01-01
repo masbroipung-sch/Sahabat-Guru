@@ -1,0 +1,6 @@
+{
+  "name": "SAHABAT GURU",
+  "description": "Your Teaching & Administration Companion. Platform pendamping digital modern untuk guru dan administrasi sekolah multi-tenant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

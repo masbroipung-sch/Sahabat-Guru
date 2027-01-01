@@ -1,0 +1,18 @@
+{
+  "name": "SAHABAT GURU",
+  "short_name": "Sahabat Guru",
+  "description": "Your Teaching & Administration Companion — platform pendamping digital modern untuk guru dan administrasi sekolah multi-tenant.",
+  "lang": "id",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4F7F5",
+  "theme_color": "#087F5B",
+  "icons": [
+    {
+      "src": "/assets/aistudio/Green_C_Lettermark__Two_Circles__Oval_Shape__AI_Lettermark_Logo_Generator_51ccd547.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
