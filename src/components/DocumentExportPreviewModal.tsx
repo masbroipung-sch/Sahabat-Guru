@@ -39,7 +39,7 @@ export function useDocumentPreview(): DocumentPreviewContextValue {
 }
 
 const STUDIO_INPUT =
-  'w-full rounded-[10px] border-0 bg-[#F4F6F9] px-3.5 py-2.5 text-[13px] text-[#1B2B31] placeholder:text-[#94A3B8] transition-all hover:bg-[#EEF2F6] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F7682]/25 dark:bg-white/[0.06] dark:text-[#EAF2F4] dark:placeholder:text-[#64748B] dark:hover:bg-white/[0.09] dark:focus:bg-[#162228]';
+  'w-full rounded-[10px] border-0 bg-[#F4F6F9] px-3.5 py-2.5 text-[13px] text-[#1B2B31] placeholder:text-[#94A3B8] transition-all hover:bg-[#EEF2F6] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0B5E68]/25 dark:bg-white/[0.06] dark:text-[#EAF2F4] dark:placeholder:text-[#64748B] dark:hover:bg-white/[0.09] dark:focus:bg-[#162228]';
 
 const STUDIO_LABEL = 'mb-1.5 block text-[12px] font-semibold text-[#1B2B31] dark:text-[#D9E7EC]';
 
@@ -149,7 +149,7 @@ export function DocumentPreviewProvider({
             {/* Minimal Top Step Bar */}
             <header className="flex shrink-0 items-center justify-between gap-4 border-b border-slate-100 px-5 py-3.5 dark:border-white/[0.07] sm:px-7">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0F7682] text-white shadow-xs dark:bg-[#25A4B2]">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0B5E68] text-white shadow-xs dark:bg-[#25A4B2]">
                   <Printer className="h-4 w-4" strokeWidth={1.85} />
                 </span>
                 <span className="hidden text-[13px] font-bold tracking-[-0.01em] text-[#1B2B31] dark:text-[#EAF2F4] sm:inline whitespace-nowrap">
@@ -171,7 +171,7 @@ export function DocumentPreviewProvider({
                   <span
                     className={`flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold ${
                       state.format === 'pdf'
-                        ? 'bg-[#0F7682] text-white dark:bg-[#25A4B2]'
+                        ? 'bg-[#0B5E68] text-white dark:bg-[#25A4B2]'
                         : 'bg-[#EEF2F6] text-[#64748B] dark:bg-white/10 dark:text-[#98AEB6]'
                     }`}
                   >
@@ -194,7 +194,7 @@ export function DocumentPreviewProvider({
                   <span
                     className={`flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold ${
                       state.format === 'word'
-                        ? 'bg-[#0F7682] text-white dark:bg-[#25A4B2]'
+                        ? 'bg-[#0B5E68] text-white dark:bg-[#25A4B2]'
                         : 'bg-[#EEF2F6] text-[#64748B] dark:bg-white/10 dark:text-[#98AEB6]'
                     }`}
                   >
@@ -272,7 +272,7 @@ export function DocumentPreviewProvider({
                             onClick={() => setOrientation('portrait')}
                             className={`rounded-[7px] py-1.5 text-[11.5px] font-semibold transition-all whitespace-nowrap ${
                               orientation === 'portrait'
-                                ? 'bg-white text-[#0F7682] shadow-xs dark:bg-[#1E2E35] dark:text-[#67D4DF]'
+                                ? 'bg-white text-[#0B5E68] shadow-xs dark:bg-[#1E2E35] dark:text-[#67D4DF]'
                                 : 'text-[#64748B] hover:text-[#1B2B31] dark:text-[#90A6AF]'
                             }`}
                           >
@@ -283,7 +283,7 @@ export function DocumentPreviewProvider({
                             onClick={() => setOrientation('landscape')}
                             className={`rounded-[7px] py-1.5 text-[11.5px] font-semibold transition-all whitespace-nowrap ${
                               orientation === 'landscape'
-                                ? 'bg-white text-[#0F7682] shadow-xs dark:bg-[#1E2E35] dark:text-[#67D4DF]'
+                                ? 'bg-white text-[#0B5E68] shadow-xs dark:bg-[#1E2E35] dark:text-[#67D4DF]'
                                 : 'text-[#64748B] hover:text-[#1B2B31] dark:text-[#90A6AF]'
                             }`}
                           >
@@ -344,7 +344,7 @@ export function DocumentPreviewProvider({
                             type="checkbox"
                             checked={showKop}
                             onChange={(e) => setShowKop(e.target.checked)}
-                            className="h-4 w-4 accent-[#0F7682]"
+                            className="h-4 w-4 accent-[#0B5E68]"
                           />
                         </label>
 
@@ -360,7 +360,7 @@ export function DocumentPreviewProvider({
                               disabled={!showKop}
                               checked={showLogos && showKop}
                               onChange={(e) => setShowLogos(e.target.checked)}
-                              className="h-4 w-4 accent-[#0F7682]"
+                              className="h-4 w-4 accent-[#0B5E68]"
                             />
                           </label>
                         )}
@@ -372,7 +372,7 @@ export function DocumentPreviewProvider({
                               type="checkbox"
                               checked={showSignature}
                               onChange={(e) => setShowSignature(e.target.checked)}
-                              className="h-4 w-4 accent-[#0F7682]"
+                              className="h-4 w-4 accent-[#0B5E68]"
                             />
                           </label>
                         )}
@@ -478,7 +478,7 @@ export function DocumentPreviewProvider({
 
                     {/* Title */}
                     <div className="mb-5 text-center">
-                      <h4 className="text-[14px] font-bold uppercase tracking-[0.02em] text-[#0F7682]">
+                      <h4 className="text-[14px] font-bold uppercase tracking-[0.02em] text-[#0B5E68]">
                         {effectivePayload.title}
                       </h4>
                       {effectivePayload.subtitle && (

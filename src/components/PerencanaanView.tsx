@@ -45,8 +45,8 @@ interface PerencanaanViewProps {
   onOpenAi: () => void;
 }
 
-const INPUT_CLASS = 'sg-input w-full rounded-[10px] px-3 py-2 text-[13px]';
-const LABEL_CLASS = 'mb-1.5 block text-[12px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]';
+const INPUT_CLASS = 'sg-input w-full rounded-[10px] px-3 py-2 text-[15px]';
+const LABEL_CLASS = 'mb-1.5 block text-[14px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]';
 
 export function PerencanaanView({
   profile,
@@ -244,7 +244,7 @@ export function PerencanaanView({
           ]}
         />
         {savedToast && (
-          <span className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-emerald-700 dark:text-emerald-300">
+          <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-emerald-700 dark:text-emerald-300">
             <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2} />
             {savedToast}
           </span>
@@ -268,7 +268,7 @@ export function PerencanaanView({
               value={phaseFilter}
               onChange={(e) => setPhaseFilter(e.target.value as 'Semua' | SdPhase)}
               aria-label="Filter fase"
-              className="sg-input h-9 w-full rounded-full px-3.5 text-[12.5px] font-medium"
+              className="sg-input h-9 w-full rounded-full px-3.5 text-[14px] font-medium"
             >
               <option value="Semua">Semua Fase ({sortedPlans.length})</option>
               <option value="Fase A">Fase A (Kelas 1–2)</option>
@@ -301,7 +301,7 @@ export function PerencanaanView({
           {step === 1 && (
             <div className="space-y-4">
               <div>
-                <label className="mb-1.5 block text-[12px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
+                <label className="mb-1.5 block text-[14px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
                   Judul Perencanaan
                 </label>
                 <textarea
@@ -318,7 +318,7 @@ export function PerencanaanView({
 
               <div className="grid min-w-0 gap-3 sm:grid-cols-3">
                 <div className="min-w-0">
-                  <label className="mb-1.5 block text-[12px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
+                  <label className="mb-1.5 block text-[14px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
                     Mata Pelajaran
                   </label>
                   <select
@@ -337,7 +337,7 @@ export function PerencanaanView({
                   </select>
                 </div>
                 <div className="min-w-0">
-                  <label className="mb-1.5 block text-[12px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
+                  <label className="mb-1.5 block text-[14px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
                     Kelas &amp; Fase
                   </label>
                   <select
@@ -356,7 +356,7 @@ export function PerencanaanView({
                   </select>
                 </div>
                 <div className="min-w-0">
-                  <label className="mb-1.5 block text-[12px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
+                  <label className="mb-1.5 block text-[14px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
                     Status
                   </label>
                   <select
@@ -376,7 +376,7 @@ export function PerencanaanView({
               </div>
 
               <div>
-                <label className="mb-1.5 block text-[13px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+                <label className="mb-1.5 block text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                   Capaian Pembelajaran (CP) Acuan
                 </label>
                 <textarea
@@ -396,7 +396,7 @@ export function PerencanaanView({
                   <button
                     type="button"
                     onClick={onOpenAi}
-                    className="sg-btn-ai inline-flex h-9 items-center gap-1.5 px-3.5 text-[12.5px] font-semibold"
+                    className="sg-btn-ai inline-flex h-9 items-center gap-1.5 px-3.5 text-[14px] font-semibold"
                   >
                     <Wand2 className="h-3.5 w-3.5" strokeWidth={1.75} />
                     <span>Bantu Susun TP/ATP</span>
@@ -406,7 +406,7 @@ export function PerencanaanView({
                   <button
                     type="button"
                     onClick={() => setStep(2)}
-                    className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[12.5px] font-semibold text-white"
+                    className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[14px] font-semibold text-white"
                   >
                     <span>Lanjut: TP &amp; ATP</span>
                     <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
@@ -419,7 +419,7 @@ export function PerencanaanView({
           {step === 2 && (
             <div className="space-y-4">
               <div>
-                <label className="mb-1.5 block text-[13px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+                <label className="mb-1.5 block text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                   1. Tujuan Pembelajaran (TP)
                 </label>
                 <textarea
@@ -435,7 +435,7 @@ export function PerencanaanView({
               </div>
 
               <div>
-                <label className="mb-1.5 block text-[13px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+                <label className="mb-1.5 block text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                   Alur Tujuan Pembelajaran (ATP)
                 </label>
                 <textarea
@@ -455,7 +455,7 @@ export function PerencanaanView({
                   <button
                     type="button"
                     onClick={() => setStep(1)}
-                    className="sg-btn-secondary inline-flex h-9 items-center gap-1.5 px-3.5 text-[12.5px] font-semibold"
+                    className="sg-btn-secondary inline-flex h-9 items-center gap-1.5 px-3.5 text-[14px] font-semibold"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.9} />
                     <span>Kembali</span>
@@ -465,7 +465,7 @@ export function PerencanaanView({
                   <button
                     type="button"
                     onClick={() => setStep(3)}
-                    className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[12.5px] font-semibold text-white"
+                    className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[14px] font-semibold text-white"
                   >
                     <span>Lanjut: Kegiatan</span>
                     <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
@@ -478,7 +478,7 @@ export function PerencanaanView({
           {step === 3 && (
             <div className="space-y-4">
               <div>
-                <label className="mb-1.5 block text-[13px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+                <label className="mb-1.5 block text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                   2. Langkah / Kegiatan Pembelajaran
                 </label>
                 <textarea
@@ -494,7 +494,7 @@ export function PerencanaanView({
               </div>
 
               <div>
-                <label className="mb-1.5 block text-[13px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+                <label className="mb-1.5 block text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                   3. Rencana Asesmen Terhubung
                 </label>
                 <textarea
@@ -510,7 +510,7 @@ export function PerencanaanView({
               </div>
 
               <div>
-                <label className="mb-1.5 block text-[13px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+                <label className="mb-1.5 block text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                   Konteks Murid (Opsional)
                 </label>
                 <input
@@ -530,7 +530,7 @@ export function PerencanaanView({
                   <button
                     type="button"
                     onClick={() => setStep(2)}
-                    className="sg-btn-secondary inline-flex h-9 items-center gap-1.5 px-3.5 text-[12.5px] font-semibold"
+                    className="sg-btn-secondary inline-flex h-9 items-center gap-1.5 px-3.5 text-[14px] font-semibold"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.9} />
                     <span>Kembali</span>
@@ -541,7 +541,7 @@ export function PerencanaanView({
                     <button
                       type="button"
                       onClick={() => flashSaved('Rencana sudah tersimpan')}
-                      className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[12.5px] font-semibold text-white"
+                      className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[14px] font-semibold text-white"
                     >
                       <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2} />
                       <span>Selesai</span>
@@ -551,7 +551,7 @@ export function PerencanaanView({
                       type="button"
                       disabled={!fTitle.trim() || !fTp.trim()}
                       onClick={handleCreatePlan}
-                      className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[12.5px] font-semibold text-white disabled:opacity-50"
+                      className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[14px] font-semibold text-white disabled:opacity-50"
                     >
                       <span>Simpan Rencana</span>
                     </button>
@@ -577,19 +577,19 @@ export function PerencanaanView({
               return (
                 <div key={phase} className="sg-glass-card rounded-[18px] p-5">
                   <h3 className="text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">{phase}</h3>
-                  <p className="mt-0.5 text-[12px] text-[#587078] dark:text-[#98AEB6]">{desc}</p>
+                  <p className="mt-0.5 text-[14px] text-[#587078] dark:text-[#98AEB6]">{desc}</p>
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {phaseClasses.length > 0 ? (
                       phaseClasses.map((c) => (
                         <span
                           key={c.id}
-                          className="rounded-full bg-[#0F7682]/[0.08] px-2.5 py-0.5 text-[11.5px] font-medium text-[#0B5E68] dark:bg-[#25A4B2]/16 dark:text-[#7CE0EA]"
+                          className="rounded-full bg-[#0B5E68]/[0.08] px-2.5 py-0.5 text-[13px] font-medium text-[#0B5E68] dark:bg-[#25A4B2]/16 dark:text-[#7CE0EA]"
                         >
                           {c.name} · {c.studentCount} siswa
                         </span>
                       ))
                     ) : (
-                      <span className="text-[12px] text-[#587078] dark:text-[#98AEB6]">
+                      <span className="text-[14px] text-[#587078] dark:text-[#98AEB6]">
                         Belum ada rombel.
                       </span>
                     )}
@@ -600,22 +600,22 @@ export function PerencanaanView({
           </div>
 
           <div className="sg-glass overflow-hidden rounded-[22px]">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#0F7682]/[0.08] px-5 py-4 dark:border-white/[0.08]">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#0B5E68]/[0.08] px-5 py-4 dark:border-white/[0.08]">
               <h3 className="text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                 Daftar Mata Pelajaran
               </h3>
               <button
                 type="button"
                 onClick={() => setNewSubjectOpen(true)}
-                className="sg-glass-teal inline-flex h-8 items-center gap-1 rounded-full px-3.5 text-[12px] font-semibold text-white"
+                className="sg-glass-teal inline-flex h-8 items-center gap-1 rounded-full px-3.5 text-[14px] font-semibold text-white"
               >
                 <Plus className="h-3.5 w-3.5" strokeWidth={2} />
                 Tambah Mapel
               </button>
             </div>
             <div className="overflow-x-auto" data-kktp-rev={kktpTick}>
-              <table className="sg-table-grid w-full min-w-[680px] text-left text-[12.5px]">
-                <thead className="bg-white/45 text-[11.5px] font-semibold text-[#587078] dark:bg-white/[0.04] dark:text-[#98AEB6]">
+              <table className="sg-table-grid w-full min-w-[680px] text-left text-[14px]">
+                <thead className="bg-white/45 text-[13px] font-semibold text-[#587078] dark:bg-white/[0.04] dark:text-[#98AEB6]">
                   <tr>
                     <th className="px-5 py-3">Kode</th>
                     <th className="px-5 py-3">Mata Pelajaran</th>
@@ -651,12 +651,12 @@ export function PerencanaanView({
                               onSaveSubject({ ...sbj, kktp: nextVal });
                               setKktpTick((t) => t + 1);
                             }}
-                            className="sg-input h-8 w-16 rounded-lg px-2 text-center font-mono text-[12px] font-bold"
+                            className="sg-input h-8 w-16 rounded-lg px-2 text-center font-mono text-[14px] font-bold"
                           />
                         </td>
                         <td className="px-5 py-3">
                           <span
-                            className="inline-block rounded-[6px] px-2 py-0.5 text-[11.5px] font-semibold"
+                            className="inline-block rounded-[6px] px-2 py-0.5 text-[13px] font-semibold"
                             style={{ backgroundColor: req.bgColor, color: req.textColor }}
                           >
                             {req.shortLabel}
@@ -737,13 +737,13 @@ export function PerencanaanView({
               <button
                 type="button"
                 onClick={() => setNewSubjectOpen(false)}
-                className="sg-btn-secondary h-9 px-4 text-[12.5px] font-semibold"
+                className="sg-btn-secondary h-9 px-4 text-[14px] font-semibold"
               >
                 Batal
               </button>
               <button
                 type="submit"
-                className="sg-glass-teal h-9 rounded-full px-4 text-[12.5px] font-semibold text-white"
+                className="sg-glass-teal h-9 rounded-full px-4 text-[14px] font-semibold text-white"
               >
                 Simpan
               </button>

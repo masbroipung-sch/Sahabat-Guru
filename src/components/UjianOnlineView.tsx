@@ -849,7 +849,7 @@ export function UjianOnlineView({
           <h2 className="text-[17px] font-bold tracking-[-0.015em] text-[#1B2B31] dark:text-[#EAF2F4] sm:text-[18px]">
             {sectionTitle}
           </h2>
-          <p className="mt-0.5 text-[12.5px] text-[#587078] dark:text-[#98AEB6]">
+          <p className="mt-0.5 text-[14px] text-[#587078] dark:text-[#98AEB6]">
             {sectionDesc}
           </p>
         </div>
@@ -859,7 +859,7 @@ export function UjianOnlineView({
             href={buildStudentExamUrl(activeSession?.token)}
             target="_blank"
             rel="noopener noreferrer"
-            className="sg-btn-soft inline-flex h-9 items-center gap-1.5 px-3.5 text-[12.5px] font-semibold"
+            className="sg-btn-soft inline-flex h-9 items-center gap-1.5 px-3.5 text-[14px] font-semibold"
           >
             <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.8} />
             <span>Pratinjau Pintu Siswa</span>
@@ -870,7 +870,7 @@ export function UjianOnlineView({
               <button
                 type="button"
                 onClick={openCreateModal}
-                className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[12.5px] font-semibold text-white"
+                className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[14px] font-semibold text-white"
               >
                 <Plus className="h-3.5 w-3.5" strokeWidth={2} />
                 <span>Buat Ujian Baru</span>
@@ -879,7 +879,7 @@ export function UjianOnlineView({
                 type="button"
                 onClick={() => void signOutTeacher()}
                 title={`Keluar (${user.email || 'Akun Guru'})`}
-                className="sg-btn-secondary inline-flex h-9 items-center gap-1.5 px-3.5 text-[12px] font-semibold"
+                className="sg-btn-secondary inline-flex h-9 items-center gap-1.5 px-3.5 text-[14px] font-semibold"
               >
                 <LogOut className="h-3.5 w-3.5" strokeWidth={1.8} />
                 <span className="hidden sm:inline">Keluar</span>
@@ -890,38 +890,38 @@ export function UjianOnlineView({
       </div>
 
       {notice && (
-        <div className="rounded-[12px] border border-emerald-600/25 bg-emerald-50 px-4 py-2.5 text-[12.5px] font-semibold text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-500/16 dark:text-emerald-200">
+        <div className="rounded-[12px] border border-emerald-600/25 bg-emerald-50 px-4 py-2.5 text-[14px] font-semibold text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-500/16 dark:text-emerald-200">
           {notice}
         </div>
       )}
 
       {errorMsg && (
-        <div className="rounded-[12px] border border-rose-500/25 bg-rose-50 px-4 py-2.5 text-[12.5px] font-semibold text-rose-700 dark:border-rose-400/30 dark:bg-rose-500/16 dark:text-rose-200">
+        <div className="rounded-[12px] border border-rose-500/25 bg-rose-50 px-4 py-2.5 text-[14px] font-semibold text-rose-700 dark:border-rose-400/30 dark:bg-rose-500/16 dark:text-rose-200">
           {errorMsg}
         </div>
       )}
 
       {/* Auth Gate for Teacher Cloud Sync */}
       {!authReady ? (
-        <div className="sg-glass-card rounded-[18px] p-8 text-center text-[13px] text-[#587078] dark:text-[#98AEB6]">
+        <div className="sg-glass-card rounded-[18px] p-8 text-center text-[15px] text-[#587078] dark:text-[#98AEB6]">
           Menyiapkan koneksi Firebase...
         </div>
       ) : !user ? (
         <div className="sg-glass-card flex flex-col items-center rounded-[22px] px-6 py-10 text-center">
-          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0F7682]/14 text-[#0F7682] dark:bg-[#25A4B2]/20 dark:text-[#67D4DF]">
+          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0B5E68]/14 text-[#0B5E68] dark:bg-[#25A4B2]/20 dark:text-[#67D4DF]">
             <Radio className="h-7 w-7" strokeWidth={1.8} />
           </div>
           <h3 className="mt-4 text-[17px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
             Aktifkan Sinkronisasi Realtime Guru
           </h3>
-          <p className="mt-1.5 max-w-md text-[13px] leading-relaxed text-[#587078] dark:text-[#98AEB6]">
+          <p className="mt-1.5 max-w-md text-[15px] leading-relaxed text-[#587078] dark:text-[#98AEB6]">
             Masuk dengan akun Google Anda agar sesi ujian dan token yang dibuat dapat diakses anak-anak dari HP/laptop mereka, lalu jawabannya otomatis mengalir masuk ke sini. Siswa tidak perlu login Google.
           </p>
           <button
             type="button"
             disabled={authBusy}
             onClick={() => void handleGoogleSignIn()}
-            className="sg-glass-teal mt-5 inline-flex h-11 items-center gap-2 rounded-full px-6 text-[13.5px] font-bold text-white disabled:opacity-55"
+            className="sg-glass-teal mt-5 inline-flex h-11 items-center gap-2 rounded-full px-6 text-[15px] font-bold text-white disabled:opacity-55"
           >
             <LogIn className="h-4 w-4" strokeWidth={1.9} />
             <span>{authBusy ? 'Membuka login...' : 'Masuk dengan Google'}</span>
@@ -952,16 +952,16 @@ export function UjianOnlineView({
           {activeTab === 'akses-role' && (
             <div className="grid gap-4 md:grid-cols-3">
               <div className="sg-glass-card rounded-[18px] p-5 space-y-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0F7682]/14 text-[#0F7682] dark:bg-[#25A4B2]/20 dark:text-[#67D4DF]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B5E68]/14 text-[#0B5E68] dark:bg-[#25A4B2]/20 dark:text-[#67D4DF]">
                   <UserCheck className="h-5 w-5" strokeWidth={1.85} />
                 </div>
                 <div>
                   <h3 className="text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">Role Guru</h3>
-                  <p className="mt-1 text-[12.5px] leading-relaxed text-[#587078] dark:text-[#98AEB6]">
+                  <p className="mt-1 text-[14px] leading-relaxed text-[#587078] dark:text-[#98AEB6]">
                     Masuk dengan akun Google terverifikasi untuk mengelola Bank Soal, membuka/menutup token CBT, memantau progres siswa *realtime*, mengoreksi jawaban, serta menyinkronkan nilai ke Daftar Nilai Cloud.
                   </p>
                 </div>
-                <p className="text-[11.5px] font-semibold text-emerald-700 dark:text-emerald-300">
+                <p className="text-[13px] font-semibold text-emerald-700 dark:text-emerald-300">
                   Aktif saat ini: {user.email}
                 </p>
               </div>
@@ -972,7 +972,7 @@ export function UjianOnlineView({
                 </div>
                 <div>
                   <h3 className="text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">Role Siswa (CBT)</h3>
-                  <p className="mt-1 text-[12.5px] leading-relaxed text-[#587078] dark:text-[#98AEB6]">
+                  <p className="mt-1 text-[14px] leading-relaxed text-[#587078] dark:text-[#98AEB6]">
                     Tanpa perlu akun Google: siswa membuka tautan atau pindai QR, memasukkan Token Ujian aktif, lalu memilih nama dari daftar kelas untuk langsung mengerjakan soal CBT. Kunci jawaban tetap terisolasi.
                   </p>
                 </div>
@@ -980,7 +980,7 @@ export function UjianOnlineView({
                   href={buildStudentExamUrl(activeSession?.token)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#0F7682] hover:underline dark:text-[#67D4DF]"
+                  className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0B5E68] hover:underline dark:text-[#67D4DF]"
                 >
                   <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.85} />
                   <span>Buka Pintu Ujian Siswa</span>
@@ -993,14 +993,14 @@ export function UjianOnlineView({
                 </div>
                 <div>
                   <h3 className="text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">Role Admin Sekolah</h3>
-                  <p className="mt-1 text-[12.5px] leading-relaxed text-[#587078] dark:text-[#98AEB6]">
+                  <p className="mt-1 text-[14px] leading-relaxed text-[#587078] dark:text-[#98AEB6]">
                     Terintegrasi dengan peran Kepala Sekolah &amp; Admin pada profil sekolah Sahabat Guru untuk mengelola data kelas, daftar siswa, mata pelajaran, serta memantau rekap cetak nilai rapor resmi.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => onNavigate('daftar-nilai')}
-                  className="text-[12px] font-semibold text-[#0F7682] hover:underline dark:text-[#67D4DF]"
+                  className="text-[14px] font-semibold text-[#0B5E68] hover:underline dark:text-[#67D4DF]"
                 >
                   Buka Daftar Nilai &amp; Rapor →
                 </button>
@@ -1019,10 +1019,10 @@ export function UjianOnlineView({
                 className="flex items-center gap-2 text-left"
               >
                 <ClipboardList
-                  className="h-4 w-4 shrink-0 text-[#0F7682] dark:text-[#67D4DF]"
+                  className="h-4 w-4 shrink-0 text-[#0B5E68] dark:text-[#67D4DF]"
                   strokeWidth={1.75}
                 />
-                <span className="text-[13.5px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+                <span className="text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                   Asesmen Tersedia — Siap Diujikan Online ({filteredCatalogAssessments.length})
                 </span>
                 {showAssessmentsCatalog ? (
@@ -1037,7 +1037,7 @@ export function UjianOnlineView({
                   aria-label="Filter kelas asesmen tersedia"
                   value={assessmentClassFilter}
                   onChange={(e) => setAssessmentClassFilter(e.target.value)}
-                  className="sg-input h-8 rounded-[9px] px-2.5 text-[12px] font-semibold"
+                  className="sg-input h-8 rounded-[9px] px-2.5 text-[14px] font-semibold"
                 >
                   <option value="Semua">Semua Kelas</option>
                   {classes.map((c) => (
@@ -1049,7 +1049,7 @@ export function UjianOnlineView({
                 <button
                   type="button"
                   onClick={() => onNavigate('asesmen')}
-                  className="sg-btn-secondary h-8 px-3 text-[11.5px] font-semibold whitespace-nowrap shrink-0"
+                  className="sg-btn-secondary h-8 px-3 text-[13px] font-semibold whitespace-nowrap shrink-0"
                 >
                   Kelola Asesmen
                 </button>
@@ -1058,12 +1058,12 @@ export function UjianOnlineView({
 
             {showAssessmentsCatalog && (
               filteredCatalogAssessments.length === 0 ? (
-                <div className="rounded-[12px] border border-dashed border-[#0F7682]/20 px-4 py-4 text-center text-[12.5px] text-[#587078] dark:border-white/15 dark:text-[#98AEB6]">
+                <div className="rounded-[12px] border border-dashed border-[#0B5E68]/20 px-4 py-4 text-center text-[14px] text-[#587078] dark:border-white/15 dark:text-[#98AEB6]">
                   Belum ada asesmen tersimpan untuk filter ini. Buat asesmen di menu{' '}
                   <button
                     type="button"
                     onClick={() => onNavigate('asesmen')}
-                    className="font-semibold text-[#0F7682] underline dark:text-[#67D4DF]"
+                    className="font-semibold text-[#0B5E68] underline dark:text-[#67D4DF]"
                   >
                     Asesmen
                   </button>{' '}
@@ -1080,27 +1080,27 @@ export function UjianOnlineView({
                     return (
                       <div
                         key={item.id}
-                        className="flex flex-col justify-between gap-2.5 rounded-[12px] border border-[#0F7682]/14 bg-white/75 p-3 dark:border-white/10 dark:bg-white/[0.04]"
+                        className="flex flex-col justify-between gap-2.5 rounded-[12px] border border-[#0B5E68]/14 bg-white/75 p-3 dark:border-white/10 dark:bg-white/[0.04]"
                       >
                         <div className="space-y-1">
-                          <div className="flex items-center justify-between gap-2 text-[11px] font-semibold">
-                            <span className="text-[#0F7682] dark:text-[#67D4DF]">
+                          <div className="flex items-center justify-between gap-2 text-[13px] font-semibold">
+                            <span className="text-[#0B5E68] dark:text-[#67D4DF]">
                               {item.className} · {item.subject}
                             </span>
                             <span className="font-mono tabular-nums text-[#587078] dark:text-[#98AEB6]">
                               {item.type}
                             </span>
                           </div>
-                          <p className="line-clamp-1 text-[13px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+                          <p className="line-clamp-1 text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                             {item.title}
                           </p>
-                          <p className="line-clamp-1 text-[11.5px] text-[#587078] dark:text-[#98AEB6]">
+                          <p className="line-clamp-1 text-[13px] text-[#587078] dark:text-[#98AEB6]">
                             {item.tpReference || item.scopeMaterial || item.date}
                           </p>
                         </div>
 
-                        <div className="flex items-center justify-between gap-2 border-t border-[#0F7682]/10 pt-2 dark:border-white/10">
-                          <span className="truncate text-[11px] font-medium text-[#587078] dark:text-[#98AEB6]">
+                        <div className="flex items-center justify-between gap-2 border-t border-[#0B5E68]/10 pt-2 dark:border-white/10">
+                          <span className="truncate text-[13px] font-medium text-[#587078] dark:text-[#98AEB6]">
                             {linkedSession ? (
                               <span className="font-mono font-bold text-emerald-700 dark:text-emerald-300">
                                 Token {linkedSession.token}
@@ -1117,7 +1117,7 @@ export function UjianOnlineView({
                               <button
                                 type="button"
                                 onClick={() => setSelectedToken(linkedSession.token)}
-                                className="sg-btn-secondary h-7 px-2.5 text-[11px] font-semibold whitespace-nowrap"
+                                className="sg-btn-secondary h-7 px-2.5 text-[13px] font-semibold whitespace-nowrap"
                               >
                                 Lihat Sesi
                               </button>
@@ -1125,7 +1125,7 @@ export function UjianOnlineView({
                             <button
                               type="button"
                               onClick={() => handleLaunchAssessmentAsExam(item)}
-                              className="sg-glass-teal inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-[11px] font-semibold text-white whitespace-nowrap"
+                              className="sg-glass-teal inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-[13px] font-semibold text-white whitespace-nowrap"
                             >
                               <Play className="h-3 w-3" strokeWidth={2} />
                               <span>{linkedSession ? 'Ujikan Lagi' : 'Ujikan Online'}</span>
@@ -1144,20 +1144,20 @@ export function UjianOnlineView({
           {/* Session List Sidebar */}
           <section className="space-y-3">
             <div className="flex items-center justify-between px-1">
-              <p className="text-[12.5px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+              <p className="text-[14px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                 Daftar Sesi Ujian ({sessions.length})
               </p>
-              <span className="truncate max-w-[160px] text-[11px] text-[#587078] dark:text-[#98AEB6]">
+              <span className="truncate max-w-[160px] text-[13px] text-[#587078] dark:text-[#98AEB6]">
                 {user.email}
               </span>
             </div>
 
             {sessions.length === 0 ? (
               <div className="sg-glass-card rounded-[16px] p-5 text-center">
-                <p className="text-[13px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
+                <p className="text-[15px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
                   Belum ada sesi ujian
                 </p>
-                <p className="mt-1 text-[12px] text-[#587078] dark:text-[#98AEB6]">
+                <p className="mt-1 text-[14px] text-[#587078] dark:text-[#98AEB6]">
                   Klik &ldquo;Buat Ujian Baru&rdquo; untuk membuat token pertama dan mencoba pintu siswa.
                 </p>
               </div>
@@ -1171,19 +1171,19 @@ export function UjianOnlineView({
                       onClick={() => setSelectedToken(s.token)}
                       className={`cursor-pointer rounded-[16px] border p-3.5 transition-all ${
                         selected
-                          ? 'border-[#0F7682] bg-white shadow-md dark:border-[#4FD5F4] dark:bg-[#1A2F38]'
-                          : 'border-slate-200/90 bg-white/95 hover:border-[#0F7682]/40 dark:border-white/10 dark:bg-[#16242C]'
+                          ? 'border-[#0B5E68] bg-white shadow-md dark:border-[#4FD5F4] dark:bg-[#1A2F38]'
+                          : 'border-slate-200/90 bg-white/95 hover:border-[#0B5E68]/40 dark:border-white/10 dark:bg-[#16242C]'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="inline-flex items-center gap-1 rounded-md bg-[#0F7682]/14 px-2 py-0.5 font-mono text-[12px] font-bold text-[#0B5962] dark:bg-[#25A4B2]/20 dark:text-[#7CE0EA]">
+                            <span className="inline-flex items-center gap-1 rounded-md bg-[#0B5E68]/14 px-2 py-0.5 font-mono text-[14px] font-bold text-[#0B5962] dark:bg-[#25A4B2]/20 dark:text-[#7CE0EA]">
                               <KeyRound className="h-3 w-3" strokeWidth={2} />
                               {s.token}
                             </span>
                             <span
-                              className={`rounded-md px-2 py-0.5 text-[10.5px] font-bold ${
+                              className={`rounded-md px-2 py-0.5 text-[12px] font-bold ${
                                 s.isActive
                                   ? 'bg-emerald-500/15 text-emerald-700 dark:bg-emerald-400/20 dark:text-emerald-300'
                                   : 'bg-slate-200 text-slate-600 dark:bg-white/10 dark:text-slate-300'
@@ -1192,10 +1192,10 @@ export function UjianOnlineView({
                               {s.isActive ? 'Dibuka' : 'Ditutup'}
                             </span>
                           </div>
-                          <p className="mt-1.5 truncate text-[13.5px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+                          <p className="mt-1.5 truncate text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                             {s.title}
                           </p>
-                          <p className="text-[11.5px] text-[#587078] dark:text-[#98AEB6]">
+                          <p className="text-[13px] text-[#587078] dark:text-[#98AEB6]">
                             {s.className} · {s.subject} · {s.questions.length} soal
                           </p>
                         </div>
@@ -1208,7 +1208,7 @@ export function UjianOnlineView({
                         <button
                           type="button"
                           onClick={() => setQrModalSession(s)}
-                          className="sg-btn-soft inline-flex h-7 items-center gap-1 px-2.5 text-[11px] font-semibold"
+                          className="sg-btn-soft inline-flex h-7 items-center gap-1 px-2.5 text-[13px] font-semibold"
                         >
                           <QrCode className="h-3 w-3" strokeWidth={1.9} />
                           <span>QR &amp; Tautan</span>
@@ -1216,7 +1216,7 @@ export function UjianOnlineView({
                         <button
                           type="button"
                           onClick={() => void handleToggleActive(s)}
-                          className="sg-btn-secondary h-7 px-2.5 text-[11px] font-semibold"
+                          className="sg-btn-secondary h-7 px-2.5 text-[13px] font-semibold"
                         >
                           {s.isActive ? 'Tutup' : 'Buka'}
                         </button>
@@ -1241,24 +1241,24 @@ export function UjianOnlineView({
             {!activeSession ? (
               <div className="flex h-full min-h-[280px] flex-col items-center justify-center p-8 text-center">
                 <Users className="h-8 w-8 text-[#94A8B0]" strokeWidth={1.6} />
-                <p className="mt-2 text-[13.5px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
+                <p className="mt-2 text-[15px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
                   Pilih atau buat sesi ujian untuk memantau jawaban siswa secara realtime
                 </p>
               </div>
             ) : (
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#0F7682]/12 px-5 py-4 dark:border-white/10">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#0B5E68]/12 px-5 py-4 dark:border-white/10">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <h3 className="text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                         {activeSession.title}
                       </h3>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/14 px-2 py-0.5 text-[10.5px] font-bold text-emerald-700 dark:bg-emerald-400/20 dark:text-emerald-300">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/14 px-2 py-0.5 text-[12px] font-bold text-emerald-700 dark:bg-emerald-400/20 dark:text-emerald-300">
                         <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                         Live
                       </span>
                     </div>
-                    <p className="mt-0.5 text-[12px] text-[#587078] dark:text-[#98AEB6]">
+                    <p className="mt-0.5 text-[14px] text-[#587078] dark:text-[#98AEB6]">
                       Token <strong className="font-mono text-[#0B5962] dark:text-[#7CE0EA]">{activeSession.token}</strong> ·{' '}
                       {submissions.length} dari {activeSession.roster.length} murid sudah mengumpulkan · KKTP {activeSession.kktp}
                     </p>
@@ -1268,7 +1268,7 @@ export function UjianOnlineView({
                     <button
                       type="button"
                       onClick={() => setOnlySyncApproved((prev) => !prev)}
-                      className="sg-btn-secondary inline-flex h-8 items-center gap-1.5 px-3 text-[11.5px] font-semibold"
+                      className="sg-btn-secondary inline-flex h-8 items-center gap-1.5 px-3 text-[13px] font-semibold"
                     >
                       <span>
                         {onlySyncApproved ? 'Kirim: Nilai Disahkan' : 'Kirim: Semua Skor'}
@@ -1278,7 +1278,7 @@ export function UjianOnlineView({
                     <button
                       type="button"
                       onClick={() => setAutoSyncEnabled((prev) => !prev)}
-                      className={`inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[11.5px] font-semibold transition-colors ${
+                      className={`inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold transition-colors ${
                         autoSyncEnabled
                           ? 'sg-btn-soft'
                           : 'sg-btn-secondary opacity-80'
@@ -1295,7 +1295,7 @@ export function UjianOnlineView({
                         computedSubmissions.every((s) => s.approvalStatus === 'approved')
                       }
                       onClick={() => void handleGradeAll()}
-                      className="sg-btn-success inline-flex h-8 items-center gap-1.5 px-3 text-[11.5px] font-semibold disabled:opacity-45"
+                      className="sg-btn-success inline-flex h-8 items-center gap-1.5 px-3 text-[13px] font-semibold disabled:opacity-45"
                     >
                       <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={1.9} />
                       <span>{gradingBusy ? 'Mengesahkan...' : 'Hitung & Sahkan Semua'}</span>
@@ -1305,7 +1305,7 @@ export function UjianOnlineView({
                       type="button"
                       disabled={syncingGrades || computedSubmissions.length === 0}
                       onClick={() => void handleSyncToDaftarNilai()}
-                      className="sg-glass-teal inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-[11.5px] font-semibold text-white disabled:opacity-45"
+                      className="sg-glass-teal inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-semibold text-white disabled:opacity-45"
                     >
                       <span>{syncingGrades ? 'Menyinkronkan...' : 'Sinkron ke Daftar Nilai'}</span>
                     </button>
@@ -1313,27 +1313,27 @@ export function UjianOnlineView({
                 </div>
 
                 {/* Live Monitoring KPI Strip */}
-                <div className="grid grid-cols-2 gap-3 border-b border-[#0F7682]/10 px-5 py-3.5 sm:grid-cols-4 dark:border-white/10">
+                <div className="grid grid-cols-2 gap-3 border-b border-[#0B5E68]/10 px-5 py-3.5 sm:grid-cols-4 dark:border-white/10">
                   <div>
-                    <p className="text-[11px] font-medium text-[#587078] dark:text-[#98AEB6]">Peserta</p>
+                    <p className="text-[13px] font-medium text-[#587078] dark:text-[#98AEB6]">Peserta</p>
                     <p className="font-mono text-[17px] font-bold text-[#1B2B31] dark:text-[#EAF2F4] tabular-nums">
                       {monitorStats.total}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[11px] font-medium text-[#587078] dark:text-[#98AEB6]">Sedang Mengerjakan</p>
+                    <p className="text-[13px] font-medium text-[#587078] dark:text-[#98AEB6]">Sedang Mengerjakan</p>
                     <p className="font-mono text-[17px] font-bold text-indigo-700 dark:text-indigo-300 tabular-nums">
                       {monitorStats.inProgress}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[11px] font-medium text-[#587078] dark:text-[#98AEB6]">Kumpul / Disahkan</p>
+                    <p className="text-[13px] font-medium text-[#587078] dark:text-[#98AEB6]">Kumpul / Disahkan</p>
                     <p className="font-mono text-[17px] font-bold text-emerald-700 dark:text-emerald-300 tabular-nums">
                       {monitorStats.submitted} / {monitorStats.approved}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[11px] font-medium text-[#587078] dark:text-[#98AEB6]">Rata-rata · Maks Poin</p>
+                    <p className="text-[13px] font-medium text-[#587078] dark:text-[#98AEB6]">Rata-rata · Maks Poin</p>
                     <p className="font-mono text-[17px] font-bold text-[#0B5962] dark:text-[#7CE0EA] tabular-nums">
                       {monitorStats.avg !== null ? monitorStats.avg : '—'} · {maxSessionPoints}p
                     </p>
@@ -1341,7 +1341,7 @@ export function UjianOnlineView({
                 </div>
 
                 <div className="overflow-x-auto">
-                  <table className="sg-table-grid w-full min-w-[760px] text-[12.5px]">
+                  <table className="sg-table-grid w-full min-w-[760px] text-[14px]">
                     <thead>
                       <tr>
                         <th className="w-12 px-2.5 py-2.5 text-center">No</th>
@@ -1358,7 +1358,7 @@ export function UjianOnlineView({
                         <tr>
                           <td
                             colSpan={7}
-                            className="px-6 py-10 text-center text-[13px] text-[#587078] dark:text-[#98AEB6]"
+                            className="px-6 py-10 text-center text-[15px] text-[#587078] dark:text-[#98AEB6]"
                           >
                             Belum ada peserta pada kelas ini.
                           </td>
@@ -1374,7 +1374,7 @@ export function UjianOnlineView({
                           const appStatus = row.comp?.approvalStatus;
                           return (
                             <tr key={row.student.id}>
-                              <td className="px-2.5 py-2 text-center font-mono text-[12px] text-[#587078] dark:text-[#98AEB6] tabular-nums">
+                              <td className="px-2.5 py-2 text-center font-mono text-[14px] text-[#587078] dark:text-[#98AEB6] tabular-nums">
                                 {idx + 1}
                               </td>
                               <td className="px-3.5 py-2 font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
@@ -1382,7 +1382,7 @@ export function UjianOnlineView({
                               </td>
                               <td className="px-2.5 py-2">
                                 <div className="space-y-1">
-                                  <div className="flex items-center justify-between text-[11px]">
+                                  <div className="flex items-center justify-between text-[13px]">
                                     <span
                                       className={`font-semibold ${
                                         row.state === 'graded' || row.state === 'submitted'
@@ -1422,14 +1422,14 @@ export function UjianOnlineView({
                                   </div>
                                 </div>
                               </td>
-                              <td className="px-2 py-2 text-center font-mono text-[12px] tabular-nums">
+                              <td className="px-2 py-2 text-center font-mono text-[14px] tabular-nums">
                                 {row.comp?.earnedPoints !== null && row.comp?.earnedPoints !== undefined
                                   ? `${row.comp.earnedPoints}/${row.comp.maxPoints}`
                                   : '—'}
                               </td>
                               <td className="px-2 py-2 text-center">
                                 <span
-                                  className={`font-mono text-[13px] font-bold tabular-nums ${
+                                  className={`font-mono text-[15px] font-bold tabular-nums ${
                                     row.comp?.score === null || row.comp?.score === undefined
                                       ? 'text-[#7A9098]'
                                       : row.comp.passed
@@ -1444,17 +1444,17 @@ export function UjianOnlineView({
                               </td>
                               <td className="px-2 py-2 text-center">
                                 {!row.comp ? (
-                                  <span className="text-[11.5px] text-[#587078]">—</span>
+                                  <span className="text-[13px] text-[#587078]">—</span>
                                 ) : appStatus === 'approved' ? (
-                                  <span className="text-[11.5px] font-bold text-emerald-700 dark:text-emerald-300">
+                                  <span className="text-[13px] font-bold text-emerald-700 dark:text-emerald-300">
                                     Disahkan
                                   </span>
                                 ) : appStatus === 'reviewed' ? (
-                                  <span className="text-[11.5px] font-semibold text-sky-700 dark:text-sky-300">
+                                  <span className="text-[13px] font-semibold text-sky-700 dark:text-sky-300">
                                     Draf Koreksi
                                   </span>
                                 ) : (
-                                  <span className="text-[11.5px] font-semibold text-indigo-700 dark:text-indigo-300">
+                                  <span className="text-[13px] font-semibold text-indigo-700 dark:text-indigo-300">
                                     Perlu Koreksi
                                   </span>
                                 )}
@@ -1465,7 +1465,7 @@ export function UjianOnlineView({
                                     <button
                                       type="button"
                                       onClick={() => openCorrectionModal(row.comp!.sub)}
-                                      className="sg-btn-soft inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap shrink-0"
+                                      className="sg-btn-soft inline-flex items-center gap-1 px-2.5 py-1 text-[13px] font-semibold whitespace-nowrap shrink-0"
                                     >
                                       <Eye className="h-3 w-3" strokeWidth={1.85} />
                                       <span>
@@ -1485,13 +1485,13 @@ export function UjianOnlineView({
                                           )
                                         )
                                       }
-                                      className="sg-btn-danger inline-flex items-center gap-1 px-2 py-1 text-[11px] font-semibold whitespace-nowrap shrink-0"
+                                      className="sg-btn-danger inline-flex items-center gap-1 px-2 py-1 text-[13px] font-semibold whitespace-nowrap shrink-0"
                                     >
                                       <RotateCcw className="h-3 w-3" strokeWidth={1.85} />
                                     </button>
                                   </div>
                                 ) : (
-                                  <span className="text-[11px] text-[#8DA4AC]">Menunggu</span>
+                                  <span className="text-[13px] text-[#8DA4AC]">Menunggu</span>
                                 )}
                               </td>
                             </tr>
@@ -1503,10 +1503,10 @@ export function UjianOnlineView({
                 </div>
 
                 {computedSubmissions.length > 0 && (
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#0F7682]/10 px-5 py-3 text-[12px] text-[#587078] dark:border-white/10 dark:text-[#98AEB6]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#0B5E68]/10 px-5 py-3 text-[14px] text-[#587078] dark:border-white/10 dark:text-[#98AEB6]">
                     <span>
                       {autoSyncStatus ? (
-                        <strong className="font-semibold text-[#0F7682] dark:text-[#67D4DF]">
+                        <strong className="font-semibold text-[#0B5E68] dark:text-[#67D4DF]">
                           {autoSyncStatus}.{' '}
                         </strong>
                       ) : null}
@@ -1515,7 +1515,7 @@ export function UjianOnlineView({
                     <button
                       type="button"
                       onClick={() => onNavigate('daftar-nilai')}
-                      className="font-semibold text-[#0F7682] hover:underline dark:text-[#67D4DF]"
+                      className="font-semibold text-[#0B5E68] hover:underline dark:text-[#67D4DF]"
                     >
                       Buka Daftar Nilai →
                     </button>
@@ -1538,12 +1538,12 @@ export function UjianOnlineView({
             onClick={() => !savingCorrection && setReviewSubmission(null)}
           />
           <div className="sg-glass-modal relative z-10 flex max-h-[92dvh] w-full max-w-2xl flex-col overflow-hidden rounded-[22px]">
-            <div className="flex items-center justify-between border-b border-[#0F7682]/12 px-5 py-4 dark:border-white/10">
+            <div className="flex items-center justify-between border-b border-[#0B5E68]/12 px-5 py-4 dark:border-white/10">
               <div>
                 <h3 className="text-[15.5px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                   Koreksi Poin &amp; Pengesahan Guru — {reviewSubmission.studentName}
                 </h3>
-                <p className="text-[12px] text-[#587078] dark:text-[#98AEB6]">
+                <p className="text-[14px] text-[#587078] dark:text-[#98AEB6]">
                   {activeSession.title} · Token {activeSession.token} · Anda dapat menyesuaikan poin per soal sebelum mengesahkan nilai.
                 </p>
               </div>
@@ -1569,7 +1569,7 @@ export function UjianOnlineView({
               );
               return (
                 <>
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#0F7682]/10 bg-[#0F7682]/[0.07] px-5 py-2.5 text-[12px] dark:border-white/10 dark:bg-[#25A4B2]/12">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#0B5E68]/10 bg-[#0B5E68]/[0.07] px-5 py-2.5 text-[14px] dark:border-white/10 dark:bg-[#25A4B2]/12">
                     <div className="flex items-center gap-3 tabular-nums">
                       <span>
                         Total Poin:{' '}
@@ -1622,12 +1622,12 @@ export function UjianOnlineView({
                           }`}
                         >
                           <div className="flex flex-wrap items-start justify-between gap-2">
-                            <p className="flex-1 text-[13px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
+                            <p className="flex-1 text-[15px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
                               {idx + 1}. {q.prompt}
                             </p>
                             <div className="flex shrink-0 items-center gap-2">
                               <span
-                                className={`text-[11px] font-bold ${
+                                className={`text-[13px] font-bold ${
                                   correct
                                     ? 'text-emerald-700 dark:text-emerald-300'
                                     : 'text-rose-700 dark:text-rose-300'
@@ -1635,7 +1635,7 @@ export function UjianOnlineView({
                               >
                                 {correct ? 'Benar' : 'Salah'}
                               </span>
-                              <label className="flex items-center gap-1 rounded-lg border border-slate-300/80 bg-white px-2 py-0.5 text-[11px] font-semibold text-[#1B2B31] dark:border-white/15 dark:bg-[#162730] dark:text-[#EAF2F4]">
+                              <label className="flex items-center gap-1 rounded-lg border border-slate-300/80 bg-white px-2 py-0.5 text-[13px] font-semibold text-[#1B2B31] dark:border-white/15 dark:bg-[#162730] dark:text-[#EAF2F4]">
                                 <span>Poin:</span>
                                 <input
                                   type="number"
@@ -1653,13 +1653,13 @@ export function UjianOnlineView({
                                       return next;
                                     });
                                   }}
-                                  className="w-12 bg-transparent text-center font-mono text-[12px] font-bold focus:outline-none"
+                                  className="w-12 bg-transparent text-center font-mono text-[14px] font-bold focus:outline-none"
                                 />
                                 <span className="text-[#6B838B]">/{maxWeight}</span>
                               </label>
                             </div>
                           </div>
-                          <div className="mt-2 grid gap-1 text-[12px] text-[#456069] dark:text-[#B4C8CE]">
+                          <div className="mt-2 grid gap-1 text-[14px] text-[#456069] dark:text-[#B4C8CE]">
                             <p>
                               Jawaban siswa:{' '}
                               <strong className="text-[#1B2B31] dark:text-[#EAF2F4]">
@@ -1682,7 +1682,7 @@ export function UjianOnlineView({
                     })}
 
                     <div className="space-y-1 pt-1">
-                      <label className="text-[12px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
+                      <label className="text-[14px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
                         Catatan Koreksi Guru (Opsional)
                       </label>
                       <input
@@ -1690,17 +1690,17 @@ export function UjianOnlineView({
                         value={draftTeacherNote}
                         onChange={(e) => setDraftTeacherNote(e.target.value)}
                         placeholder="Contoh: Tambahan poin pertimbangan soal no. 3 atau catatan pembinaan."
-                        className="sg-input h-9 w-full rounded-[10px] px-3 text-[12.5px]"
+                        className="sg-input h-9 w-full rounded-[10px] px-3 text-[14px]"
                       />
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#0F7682]/12 px-5 py-3 dark:border-white/10">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#0B5E68]/12 px-5 py-3 dark:border-white/10">
                     <button
                       type="button"
                       disabled={savingCorrection}
                       onClick={() => setReviewSubmission(null)}
-                      className="sg-btn-secondary h-9 px-4 text-[12.5px] font-semibold"
+                      className="sg-btn-secondary h-9 px-4 text-[14px] font-semibold"
                     >
                       Batal
                     </button>
@@ -1709,7 +1709,7 @@ export function UjianOnlineView({
                         type="button"
                         disabled={savingCorrection}
                         onClick={() => void handleSaveCorrection('reviewed')}
-                        className="sg-btn-soft h-9 px-4 text-[12.5px] font-semibold disabled:opacity-50"
+                        className="sg-btn-soft h-9 px-4 text-[14px] font-semibold disabled:opacity-50"
                       >
                         Simpan Koreksi (Draf)
                       </button>
@@ -1717,7 +1717,7 @@ export function UjianOnlineView({
                         type="button"
                         disabled={savingCorrection}
                         onClick={() => void handleSaveCorrection('approved')}
-                        className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-5 text-[12.5px] font-bold text-white disabled:opacity-50"
+                        className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-5 text-[14px] font-bold text-white disabled:opacity-50"
                       >
                         <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2} />
                         <span>{savingCorrection ? 'Menyimpan...' : 'Sahkan Nilai'}</span>
@@ -1751,7 +1751,7 @@ export function UjianOnlineView({
             <h3 className="text-[16px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
               Tautan &amp; Kode QR Siswa
             </h3>
-            <p className="mt-1 text-[12px] text-[#587078] dark:text-[#98AEB6]">
+            <p className="mt-1 text-[14px] text-[#587078] dark:text-[#98AEB6]">
               {qrModalSession.title} · {qrModalSession.className}
             </p>
 
@@ -1764,7 +1764,7 @@ export function UjianOnlineView({
             </div>
 
             <div className="mt-4 rounded-xl bg-sky-50 px-4 py-2.5 dark:bg-[#162B34]">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#587078] dark:text-[#98AEB6]">
+              <p className="text-[13px] font-semibold uppercase tracking-[0.06em] text-[#587078] dark:text-[#98AEB6]">
                 Token Ujian
               </p>
               <p className="font-mono text-[24px] font-extrabold tracking-[0.16em] text-[#0B5962] dark:text-[#7CE0EA]">
@@ -1776,7 +1776,7 @@ export function UjianOnlineView({
               <button
                 type="button"
                 onClick={() => void handleCopy('token', qrModalSession.token)}
-                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#0F7682]/25 bg-white px-4 text-[12.5px] font-semibold text-[#0B5962] hover:bg-slate-50 dark:border-white/14 dark:bg-white/10 dark:text-[#EAF2F4]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#0B5E68]/25 bg-white px-4 text-[14px] font-semibold text-[#0B5962] hover:bg-slate-50 dark:border-white/14 dark:bg-white/10 dark:text-[#EAF2F4]"
               >
                 <Copy className="h-3.5 w-3.5" strokeWidth={1.85} />
                 <span>{copiedKey === 'token' ? 'Token Disalin' : 'Salin Token'}</span>
@@ -1786,7 +1786,7 @@ export function UjianOnlineView({
                 onClick={() =>
                   void handleCopy('url', buildStudentExamUrl(qrModalSession.token))
                 }
-                className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[12.5px] font-semibold text-white"
+                className="sg-glass-teal inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[14px] font-semibold text-white"
               >
                 <Copy className="h-3.5 w-3.5" strokeWidth={1.85} />
                 <span>{copiedKey === 'url' ? 'Tautan Disalin' : 'Salin Tautan Siswa'}</span>
@@ -1804,12 +1804,12 @@ export function UjianOnlineView({
             onClick={() => !savingExam && setCreateOpen(false)}
           />
           <div className="sg-glass-modal relative z-10 flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-[22px]">
-            <div className="flex items-center justify-between border-b border-[#0F7682]/12 px-5 py-4 dark:border-white/10">
+            <div className="flex items-center justify-between border-b border-[#0B5E68]/12 px-5 py-4 dark:border-white/10">
               <div>
                 <h3 className="text-[16px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                   Buat Sesi Ujian Online Baru
                 </h3>
-                <p className="text-[12px] text-[#587078] dark:text-[#98AEB6]">
+                <p className="text-[14px] text-[#587078] dark:text-[#98AEB6]">
                   Daftar nama murid dari kelas terpilih otomatis dipasang ke pintu siswa.
                 </p>
               </div>
@@ -1825,18 +1825,18 @@ export function UjianOnlineView({
             <div className="flex-1 space-y-4 overflow-y-auto px-5 py-4">
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="space-y-1">
-                  <label className="text-[12px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
+                  <label className="text-[14px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
                     Judul Ujian
                   </label>
                   <input
                     type="text"
                     value={formTitle}
                     onChange={(e) => setFormTitle(e.target.value)}
-                    className="sg-input h-9 w-full rounded-[10px] px-3 text-[13px]"
+                    className="sg-input h-9 w-full rounded-[10px] px-3 text-[15px]"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[12px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
+                  <label className="text-[14px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
                     Token Ujian (4–12 huruf/angka)
                   </label>
                   <div className="flex gap-1.5">
@@ -1844,12 +1844,12 @@ export function UjianOnlineView({
                       type="text"
                       value={formToken}
                       onChange={(e) => setFormToken(sanitizeToken(e.target.value))}
-                      className="sg-input h-9 flex-1 rounded-[10px] px-3 font-mono text-[13px] font-bold uppercase"
+                      className="sg-input h-9 flex-1 rounded-[10px] px-3 font-mono text-[15px] font-bold uppercase"
                     />
                     <button
                       type="button"
                       onClick={() => setFormToken(generateExamToken(formSubject, formClass))}
-                      className="sg-btn-soft h-9 px-3.5 text-[11.5px] font-semibold"
+                      className="sg-btn-soft h-9 px-3.5 text-[13px] font-semibold"
                     >
                       Acak
                     </button>
@@ -1859,11 +1859,11 @@ export function UjianOnlineView({
 
               <div className="grid gap-3 sm:grid-cols-4">
                 <div className="space-y-1">
-                  <label className="text-[12px] font-semibold">Kelas</label>
+                  <label className="text-[14px] font-semibold">Kelas</label>
                   <select
                     value={formClass}
                     onChange={(e) => setFormClass(e.target.value)}
-                    className="sg-input h-9 w-full rounded-[10px] px-2.5 text-[12.5px]"
+                    className="sg-input h-9 w-full rounded-[10px] px-2.5 text-[14px]"
                   >
                     {classes.map((c) => (
                       <option key={c.id} value={c.name}>
@@ -1873,7 +1873,7 @@ export function UjianOnlineView({
                   </select>
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[12px] font-semibold">Mata Pelajaran</label>
+                  <label className="text-[14px] font-semibold">Mata Pelajaran</label>
                   <select
                     value={formSubject}
                     onChange={(e) => {
@@ -1881,7 +1881,7 @@ export function UjianOnlineView({
                       setFormSubject(nextSub);
                       setFormKktp(getSubjectKktp(nextSub, subjects));
                     }}
-                    className="sg-input h-9 w-full rounded-[10px] px-2.5 text-[12.5px]"
+                    className="sg-input h-9 w-full rounded-[10px] px-2.5 text-[14px]"
                   >
                     {subjects.map((s) => (
                       <option key={s.id} value={s.name}>
@@ -1891,22 +1891,22 @@ export function UjianOnlineView({
                   </select>
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[12px] font-semibold">Semester</label>
+                  <label className="text-[14px] font-semibold">Semester</label>
                   <select
                     value={formSemester}
                     onChange={(e) => setFormSemester(e.target.value as 'Ganjil' | 'Genap')}
-                    className="sg-input h-9 w-full rounded-[10px] px-2.5 text-[12.5px]"
+                    className="sg-input h-9 w-full rounded-[10px] px-2.5 text-[14px]"
                   >
                     <option value="Ganjil">Ganjil</option>
                     <option value="Genap">Genap</option>
                   </select>
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[12px] font-semibold">Jenis</label>
+                  <label className="text-[14px] font-semibold">Jenis</label>
                   <select
                     value={formKind}
                     onChange={(e) => setFormKind(e.target.value as ExamKind)}
-                    className="sg-input h-9 w-full rounded-[10px] px-2.5 text-[12.5px]"
+                    className="sg-input h-9 w-full rounded-[10px] px-2.5 text-[14px]"
                   >
                     <option value="SH">Sumatif Harian</option>
                     <option value="SAS">SAS</option>
@@ -1917,58 +1917,58 @@ export function UjianOnlineView({
               <div className="grid gap-3 sm:grid-cols-4">
                 {formKind === 'SH' && (
                   <div className="space-y-1">
-                    <label className="text-[12px] font-semibold">Kolom Daftar Nilai</label>
+                    <label className="text-[14px] font-semibold">Kolom Daftar Nilai</label>
                     <input
                       type="text"
                       value={formShLabel}
                       onChange={(e) => setFormShLabel(e.target.value)}
                       placeholder="SH 1"
-                      className="sg-input h-9 w-full rounded-[10px] px-3 text-[12.5px]"
+                      className="sg-input h-9 w-full rounded-[10px] px-3 text-[14px]"
                     />
                   </div>
                 )}
                 <div className="space-y-1">
-                  <label className="text-[12px] font-semibold">Label TP</label>
+                  <label className="text-[14px] font-semibold">Label TP</label>
                   <input
                     type="text"
                     value={formTpLabel}
                     onChange={(e) => setFormTpLabel(e.target.value)}
                     placeholder="TP 1"
-                    className="sg-input h-9 w-full rounded-[10px] px-3 text-[12.5px]"
+                    className="sg-input h-9 w-full rounded-[10px] px-3 text-[14px]"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[12px] font-semibold">KKTP ({formSubject})</label>
+                  <label className="text-[14px] font-semibold">KKTP ({formSubject})</label>
                   <input
                     type="number"
                     min={1}
                     max={100}
                     value={formKktp}
                     onChange={(e) => setFormKktp(Number(e.target.value) || 75)}
-                    className="sg-input h-9 w-full rounded-[10px] px-3 font-mono text-[12.5px]"
+                    className="sg-input h-9 w-full rounded-[10px] px-3 font-mono text-[14px]"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[12px] font-semibold">Durasi (menit)</label>
+                  <label className="text-[14px] font-semibold">Durasi (menit)</label>
                   <input
                     type="number"
                     min={5}
                     max={180}
                     value={formDuration}
                     onChange={(e) => setFormDuration(Number(e.target.value) || 30)}
-                    className="sg-input h-9 w-full rounded-[10px] px-3 font-mono text-[12.5px]"
+                    className="sg-input h-9 w-full rounded-[10px] px-3 font-mono text-[14px]"
                   />
                 </div>
               </div>
 
               {/* Questions Builder */}
-              <div className="space-y-3 border-t border-[#0F7682]/12 pt-4 dark:border-white/10">
+              <div className="space-y-3 border-t border-[#0B5E68]/12 pt-4 dark:border-white/10">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="text-[13px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+                    <p className="text-[15px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                       Soal Pilihan Ganda ({formQuestions.length}) · Total {formTotalPoints} Poin
                     </p>
-                    <p className="text-[11px] text-[#587078] dark:text-[#98AEB6]">
+                    <p className="text-[13px] text-[#587078] dark:text-[#98AEB6]">
                       Nilai murid dihitung otomatis dari poin per butir lalu diskalakan ke 0–100.
                     </p>
                   </div>
@@ -1976,7 +1976,7 @@ export function UjianOnlineView({
                     <button
                       type="button"
                       onClick={() => setPdfImportOpen(true)}
-                      className="sg-btn-import inline-flex h-8 items-center gap-1 px-3 text-[11.5px] font-semibold"
+                      className="sg-btn-import inline-flex h-8 items-center gap-1 px-3 text-[13px] font-semibold"
                     >
                       <FileUp className="h-3 w-3" strokeWidth={1.85} />
                       <span>Impor PDF</span>
@@ -1984,7 +1984,7 @@ export function UjianOnlineView({
                     <button
                       type="button"
                       onClick={handleBalanceFormPoints}
-                      className="sg-btn-soft inline-flex h-8 items-center gap-1 px-3 text-[11.5px] font-semibold"
+                      className="sg-btn-soft inline-flex h-8 items-center gap-1 px-3 text-[13px] font-semibold"
                     >
                       <Scale className="h-3 w-3" strokeWidth={1.85} />
                       <span>Seimbangkan 100 Poin</span>
@@ -1992,7 +1992,7 @@ export function UjianOnlineView({
                     <button
                       type="button"
                       onClick={() => setFormQuestions(makeSampleQuestions(formSubject))}
-                      className="sg-btn-soft inline-flex h-8 items-center gap-1 px-3 text-[11.5px] font-semibold"
+                      className="sg-btn-soft inline-flex h-8 items-center gap-1 px-3 text-[13px] font-semibold"
                     >
                       <Wand2 className="h-3 w-3" />
                       <span>Isi 3 Contoh Soal</span>
@@ -2000,7 +2000,7 @@ export function UjianOnlineView({
                     <button
                       type="button"
                       onClick={addQuestion}
-                      className="sg-btn-soft inline-flex h-8 items-center gap-1 px-3 text-[11.5px] font-semibold"
+                      className="sg-btn-soft inline-flex h-8 items-center gap-1 px-3 text-[13px] font-semibold"
                     >
                       <Plus className="h-3 w-3" strokeWidth={2} />
                       <span>Tambah Soal</span>
@@ -2014,11 +2014,11 @@ export function UjianOnlineView({
                     className="space-y-2.5 rounded-[14px] border border-slate-200 bg-slate-50/90 p-3.5 dark:border-white/10 dark:bg-[#172830]"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[12px] font-bold text-[#0B5962] dark:text-[#7CE0EA]">
+                      <span className="text-[14px] font-bold text-[#0B5962] dark:text-[#7CE0EA]">
                         Soal {qIdx + 1}
                       </span>
                       <div className="flex items-center gap-2">
-                        <label className="flex items-center gap-1 text-[11.5px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
+                        <label className="flex items-center gap-1 text-[13px] font-semibold text-[#1B2B31] dark:text-[#EAF2F4]">
                           <span>Poin:</span>
                           <input
                             type="number"
@@ -2033,7 +2033,7 @@ export function UjianOnlineView({
                                 )
                               );
                             }}
-                            className="sg-input h-7 w-14 rounded-md px-1.5 text-center font-mono text-[11.5px] font-bold"
+                            className="sg-input h-7 w-14 rounded-md px-1.5 text-center font-mono text-[13px] font-bold"
                           />
                         </label>
                         {formQuestions.length > 1 && (
@@ -2042,7 +2042,7 @@ export function UjianOnlineView({
                             onClick={() =>
                               setFormQuestions((prev) => prev.filter((item) => item.id !== q.id))
                             }
-                            className="text-[11px] font-semibold text-rose-600 hover:underline dark:text-rose-300"
+                            className="text-[13px] font-semibold text-rose-600 hover:underline dark:text-rose-300"
                           >
                             Hapus
                           </button>
@@ -2060,7 +2060,7 @@ export function UjianOnlineView({
                         )
                       }
                       placeholder="Tuliskan pertanyaan di sini..."
-                      className="sg-input h-9 w-full rounded-[9px] px-3 text-[12.5px]"
+                      className="sg-input h-9 w-full rounded-[9px] px-3 text-[14px]"
                     />
                     <div className="grid gap-2 sm:grid-cols-2">
                       {q.options.map((opt, oIdx) => (
@@ -2087,7 +2087,7 @@ export function UjianOnlineView({
                             }
                             className="accent-emerald-600"
                           />
-                          <span className="font-mono text-[11.5px] font-bold">
+                          <span className="font-mono text-[13px] font-bold">
                             {OPTION_LETTERS[oIdx]}
                           </span>
                           <input
@@ -2109,7 +2109,7 @@ export function UjianOnlineView({
                               )
                             }
                             placeholder={`Pilihan ${OPTION_LETTERS[oIdx]}`}
-                            className="sg-bare-input h-7 flex-1 bg-transparent text-[12px]"
+                            className="sg-bare-input h-7 flex-1 bg-transparent text-[14px]"
                           />
                         </label>
                       ))}
@@ -2119,8 +2119,8 @@ export function UjianOnlineView({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#0F7682]/12 px-5 py-3.5 dark:border-white/10">
-              <p className="text-[11.5px] text-[#587078] dark:text-[#98AEB6]">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#0B5E68]/12 px-5 py-3.5 dark:border-white/10">
+              <p className="text-[13px] text-[#587078] dark:text-[#98AEB6]">
                 Pilih lingkaran hijau pada opsi untuk menentukan kunci jawaban (disimpan privat).
               </p>
               <div className="flex items-center gap-2">
@@ -2128,7 +2128,7 @@ export function UjianOnlineView({
                   type="button"
                   disabled={savingExam}
                   onClick={() => setCreateOpen(false)}
-                  className="sg-btn-secondary h-9 px-4 text-[12.5px] font-semibold"
+                  className="sg-btn-secondary h-9 px-4 text-[14px] font-semibold"
                 >
                   Batal
                 </button>
@@ -2136,7 +2136,7 @@ export function UjianOnlineView({
                   type="button"
                   disabled={savingExam}
                   onClick={() => void handleCreateExam()}
-                  className="sg-glass-teal h-9 rounded-full px-5 text-[12.5px] font-bold text-white disabled:opacity-50"
+                  className="sg-glass-teal h-9 rounded-full px-5 text-[14px] font-bold text-white disabled:opacity-50"
                 >
                   {savingExam ? 'Menyimpan...' : 'Aktifkan Token Ujian'}
                 </button>

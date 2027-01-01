@@ -32,7 +32,7 @@ import {
   TodoItem,
   UserProfile,
 } from '../types';
-import { formatShortDate, INDONESIAN_MONTHS, parseIsoDate, TODAY_ISO } from '../utils/date';
+import { formatShortDate, INDONESIAN_MONTHS, parseIsoDate, TODAY_ISO, toIsoDate } from '../utils/date';
 import { CATEGORY_PASTEL } from './ScheduleShared';
 
 interface DashboardViewProps {
@@ -51,13 +51,13 @@ interface DashboardViewProps {
 }
 
 const WEEK_BARS = [
-  { day: 'Sen', pct: 62, bar: 'bg-emerald-400/85 dark:bg-emerald-400/75' },
-  { day: 'Sel', pct: 48, bar: 'bg-indigo-300/90 dark:bg-indigo-400/75' },
-  { day: 'Rab', pct: 78, bar: 'bg-indigo-400/85 dark:bg-indigo-400/85' },
-  { day: 'Kam', pct: 92, bar: 'bg-[#0F7682] dark:bg-[#25A4B2]' },
-  { day: 'Jum', pct: 58, bar: 'bg-sky-400/85 dark:bg-sky-400/80' },
-  { day: 'Sab', pct: 34, bar: 'bg-teal-300/85 dark:bg-[#25A4B2]/60' },
-  { day: 'Min', pct: 20, bar: 'bg-slate-300/80 dark:bg-slate-500/60' },
+  { day: 'Sen', bar: 'bg-emerald-400/85 dark:bg-emerald-400/75' },
+  { day: 'Sel', bar: 'bg-indigo-300/90 dark:bg-indigo-400/75' },
+  { day: 'Rab', bar: 'bg-indigo-400/85 dark:bg-indigo-400/85' },
+  { day: 'Kam', bar: 'bg-[#0B5E68] dark:bg-[#25A4B2]' },
+  { day: 'Jum', bar: 'bg-sky-400/85 dark:bg-sky-400/80' },
+  { day: 'Sab', bar: 'bg-teal-300/85 dark:bg-[#25A4B2]/60' },
+  { day: 'Min', bar: 'bg-slate-300/80 dark:bg-slate-500/60' },
 ];
 
 function addDaysIso(baseIso: string, days: number): string {
@@ -362,7 +362,19 @@ export function DashboardView({
   const draftJournals = school.journals.filter((j) => j.status === 'Draf').length;
   const completedTodos = school.todos.filter((t) => t.completed).length;
   const activeTodos = school.todos.filter((t) => !t.completed).length;
-  const totalSessions = Math.max(todaySchedules.length, 1);
+  const monday = parseIsoDate(TODAY_ISO);
+  monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
+  const weekCounts = WEEK_BARS.map((_, i) => {
+    const d = new Date(monday);
+    d.setDate(monday.getDate() + i);
+    const iso = toIsoDate(d);
+    return (
+      school.journals.filter((j) => j.date === iso).length +
+      attendanceRecords.filter((a) => a.date === iso).length
+    );
+  });
+  const weekMax = Math.max(...weekCounts, 1);
+  const weekTotal = weekCounts.reduce((a, b) => a + b, 0);
 
   const upcomingEvents = school.events
     .filter((e) => e.date >= TODAY_ISO && e.category !== 'jadwal-mengajar')
@@ -381,7 +393,7 @@ export function DashboardView({
     {
       label: 'Jurnal Selesai',
       value: completedJournals,
-      sub: draftJournals > 0 ? `${draftJournals} draf menunggu` : 'Semua terisi',
+      sub: draftJournals > 0 ? `${draftJournals} draf menunggu` : completedJournals > 0 ? 'Semua terisi' : 'Belum ada jurnal',
       icon: BookOpenCheck,
       badge: 'bg-indigo-100/80 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300',
       route: 'jurnal-mengajar' as NavRoute,
@@ -391,7 +403,7 @@ export function DashboardView({
       value: attendanceRecords.length,
       sub: 'Sesi tercatat',
       icon: ListChecks,
-      badge: 'bg-cyan-100/80 text-[#0F7682] dark:bg-[#25A4B2]/20 dark:text-[#67D4DF]',
+      badge: 'bg-cyan-100/80 text-[#0B5E68] dark:bg-[#25A4B2]/20 dark:text-[#67D4DF]',
       route: 'daftar-hadir' as NavRoute,
     },
     {
@@ -410,7 +422,7 @@ export function DashboardView({
     1
   );
   const progressSegments = [
-    { label: 'Selesai', count: completedJournals + completedTodos, color: '#0F7682' },
+    { label: 'Selesai', count: completedJournals + completedTodos, color: '#0B5E68' },
     { label: 'Persiapan', count: preps.length, color: '#6366F1' },
     { label: 'Tugas Aktif', count: activeTodos, color: '#10B981' },
     { label: 'Draf Jurnal', count: draftJournals, color: '#38BDF8' },
@@ -446,7 +458,7 @@ export function DashboardView({
         : 'Pilih kelas untuk presensi',
       time: attendanceRecords[0]?.date ? formatShortDate(attendanceRecords[0].date) : 'Siap',
       icon: CheckCircle2,
-      iconBg: 'bg-cyan-100/90 text-[#0F7682] dark:bg-[#25A4B2]/20 dark:text-[#67D4DF]',
+      iconBg: 'bg-cyan-100/90 text-[#0B5E68] dark:bg-[#25A4B2]/20 dark:text-[#67D4DF]',
       route: 'daftar-hadir' as NavRoute,
     },
     {
@@ -471,7 +483,7 @@ export function DashboardView({
           <h2 className="text-[19px] font-bold leading-snug tracking-[-0.02em] text-[#1B2B31] dark:text-[#EAF2F4] sm:text-[21px]">
             Selamat pagi, {user.shortName}
           </h2>
-          <p className="mt-1 text-[12.5px] leading-relaxed text-[#587078] dark:text-[#98AEB6]">
+          <p className="mt-1 text-[14px] leading-relaxed text-[#587078] dark:text-[#98AEB6]">
             Ringkasan aktivitas mengajar dan agenda hari ini.
           </p>
         </div>
@@ -479,15 +491,15 @@ export function DashboardView({
         {/* Minimalist Quick-Add Agenda / To-do & AI Bar (Popups only, no navigation) */}
         <form onSubmit={(e) => void handleQuickSubmit(e)} className="space-y-1.5">
           <div className="sg-glass flex flex-wrap items-center gap-2.5 rounded-[16px] px-2.5 py-2 sm:flex-nowrap sm:rounded-full sm:pl-4 sm:pr-2">
-            <div className="flex min-w-0 flex-1 items-center gap-2.5">
-              <Wand2 className="h-3.5 w-3.5 shrink-0 text-[#0F7682] dark:text-[#67D4DF]" strokeWidth={1.75} />
+            <div className="flex min-w-0 flex-1 basis-full items-center gap-2.5 py-1.5 sm:basis-0 sm:py-0">
+              <Wand2 className="h-3.5 w-3.5 shrink-0 text-[#0B5E68] dark:text-[#67D4DF]" strokeWidth={1.75} />
               <input
                 type="text"
                 value={quickText}
                 onChange={(e) => setQuickText(e.target.value)}
                 placeholder="Tulis agenda atau to-do, contoh: Rapat besok pukul 09:00"
                 aria-label="Tambah cepat agenda atau to-do"
-                className="sg-bare-input w-full min-w-0 bg-transparent text-[13px] leading-relaxed text-[#1B2B31] placeholder:text-[#587078]/75 focus:outline-none focus:ring-0 dark:text-[#EAF2F4] dark:placeholder:text-[#8CA3AC]"
+                className="sg-bare-input w-full min-w-0 bg-transparent text-[15px] leading-relaxed text-[#1B2B31] placeholder:text-[#587078]/75 focus:outline-none focus:ring-0 dark:text-[#EAF2F4] dark:placeholder:text-[#8CA3AC]"
               />
             </div>
 
@@ -496,7 +508,7 @@ export function DashboardView({
                 <button
                   type="submit"
                   disabled={quickBusy}
-                  className="sg-glass-teal inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-[12px] font-semibold text-white disabled:opacity-60"
+                  className="sg-glass-teal inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-[14px] font-semibold text-white disabled:opacity-60"
                 >
                   {quickBusy ? (
                     <Loader2 className="h-3 w-3 animate-spin" strokeWidth={2} />
@@ -512,7 +524,7 @@ export function DashboardView({
                       type="button"
                       onClick={onOpenScheduleImport}
                       title="Impor jadwal dari foto atau teks WA"
-                      className="sg-btn-import inline-flex h-8 shrink-0 items-center gap-1 whitespace-nowrap px-3 text-[12px] font-semibold"
+                      className="sg-btn-import inline-flex h-8 shrink-0 items-center gap-1 whitespace-nowrap px-3 text-[14px] font-semibold"
                     >
                       <UploadCloud className="h-3 w-3" strokeWidth={1.9} />
                       <span>Impor</span>
@@ -521,7 +533,7 @@ export function DashboardView({
                   <button
                     type="button"
                     onClick={openAgendaModal}
-                    className="inline-flex h-8 items-center gap-1 whitespace-nowrap rounded-full border border-[#0F7682]/15 bg-white/75 px-3 text-[12px] font-semibold text-[#0F7682] transition-colors hover:bg-white dark:border-white/10 dark:bg-white/[0.06] dark:text-[#67D4DF] dark:hover:bg-white/[0.12]"
+                    className="inline-flex h-8 items-center gap-1 whitespace-nowrap rounded-full border border-[#0B5E68]/15 bg-white/75 px-3 text-[14px] font-semibold text-[#0B5E68] transition-colors hover:bg-white dark:border-white/10 dark:bg-white/[0.06] dark:text-[#67D4DF] dark:hover:bg-white/[0.12]"
                   >
                     <Plus className="h-3 w-3" strokeWidth={2} />
                     <span>Agenda</span>
@@ -529,7 +541,7 @@ export function DashboardView({
                   <button
                     type="button"
                     onClick={openTodoModal}
-                    className="inline-flex h-8 items-center gap-1 whitespace-nowrap rounded-full border border-[#0F7682]/15 bg-white/75 px-3 text-[12px] font-semibold text-[#334A52] transition-colors hover:bg-white dark:border-white/10 dark:bg-white/[0.06] dark:text-[#C8DCE2] dark:hover:bg-white/[0.12]"
+                    className="inline-flex h-8 items-center gap-1 whitespace-nowrap rounded-full border border-[#0B5E68]/15 bg-white/75 px-3 text-[14px] font-semibold text-[#334A52] transition-colors hover:bg-white dark:border-white/10 dark:bg-white/[0.06] dark:text-[#C8DCE2] dark:hover:bg-white/[0.12]"
                   >
                     <Plus className="h-3 w-3" strokeWidth={2} />
                     <span>To-do</span>
@@ -539,12 +551,64 @@ export function DashboardView({
             </div>
           </div>
           {quickFeedback && (
-            <p className="pl-3 text-[12px] font-medium leading-relaxed text-emerald-700 dark:text-emerald-300">
+            <p className="pl-3 text-[14px] font-medium leading-relaxed text-emerald-700 dark:text-emerald-300">
               {quickFeedback}
             </p>
           )}
         </form>
 
+        {/* Buku hari ini: jam pelajaran x pekerjaan */}
+        <section className="sg-book">
+          <div className="flex items-center justify-between gap-2">
+            <h3>Buku hari ini</h3>
+            <button type="button" onClick={() => onNavigate('persiapan-mengajar')}>Lihat jadwal</button>
+          </div>
+          {todaySchedules.length === 0 ? (
+            <p className="py-4">Tidak ada jadwal mengajar hari ini.</p>
+          ) : (
+            <table>
+              <thead><tr><th scope="col">Pelajaran</th><th scope="col">Persiapan</th><th scope="col">Presensi</th><th scope="col">Jurnal</th></tr></thead>
+              <tbody>
+                {todaySchedules.map((sc) => {
+                  const prep = preps.find(
+                    (p) =>
+                      p.scheduleId === sc.id ||
+                      (p.date === TODAY_ISO && p.className === sc.className && p.subject === sc.subject)
+                  );
+                  const hadir = attendanceRecords.some((a) => a.date === TODAY_ISO && a.className === sc.className);
+                  const jurnal = school.journals.some(
+                    (r) => r.date === TODAY_ISO && r.className === sc.className && r.subject === sc.subject && r.status === 'Selesai'
+                  );
+                  return (
+                    <tr key={sc.id}>
+                      <th scope="row">
+                        <span className="tabular-nums">{sc.startTime}–{sc.endTime}</span>
+                        <br />{sc.subject}<br />
+                        <small>{sc.className} · {sc.room}</small>
+                      </th>
+                      <td><button type="button" onClick={() => onNavigate('persiapan-mengajar')}>{prep ? '✓ Ada' : 'Siapkan'}</button></td>
+                      <td><button type="button" onClick={() => onNavigate('daftar-hadir')}>{hadir ? '✓ Terisi' : 'Isi'}</button></td>
+                      <td>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            prep && onStartJournalFromPrep && !jurnal ? onStartJournalFromPrep(prep) : onNavigate('jurnal-mengajar')
+                          }
+                        >
+                          {jurnal ? '✓ Selesai' : 'Tulis'}
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          )}
+        </section>
+
+        <details className="sg-summary">
+          <summary>Ringkasan mengajar</summary>
+          <div className="space-y-4 pt-3">
         {/* 4 Compact Pastel-Icon KPI Cards */}
         <section className="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
           {kpiCards.map((kpi) => {
@@ -562,13 +626,13 @@ export function DashboardView({
                   <Icon className="h-4 w-4" strokeWidth={1.75} />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[11.5px] font-medium leading-snug text-[#587078] dark:text-[#98AEB6]">
+                  <p className="text-[13px] font-medium leading-snug text-[#587078] dark:text-[#98AEB6]">
                     {kpi.label}
                   </p>
                   <p className="mt-1 text-[20px] font-bold leading-none tabular-nums tracking-[-0.02em] text-[#1B2B31] dark:text-[#EAF2F4]">
                     {kpi.value}
                   </p>
-                  <p className="mt-1.5 inline-flex items-start gap-1 text-[11px] font-medium leading-snug text-emerald-700 dark:text-emerald-300">
+                  <p className="mt-1.5 inline-flex items-start gap-1 text-[13px] font-medium leading-snug text-emerald-700 dark:text-emerald-300">
                     <TrendingUp className="mt-0.5 h-2.5 w-2.5 shrink-0" strokeWidth={2} />
                     <span className="break-words">{kpi.sub}</span>
                   </p>
@@ -584,17 +648,17 @@ export function DashboardView({
           <section className="sg-glass flex flex-col rounded-[18px] p-4 sm:p-5 lg:col-span-7">
             <div className="flex items-center justify-between gap-2">
               <div>
-                <h3 className="text-[13.5px] font-bold leading-snug text-[#1B2B31] dark:text-[#EAF2F4]">
+                <h3 className="text-[16px] font-bold leading-snug text-[#1B2B31] dark:text-[#EAF2F4]">
                   Progres Mengajar
                 </h3>
-                <p className="mt-0.5 text-[11.5px] leading-relaxed text-[#587078] dark:text-[#98AEB6]">
+                <p className="mt-0.5 text-[13px] leading-relaxed text-[#587078] dark:text-[#98AEB6]">
                   Status persiapan, jurnal, dan tugas
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => onNavigate('laporan')}
-                className="text-[11.5px] font-semibold text-[#0F7682] hover:underline dark:text-[#67D4DF]"
+                className="text-[13px] font-semibold text-[#0B5E68] hover:underline dark:text-[#67D4DF]"
               >
                 Ringkasan
               </button>
@@ -610,7 +674,7 @@ export function DashboardView({
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="13"
-                    className="text-[#0F7682]/[0.08] dark:text-white/[0.08]"
+                    className="text-[#0B5E68]/[0.08] dark:text-white/[0.08]"
                   />
                   {progressSegments.map((seg) => {
                     const segLen = (seg.count / totalProgressUnits) * circumference;
@@ -637,13 +701,13 @@ export function DashboardView({
                   <span className="text-[19px] font-bold leading-none tabular-nums text-[#1B2B31] dark:text-[#EAF2F4]">
                     {completedJournals + preps.length}
                   </span>
-                  <span className="mt-1 text-[10px] font-medium text-[#587078] dark:text-[#98AEB6]">
+                  <span className="mt-1 text-[12px] font-medium text-[#587078] dark:text-[#98AEB6]">
                     Aktivitas
                   </span>
                 </div>
               </div>
 
-              <ul className="w-full flex-1 space-y-2.5 text-[12px]">
+              <ul className="w-full flex-1 space-y-2.5 text-[14px]">
                 {progressSegments.map((seg) => {
                   const pct = Math.round((seg.count / totalProgressUnits) * 100);
                   return (
@@ -659,7 +723,7 @@ export function DashboardView({
                         <span className="font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                           {seg.count}
                         </span>
-                        <span className="w-8 text-right text-[11px] text-[#587078] dark:text-[#98AEB6]">
+                        <span className="w-8 text-right text-[13px] text-[#587078] dark:text-[#98AEB6]">
                           {pct}%
                         </span>
                       </span>
@@ -673,24 +737,24 @@ export function DashboardView({
           {/* Aktivitas Mingguan (Pastel Bar Chart) */}
           <section className="sg-glass flex flex-col justify-between rounded-[18px] p-4 sm:p-5 lg:col-span-5">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-[13.5px] font-bold leading-snug text-[#1B2B31] dark:text-[#EAF2F4]">
+              <h3 className="text-[16px] font-bold leading-snug text-[#1B2B31] dark:text-[#EAF2F4]">
                 Aktivitas Mingguan
               </h3>
-              <span className="text-[11px] font-medium tabular-nums text-[#587078] dark:text-[#98AEB6]">
-                {totalSessions} sesi per hari
+              <span className="text-[13px] font-medium tabular-nums text-[#587078] dark:text-[#98AEB6]">
+                {weekTotal} presensi & jurnal
               </span>
             </div>
 
             <div className="mt-4 flex h-[112px] items-end justify-between gap-2 px-1">
-              {WEEK_BARS.map((b) => (
+              {WEEK_BARS.map((b, i) => (
                 <div key={b.day} className="flex h-full flex-1 flex-col items-center justify-end gap-2">
                   <div className="flex w-full flex-1 items-end justify-center">
                     <div
                       className={`w-full max-w-[18px] rounded-full ${b.bar} transition-all`}
-                      style={{ height: `${b.pct}%` }}
+                      style={{ height: `${(weekCounts[i] / weekMax) * 100}%` }}
                     />
                   </div>
-                  <span className="text-[10.5px] font-medium text-[#587078] dark:text-[#98AEB6]">
+                  <span className="text-[12px] font-medium text-[#587078] dark:text-[#98AEB6]">
                     {b.day}
                   </span>
                 </div>
@@ -699,74 +763,8 @@ export function DashboardView({
           </section>
         </div>
 
-        {/* Bottom Strip: Jadwal Mengajar Hari Ini */}
-        <section className="sg-glass rounded-[18px] p-4 sm:p-5">
-          <div className="mb-3.5 flex items-center justify-between gap-2">
-            <h3 className="text-[13.5px] font-bold leading-snug text-[#1B2B31] dark:text-[#EAF2F4]">
-              Jadwal Hari Ini
-            </h3>
-            <button
-              type="button"
-              onClick={() => onNavigate('persiapan-mengajar')}
-              className="inline-flex items-center gap-0.5 text-[11.5px] font-semibold text-[#587078] hover:text-[#0F7682] dark:text-[#98AEB6] dark:hover:text-[#67D4DF]"
-            >
-              <span>Lihat semua</span>
-              <ChevronRight className="h-3.5 w-3.5" strokeWidth={2} />
-            </button>
           </div>
-
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {todaySchedules.slice(0, 3).map((sc) => {
-              const prep = preps.find(
-                (p) =>
-                  p.scheduleId === sc.id ||
-                  (p.date === TODAY_ISO && p.className === sc.className && p.subject === sc.subject)
-              );
-              return (
-                <div
-                  key={sc.id}
-                  className="flex flex-col justify-between rounded-[16px] border border-slate-200/80 bg-white/85 p-4 transition-all hover:border-[#0F7682]/35 dark:border-white/[0.08] dark:bg-white/[0.03] dark:hover:border-[#25A4B2]/35"
-                >
-                  <div>
-                    <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold tabular-nums text-[#0F7682] dark:text-[#67D4DF]">
-                      <Clock className="h-3 w-3" strokeWidth={1.85} />
-                      {sc.startTime}–{sc.endTime}
-                    </p>
-                    <p className="mt-1.5 break-words text-[13.5px] font-bold leading-snug text-[#1B2B31] dark:text-[#EAF2F4]">
-                      {sc.subject}
-                    </p>
-                    <p className="mt-1 break-words text-[12px] text-[#587078] dark:text-[#98AEB6]">
-                      {sc.className} · {sc.room}
-                    </p>
-                  </div>
-                  <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-slate-900/[0.06] pt-3 dark:border-white/[0.07]">
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('persiapan-mengajar')}
-                      className="sg-btn-secondary h-7 px-3 text-[11.5px] font-semibold"
-                    >
-                      {prep ? 'Persiapan' : 'Siapkan'}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (prep && onStartJournalFromPrep) {
-                          onStartJournalFromPrep(prep);
-                        } else {
-                          onNavigate('jurnal-mengajar');
-                        }
-                      }}
-                      className="sg-btn-soft inline-flex h-7 items-center gap-1 px-3 text-[11.5px] font-semibold"
-                    >
-                      <span>Isi Jurnal</span>
-                      <ArrowRight className="h-3 w-3" strokeWidth={2} />
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
+        </details>
       </div>
 
       {/* RIGHT RAIL — Jam & Cuaca, Aktivitas Terbaru & Agenda Terdekat */}
@@ -800,38 +798,38 @@ export function DashboardView({
             <section className="sg-glass rounded-[18px] p-4 sm:p-5">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#0F7682] dark:text-[#67D4DF]">
+                  <p className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#0B5E68] dark:text-[#67D4DF]">
                     <MapPin className="h-3 w-3 shrink-0" strokeWidth={1.85} />
                     <span className="truncate">{school.profile.city || 'Kota Batu'}</span>
                   </p>
                   <p className="mt-1 font-mono text-[26px] font-extrabold leading-none tracking-tight text-[#1B2B31] tabular-nums dark:text-[#EAF2F4]">
                     {timeStr}
                   </p>
-                  <p className="mt-1.5 text-[11.5px] font-medium text-[#587078] dark:text-[#98AEB6]">
+                  <p className="mt-1.5 text-[13px] font-medium text-[#587078] dark:text-[#98AEB6]">
                     {dateStr}
                   </p>
                 </div>
 
                 <div className="flex shrink-0 flex-col items-end text-right">
-                  <div className="flex items-center gap-2 rounded-[14px] bg-[#0F7682]/10 px-3 py-2 dark:bg-[#25A4B2]/18">
-                    <WeatherIcon className="h-5 w-5 text-[#0F7682] dark:text-[#67D4DF]" strokeWidth={1.8} />
+                  <div className="flex items-center gap-2 rounded-[14px] bg-[#0B5E68]/10 px-3 py-2 dark:bg-[#25A4B2]/18">
+                    <WeatherIcon className="h-5 w-5 text-[#0B5E68] dark:text-[#67D4DF]" strokeWidth={1.8} />
                     <span className="font-mono text-[18px] font-bold leading-none text-[#1B2B31] tabular-nums dark:text-[#EAF2F4]">
                       {weather.tempC}°C
                     </span>
                   </div>
-                  <p className="mt-1.5 text-[11.5px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
+                  <p className="mt-1.5 text-[13px] font-semibold text-[#334A52] dark:text-[#C8DCE2]">
                     {weather.label}
                   </p>
                 </div>
               </div>
 
-              <div className="mt-3.5 flex items-center justify-between gap-3 border-t border-[#0F7682]/10 pt-2.5 text-[11px] text-[#587078] dark:border-white/[0.08] dark:text-[#98AEB6]">
+              <div className="mt-3.5 flex items-center justify-between gap-3 border-t border-[#0B5E68]/10 pt-2.5 text-[13px] text-[#587078] dark:border-white/[0.08] dark:text-[#98AEB6]">
                 <span className="inline-flex items-center gap-1.5 tabular-nums">
                   <Droplets className="h-3.5 w-3.5 text-sky-600 dark:text-sky-300" strokeWidth={1.8} />
                   Kelembapan {weather.humidity}%
                 </span>
                 <span className="inline-flex items-center gap-1.5 tabular-nums">
-                  <Wind className="h-3.5 w-3.5 text-[#0F7682] dark:text-[#67D4DF]" strokeWidth={1.8} />
+                  <Wind className="h-3.5 w-3.5 text-[#0B5E68] dark:text-[#67D4DF]" strokeWidth={1.8} />
                   Angin {weather.windKmh} km/j
                 </span>
               </div>
@@ -842,13 +840,13 @@ export function DashboardView({
         {/* Aktivitas Terbaru */}
         <section className="sg-glass rounded-[18px] p-4 sm:p-5">
           <div className="mb-3 flex items-center justify-between gap-2">
-            <h3 className="text-[13.5px] font-bold leading-snug text-[#1B2B31] dark:text-[#EAF2F4]">
+            <h3 className="text-[16px] font-bold leading-snug text-[#1B2B31] dark:text-[#EAF2F4]">
               Aktivitas Terbaru
             </h3>
             <button
               type="button"
               onClick={() => onNavigate('jurnal-mengajar')}
-              className="inline-flex items-center gap-0.5 text-[11.5px] font-semibold text-[#587078] hover:text-[#0F7682] dark:text-[#98AEB6] dark:hover:text-[#67D4DF]"
+              className="inline-flex items-center gap-0.5 text-[13px] font-semibold text-[#587078] hover:text-[#0B5E68] dark:text-[#98AEB6] dark:hover:text-[#67D4DF]"
             >
               <span>Semua</span>
               <ChevronRight className="h-3.5 w-3.5" strokeWidth={2} />
@@ -871,14 +869,14 @@ export function DashboardView({
                       <Icon className="h-3.5 w-3.5" strokeWidth={1.75} />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="break-words text-[12.5px] font-semibold leading-snug text-[#1B2B31] dark:text-[#EAF2F4]">
+                      <p className="break-words text-[14px] font-semibold leading-snug text-[#1B2B31] dark:text-[#EAF2F4]">
                         {act.title}
                       </p>
-                      <p className="mt-0.5 break-words text-[11.5px] leading-relaxed text-[#587078] dark:text-[#98AEB6]">
+                      <p className="mt-0.5 break-words text-[13px] leading-relaxed text-[#587078] dark:text-[#98AEB6]">
                         {act.desc}
                       </p>
                     </div>
-                    <span className="shrink-0 text-[10.5px] font-medium tabular-nums text-[#587078]/80 dark:text-[#98AEB6]/80">
+                    <span className="shrink-0 text-[12px] font-medium tabular-nums text-[#587078]/80 dark:text-[#98AEB6]/80">
                       {act.time}
                     </span>
                   </button>
@@ -891,13 +889,13 @@ export function DashboardView({
         {/* Agenda Terdekat */}
         <section className="sg-glass rounded-[18px] p-4 sm:p-5">
           <div className="mb-3.5 flex items-center justify-between gap-2">
-            <h3 className="text-[13.5px] font-bold leading-snug text-[#1B2B31] dark:text-[#EAF2F4]">
+            <h3 className="text-[16px] font-bold leading-snug text-[#1B2B31] dark:text-[#EAF2F4]">
               Agenda Terdekat
             </h3>
             <button
               type="button"
               onClick={() => onNavigate('kalender')}
-              className="inline-flex items-center gap-0.5 text-[11.5px] font-semibold text-[#587078] hover:text-[#0F7682] dark:text-[#98AEB6] dark:hover:text-[#67D4DF]"
+              className="inline-flex items-center gap-0.5 text-[13px] font-semibold text-[#587078] hover:text-[#0B5E68] dark:text-[#98AEB6] dark:hover:text-[#67D4DF]"
             >
               <span>Kalender</span>
               <ChevronRight className="h-3.5 w-3.5" strokeWidth={2} />
@@ -905,7 +903,7 @@ export function DashboardView({
           </div>
 
           {upcomingEvents.length === 0 ? (
-            <p className="py-6 text-center text-[12.5px] leading-relaxed text-[#587078] dark:text-[#98AEB6]">
+            <p className="py-6 text-center text-[14px] leading-relaxed text-[#587078] dark:text-[#98AEB6]">
               Belum ada agenda mendatang.
             </p>
           ) : (
@@ -918,7 +916,7 @@ export function DashboardView({
                     key={ev.id}
                     type="button"
                     onClick={() => onOpenCalendarWithDate(ev.date)}
-                    className="flex w-full items-center gap-3 rounded-[14px] border border-slate-200/75 bg-white/75 p-2.5 text-left transition-all hover:border-[#0F7682]/35 hover:bg-white dark:border-white/[0.08] dark:bg-white/[0.03] dark:hover:border-[#25A4B2]/35"
+                    className="flex w-full items-center gap-3 rounded-[14px] border border-slate-200/75 bg-white/75 p-2.5 text-left transition-all hover:border-[#0B5E68]/35 hover:bg-white dark:border-white/[0.08] dark:bg-white/[0.03] dark:hover:border-[#25A4B2]/35"
                   >
                     <div className="flex w-11 shrink-0 flex-col items-center justify-center rounded-[10px] bg-slate-100/90 py-1.5 text-center dark:bg-white/[0.06]">
                       <span className="text-[16px] font-bold leading-none tabular-nums text-[#1B2B31] dark:text-[#EAF2F4]">
@@ -934,11 +932,11 @@ export function DashboardView({
                           className="h-2 w-2 shrink-0 rounded-full"
                           style={{ backgroundColor: tone.dot }}
                         />
-                        <p className="truncate text-[12.5px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
+                        <p className="truncate text-[14px] font-bold text-[#1B2B31] dark:text-[#EAF2F4]">
                           {ev.title}
                         </p>
                       </div>
-                      <p className="mt-0.5 truncate text-[11px] tabular-nums text-[#587078] dark:text-[#98AEB6]">
+                      <p className="mt-0.5 truncate text-[13px] tabular-nums text-[#587078] dark:text-[#98AEB6]">
                         {ev.startTime === '00:00' ? 'Seharian' : `${ev.startTime}–${ev.endTime}`}
                         {ev.location ? ` · ${ev.location}` : ''}
                       </p>
@@ -978,7 +976,7 @@ export function DashboardView({
 
             <div className="space-y-3">
               <div>
-                <label className="mb-1 block text-[12px] font-medium text-[#334A52] dark:text-[#C8DCE2]">
+                <label className="mb-1 block text-[14px] font-medium text-[#334A52] dark:text-[#C8DCE2]">
                   Judul agenda
                 </label>
                 <input
@@ -988,45 +986,45 @@ export function DashboardView({
                   value={agTitle}
                   onChange={(e) => setAgTitle(e.target.value)}
                   placeholder="Contoh: Rapat evaluasi bulanan"
-                  className="sg-input w-full rounded-[11px] px-3.5 py-2 text-[13px]"
+                  className="sg-input w-full rounded-[11px] px-3.5 py-2 text-[15px]"
                 />
               </div>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <div className="sm:col-span-3">
-                  <label className="mb-1 block text-[12px] font-medium text-[#334A52] dark:text-[#C8DCE2]">
+                  <label className="mb-1 block text-[14px] font-medium text-[#334A52] dark:text-[#C8DCE2]">
                     Tanggal
                   </label>
                   <input
                     type="date"
                     value={agDate}
                     onChange={(e) => setAgDate(e.target.value)}
-                    className="sg-input w-full rounded-[11px] px-3.5 py-2 text-[13px] tabular-nums"
+                    className="sg-input w-full rounded-[11px] px-3.5 py-2 text-[15px] tabular-nums"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-[12px] font-medium text-[#334A52] dark:text-[#C8DCE2]">
+                  <label className="mb-1 block text-[14px] font-medium text-[#334A52] dark:text-[#C8DCE2]">
                     Mulai
                   </label>
                   <input
                     type="time"
                     value={agStart}
                     onChange={(e) => setAgStart(e.target.value)}
-                    className="sg-input w-full rounded-[11px] px-3 py-2 text-[13px] tabular-nums"
+                    className="sg-input w-full rounded-[11px] px-3 py-2 text-[15px] tabular-nums"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-[12px] font-medium text-[#334A52] dark:text-[#C8DCE2]">
+                  <label className="mb-1 block text-[14px] font-medium text-[#334A52] dark:text-[#C8DCE2]">
                     Selesai
                   </label>
                   <input
                     type="time"
                     value={agEnd}
                     onChange={(e) => setAgEnd(e.target.value)}
-                    className="sg-input w-full rounded-[11px] px-3 py-2 text-[13px] tabular-nums"
+                    className="sg-input w-full rounded-[11px] px-3 py-2 text-[15px] tabular-nums"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-[12px] font-medium text-[#334A52] dark:text-[#C8DCE2]">
+                  <label className="mb-1 block text-[14px] font-medium text-[#334A52] dark:text-[#C8DCE2]">
                     Lokasi
                   </label>
                   <input
@@ -1034,7 +1032,7 @@ export function DashboardView({
                     value={agLocation}
                     onChange={(e) => setAgLocation(e.target.value)}
                     placeholder="Aula"
-                    className="sg-input w-full rounded-[11px] px-3 py-2 text-[13px]"
+                    className="sg-input w-full rounded-[11px] px-3 py-2 text-[15px]"
                   />
                 </div>
               </div>
@@ -1044,13 +1042,13 @@ export function DashboardView({
               <button
                 type="button"
                 onClick={() => setQuickModal(null)}
-                className="sg-btn-secondary h-9 px-4 text-[12.5px] font-semibold"
+                className="sg-btn-secondary h-9 px-4 text-[14px] font-semibold"
               >
                 Batal
               </button>
               <button
                 type="submit"
-                className="sg-glass-teal h-9 rounded-full px-5 text-[12.5px] font-semibold text-white"
+                className="sg-glass-teal h-9 rounded-full px-5 text-[14px] font-semibold text-white"
               >
                 Simpan Agenda
               </button>
@@ -1086,7 +1084,7 @@ export function DashboardView({
 
             <div className="space-y-3">
               <div>
-                <label className="mb-1 block text-[12px] font-medium text-[#334A52] dark:text-[#C8DCE2]">
+                <label className="mb-1 block text-[14px] font-medium text-[#334A52] dark:text-[#C8DCE2]">
                   Nama tugas
                 </label>
                 <input
@@ -1096,23 +1094,23 @@ export function DashboardView({
                   value={tdTitle}
                   onChange={(e) => setTdTitle(e.target.value)}
                   placeholder="Contoh: Koreksi latihan pecahan kelas 5"
-                  className="sg-input w-full rounded-[11px] px-3.5 py-2 text-[13px]"
+                  className="sg-input w-full rounded-[11px] px-3.5 py-2 text-[15px]"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="mb-1 block text-[12px] font-medium text-[#334A52] dark:text-[#C8DCE2]">
+                  <label className="mb-1 block text-[14px] font-medium text-[#334A52] dark:text-[#C8DCE2]">
                     Tanggal
                   </label>
                   <input
                     type="date"
                     value={tdDate}
                     onChange={(e) => setTdDate(e.target.value)}
-                    className="sg-input w-full rounded-[11px] px-3 py-2 text-[13px] tabular-nums"
+                    className="sg-input w-full rounded-[11px] px-3 py-2 text-[15px] tabular-nums"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-[12px] font-medium text-[#334A52] dark:text-[#C8DCE2]">
+                  <label className="mb-1 block text-[14px] font-medium text-[#334A52] dark:text-[#C8DCE2]">
                     Prioritas
                   </label>
                   <select
@@ -1120,7 +1118,7 @@ export function DashboardView({
                     onChange={(e) =>
                       setTdPriority(e.target.value as 'rendah' | 'sedang' | 'tinggi')
                     }
-                    className="sg-input w-full rounded-[11px] px-3 py-2 text-[13px]"
+                    className="sg-input w-full rounded-[11px] px-3 py-2 text-[15px]"
                   >
                     <option value="rendah">Rendah</option>
                     <option value="sedang">Sedang</option>
@@ -1134,13 +1132,13 @@ export function DashboardView({
               <button
                 type="button"
                 onClick={() => setQuickModal(null)}
-                className="sg-btn-secondary h-9 px-4 text-[12.5px] font-semibold"
+                className="sg-btn-secondary h-9 px-4 text-[14px] font-semibold"
               >
                 Batal
               </button>
               <button
                 type="submit"
-                className="sg-glass-teal h-9 rounded-full px-5 text-[12.5px] font-semibold text-white"
+                className="sg-glass-teal h-9 rounded-full px-5 text-[14px] font-semibold text-white"
               >
                 Simpan To-do
               </button>

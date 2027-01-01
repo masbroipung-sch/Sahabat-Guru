@@ -1492,7 +1492,7 @@ function TeacherApp({
       {toastMessage && (
         <div
           role="status"
-          className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] left-4 right-4 z-50 rounded-[14px] border border-white/20 bg-[#0F7682]/95 px-4 py-2.5 text-center text-[13px] font-medium text-white shadow-[0_14px_34px_-8px_rgba(15,118,130,0.45)] backdrop-blur-md dark:bg-[#162126]/95 dark:text-[#EAF2F4] sm:left-auto sm:right-5 sm:max-w-sm sm:text-left lg:bottom-5"
+          className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] left-4 right-4 z-50 rounded-[14px] border border-white/20 bg-[#0B5E68]/95 px-4 py-2.5 text-center text-[13px] font-medium text-white shadow-[0_14px_34px_-8px_rgba(15,118,130,0.45)] backdrop-blur-md dark:bg-[#162126]/95 dark:text-[#EAF2F4] sm:left-auto sm:right-5 sm:max-w-sm sm:text-left lg:bottom-5"
         >
           {toastMessage}
         </div>

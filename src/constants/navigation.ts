@@ -92,7 +92,7 @@ export const NAV_GROUPS: NavGroupConfig[] = [
     items: [
       {
         id: 'dashboard',
-        label: 'Beranda',
+        label: 'Hari ini',
         icon: LayoutDashboard,
         roles: ['guru'],
       },
@@ -131,7 +131,7 @@ export const NAV_GROUPS: NavGroupConfig[] = [
       },
       {
         id: 'asesmen',
-        label: 'Asesmen & Ujian',
+        label: 'Penilaian',
         icon: ClipboardCheck,
         roles: ['guru'],
         moduleKey: 'akademik',
@@ -251,17 +251,18 @@ export const HEADER_SUB_MENUS: Array<{
     ],
   },
   {
-    sectionLabel: 'Asesmen & Ujian',
+    sectionLabel: 'Penilaian',
     routes: ['asesmen', 'ujian-online', 'bank-soal', 'akses-ujian'],
     subTabs: [
       { id: 'asesmen', label: 'Asesmen Kelas' },
       { id: 'ujian-online', label: 'Ujian CBT' },
       { id: 'bank-soal', label: 'Bank Soal & PDF' },
       { id: 'akses-ujian', label: 'Akses Siswa' },
+      { id: 'daftar-nilai', label: 'Nilai & Rapor →' },
     ],
   },
   {
-    sectionLabel: 'Nilai & Hasil',
+    sectionLabel: 'Penilaian',
     routes: [
       'daftar-nilai',
       'nilai-remidial',
@@ -272,6 +273,7 @@ export const HEADER_SUB_MENUS: Array<{
       'perkembangan-hasil',
     ],
     subTabs: [
+      { id: 'asesmen', label: '← Asesmen' },
       { id: 'daftar-nilai', label: 'Leger Nilai', matches: ['daftar-nilai', 'perkembangan-hasil'] },
       { id: 'nilai-remidial', label: 'Remidial' },
       { id: 'nilai-rekap-tp', label: 'Capaian TP' },
